@@ -3,24 +3,28 @@
 import { useEffect } from "react";
 import { Toaster } from "sonner";
 import { useProgress } from "@/modules/progress/store";
+import { useThemeStore } from "./theme-store";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
+  const theme = useThemeStore((s) => s.theme);
+  const initTheme = useThemeStore((s) => s.init);
+
   useEffect(() => {
+    initTheme();
     void useProgress.persist.rehydrate();
-  }, []);
+  }, [initTheme]);
 
   return (
     <>
       {children}
       <Toaster
-        theme="dark"
+        theme={theme}
         position="bottom-right"
         toastOptions={{
           style: {
-            background: "rgba(14, 14, 24, 0.9)",
-            border: "1px solid rgba(255, 255, 255, 0.12)",
-            color: "#f5f5fa",
-            backdropFilter: "blur(20px)",
+            background: "var(--surface)",
+            border: "1px solid var(--line-strong)",
+            color: "var(--ink)",
           },
         }}
       />

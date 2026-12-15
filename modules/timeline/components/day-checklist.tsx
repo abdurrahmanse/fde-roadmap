@@ -36,15 +36,15 @@ export function DayChecklist({ days }: { days: Day[] }) {
   };
 
   return (
-    <ol className="glass divide-y divide-white/[0.07] overflow-hidden rounded-2xl">
+    <ol className="glass divide-y divide-line overflow-hidden rounded-2xl">
       {days.map((day) => {
         const done = completed.includes(day.day);
         return (
           <li
             key={day.day}
             className={cn(
-              "flex items-start gap-4 p-5 transition-colors hover:bg-white/[0.025]",
-              done && "bg-indigo-500/[0.05]",
+              "flex items-start gap-4 p-5 transition-colors hover:bg-pill-bg",
+              done && "bg-accent-soft",
             )}
           >
             <Checkbox.Root
@@ -52,7 +52,7 @@ export function DayChecklist({ days }: { days: Day[] }) {
               checked={done}
               onCheckedChange={() => onToggle(day)}
               aria-label={`Mark day ${day.day} complete`}
-              className="mt-0.5 grid size-6 shrink-0 cursor-pointer place-items-center rounded-full border border-white/20 bg-white/[0.03] transition-all data-[state=checked]:border-indigo-400 data-[state=checked]:bg-indigo-500 data-[state=checked]:shadow-[0_0_14px_rgba(99,102,241,0.6)]"
+              className="mt-0.5 grid size-6 shrink-0 cursor-pointer place-items-center rounded-full border border-line-strong bg-pill-bg transition-all data-[state=checked]:border-indigo-400 data-[state=checked]:bg-indigo-500 data-[state=checked]:shadow-[0_0_14px_rgba(99,102,241,0.5)]"
             >
               <Checkbox.Indicator>
                 <Check size={14} className="text-white" />
@@ -62,11 +62,11 @@ export function DayChecklist({ days }: { days: Day[] }) {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span
                   className={cn(
-                    "text-[15px] font-medium text-white transition-colors",
+                    "text-[15px] font-medium text-ink transition-colors",
                     done && "text-subtle line-through",
                   )}
                 >
-                  <span className="mr-2 font-mono text-xs text-indigo-400">
+                  <span className="mr-2 font-mono text-xs text-accent-text">
                     DAY {String(day.day).padStart(2, "0")}
                   </span>
                   {day.title}

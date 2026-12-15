@@ -67,7 +67,7 @@ export default function FdePage() {
             <Reveal key={p.title} delay={i * 0.08}>
               <SpotlightCard interactive className="h-full p-6">
                 <p className="font-mono text-xs text-indigo-400">{p.step}</p>
-                <h2 className="mt-3 text-lg font-semibold tracking-tight text-white">{p.title}</h2>
+                <h2 className="mt-3 text-lg font-semibold tracking-tight text-ink">{p.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
               </SpotlightCard>
             </Reveal>

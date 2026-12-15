@@ -25,7 +25,7 @@ export function FdeTeaser() {
                 What is an FDE? <ArrowRight size={15} />
               </Link>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
               <Image
                 src="/images/fde.jpg"
                 alt="Two glass islands connected by a luminous bridge"

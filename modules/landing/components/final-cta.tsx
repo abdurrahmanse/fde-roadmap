@@ -20,7 +20,7 @@ export function FinalCta() {
           <p className="t-lead mx-auto mt-4 max-w-xl text-muted">
             Check off each practice task as you go. Your progress stays private in your browser.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+          <div className="mt-8 flex w-full flex-col justify-center gap-3 xs:w-auto xs:flex-row sm:gap-3.5">
             <Link href="/phases/web-foundations" className="btn-primary">
               Begin Day 1 <ArrowRight size={16} />
             </Link>

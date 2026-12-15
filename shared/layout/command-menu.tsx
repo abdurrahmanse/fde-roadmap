@@ -9,7 +9,7 @@ import { navItems } from "@/shared/config/site";
 import { phases } from "@/modules/roadmap/data";
 
 const itemClass =
-  "flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-sm text-white/85 transition-colors data-[selected=true]:bg-indigo-500/20 data-[selected=true]:text-white";
+  "flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-sm text-ink-soft transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink";
 const groupClass =
   "text-[11px] font-mono uppercase tracking-wider text-subtle [&_[cmdk-group-heading]]:px-3.5 [&_[cmdk-group-heading]]:py-2";
 
@@ -39,11 +39,11 @@ export function CommandMenu() {
         <button
           type="button"
           aria-label="Search roadmap"
-          className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-muted transition-colors hover:border-white/20 hover:text-white"
+          className="flex items-center gap-2 rounded-full border border-line bg-pill-bg px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-ink"
         >
           <Search size={13} aria-hidden />
           <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:inline">
+          <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:inline">
             ⌘K
           </kbd>
         </button>
@@ -56,11 +56,11 @@ export function CommandMenu() {
             <Dialog.Description>Jump directly to any page or phase</Dialog.Description>
           </VisuallyHidden.Root>
           <Command label="Search">
-            <div className="flex items-center gap-3 border-b border-white/10 px-4">
+            <div className="flex items-center gap-3 border-b border-line px-4">
               <Search size={16} className="text-subtle" aria-hidden />
               <Command.Input
                 placeholder="Jump to a phase, skill, or page…"
-                className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-subtle"
+                className="w-full bg-transparent py-4 text-sm text-ink outline-none placeholder:text-subtle"
               />
             </div>
             <Command.List className="max-h-80 overflow-y-auto p-2">
@@ -84,7 +84,7 @@ export function CommandMenu() {
                     className={itemClass}
                   >
                     <span>
-                      <span className="mr-2 font-mono text-xs text-indigo-400">
+                      <span className="mr-2 font-mono text-xs text-accent-text">
                         {String(p.order).padStart(2, "0")}
                       </span>
                       {p.title}

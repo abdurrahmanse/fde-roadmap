@@ -15,7 +15,7 @@ export function PhaseNode({ data, selected }: NodeProps<PhaseFlowNode>) {
   return (
     <div
       className={cn(
-        "glass-strong cursor-pointer rounded-2xl p-4 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400/50",
+        "glass-strong cursor-pointer rounded-2xl p-4 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-400/50",
         selected && "border-indigo-400 shadow-[0_0_32px_rgba(99,102,241,0.35)]",
       )}
       style={{ width: NODE_WIDTH, minHeight: NODE_HEIGHT }}
@@ -24,17 +24,17 @@ export function PhaseNode({ data, selected }: NodeProps<PhaseFlowNode>) {
       <div className="flex items-center gap-3">
         <PhaseIcon icon={phase.icon} size="sm" active={selected || percent === 100} />
         <div className="min-w-0">
-          <p className="font-mono text-[10px] tracking-wider text-indigo-300 uppercase">
+          <p className="font-mono text-[10px] tracking-wider text-accent-text uppercase">
             Phase {String(phase.order).padStart(2, "0")} · Days {phase.startDay}–{phase.endDay}
           </p>
-          <p className="truncate text-sm font-semibold tracking-tight text-white">{phase.title}</p>
+          <p className="truncate text-sm font-semibold tracking-tight text-ink">{phase.title}</p>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">
         {phase.skills.slice(0, 3).map((s) => (
           <span
             key={s}
-            className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-white/75"
+            className="rounded-full border border-line bg-pill-bg px-2 py-0.5 text-[10px] text-ink-soft"
           >
             {s}
           </span>

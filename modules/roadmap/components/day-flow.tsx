@@ -25,22 +25,22 @@ function DayNodeView({ data }: NodeProps<DayNode>) {
   return (
     <div
       className={cn(
-        "glass-strong w-[215px] rounded-xl p-3.5 text-white transition-colors",
-        done && "border-indigo-400/60 bg-indigo-500/15",
+        "glass-strong w-[215px] rounded-xl p-3.5 text-ink transition-colors",
+        done && "border-indigo-400/60 bg-accent-soft",
       )}
     >
       <Handle id="l-in" type="target" position={Position.Left} className="!size-1.5 !border-0 !bg-indigo-400" />
       <Handle id="r-in" type="target" position={Position.Right} className="!size-1.5 !border-0 !bg-indigo-400" />
       <Handle id="t-in" type="target" position={Position.Top} className="!size-1.5 !border-0 !bg-indigo-400" />
       <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-        <span className="tracking-wider text-indigo-300 uppercase">Day {data.day.day}</span>
+        <span className="tracking-wider text-accent-text uppercase">Day {data.day.day}</span>
         {done ? (
-          <Check size={14} className="text-indigo-300" aria-label="Completed" />
+          <Check size={14} className="text-accent-text" aria-label="Completed" />
         ) : (
           <span>{data.day.hours}h</span>
         )}
       </div>
-      <p className="mt-1.5 text-sm leading-snug font-medium text-white">{data.day.title}</p>
+      <p className="mt-1.5 text-sm leading-snug font-medium text-ink">{data.day.title}</p>
       <Handle id="r-out" type="source" position={Position.Right} className="!size-1.5 !border-0 !bg-indigo-400" />
       <Handle id="l-out" type="source" position={Position.Left} className="!size-1.5 !border-0 !bg-indigo-400" />
       <Handle id="b-out" type="source" position={Position.Bottom} className="!size-1.5 !border-0 !bg-indigo-400" />
@@ -102,7 +102,7 @@ function Flow({ phase }: { phase: Phase }) {
         preventScrolling={false}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="rgba(255,255,255,0.1)" />
+        <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="var(--rf-dot)" />
       </ReactFlow>
     </div>
   );

@@ -8,13 +8,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="container-page py-16 md:py-24">
+      <section className="container-page py-12 sm:py-16 lg:py-24">
         <SectionHeading
           eyebrow="The Journey"
           title="Ten phases. One luminous path."
           description="Scroll down to step through every stage — from web fundamentals to embedded customer engineering."
         />
-        <VerticalRoadmapPath className="mx-auto max-w-4xl" />
+        <VerticalRoadmapPath className="mx-auto max-w-4xl xl:max-w-5xl" />
       </section>
       <FdeTeaser />
       <FinalCta />

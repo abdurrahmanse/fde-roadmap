@@ -22,15 +22,15 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "container-page pt-32 pb-12 md:pt-40 md:pb-16",
+        "container-page pt-24 pb-10 xs:pt-28 sm:pt-32 sm:pb-12 md:pt-40 md:pb-16",
         centered && "text-center",
         className,
       )}
     >
       <Reveal className={cn(centered && "mx-auto flex flex-col items-center")}>
         {eyebrow && (
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium tracking-wider text-indigo-300 uppercase">
-            <span className="size-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]" />
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-accent-soft px-3.5 py-1 text-xs font-medium tracking-wider text-accent-text uppercase">
+            <span className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_8px_#818cf8]" />
             {eyebrow}
           </div>
         )}

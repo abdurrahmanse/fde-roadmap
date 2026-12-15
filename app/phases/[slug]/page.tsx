@@ -41,12 +41,12 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
 
       <section className="container-page mx-auto max-w-4xl space-y-10 pb-16">
         {/* Core outcomes */}
-        <ul className="grid gap-4 sm:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 xs:grid-cols-2 md:grid-cols-3">
           {phase.outcomes.map((o, i) => (
             <li key={o}>
               <SpotlightCard className="h-full p-5">
                 <p className="font-mono text-[11px] text-indigo-400">0{i + 1}</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/85">{o}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{o}</p>
               </SpotlightCard>
             </li>
           ))}
@@ -55,7 +55,7 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
         {/* Day-by-day flow graph (desktop) + checklist */}
         <div className="space-y-5">
           <div className="flex items-baseline justify-between">
-            <h2 className="t-heading text-white">Day-by-day steps</h2>
+            <h2 className="t-heading text-ink">Day-by-day steps</h2>
             <span className="font-mono text-xs text-subtle">
               {phase.days.length} days · {phase.totalHours}h total
             </span>
@@ -71,7 +71,7 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
           <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-indigo-400 uppercase">
             <Sparkles size={14} aria-hidden /> Phase Project
           </div>
-          <h2 className="mt-2 text-xl font-semibold tracking-tight text-white">
+          <h2 className="mt-2 text-xl font-semibold tracking-tight text-ink">
             {phase.project.title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">{phase.project.description}</p>
@@ -79,7 +79,7 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
             {phase.project.deliverables.map((d) => (
               <li
                 key={d}
-                className="rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3 py-1 text-xs text-indigo-200"
+                className="rounded-full border border-indigo-400/30 bg-accent-soft px-3 py-1 text-xs text-accent-text"
               >
                 {d}
               </li>
@@ -90,7 +90,7 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
         {/* Previous / Next navigation */}
         <nav
           aria-label="Adjacent phases"
-          className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8"
+          className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
         >
           {prev ? (
             <Link href={`/phases/${prev.slug}`} className="btn-secondary">

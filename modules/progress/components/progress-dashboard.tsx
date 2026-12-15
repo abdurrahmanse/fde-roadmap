@@ -49,34 +49,34 @@ export function ProgressDashboard() {
 
       <SpotlightCard strong className="p-6 md:p-8">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-base font-semibold tracking-tight text-white">Progress by phase</h2>
+          <h2 className="text-base font-semibold tracking-tight text-ink">Progress by phase</h2>
           <span className="font-mono text-xs text-subtle">01 – 10</span>
         </div>
-        <div className="mt-6 h-64" role="img" aria-label="Bar chart of completion percentage for each phase">
+        <div className="mt-6 h-52 xs:h-56 sm:h-64 lg:h-72" role="img" aria-label="Bar chart of completion percentage for each phase">
           <ResponsiveContainer>
             <BarChart data={data}>
-              <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" />
+              <CartesianGrid vertical={false} stroke="var(--line)" />
               <XAxis
                 dataKey="name"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 12, fill: "#9494a8" }}
+                tick={{ fontSize: 12, fill: "var(--muted)" }}
               />
               <YAxis
                 domain={[0, 100]}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 12, fill: "#9494a8" }}
+                tick={{ fontSize: 12, fill: "var(--muted)" }}
                 unit="%"
                 width={44}
               />
               <Tooltip
-                cursor={{ fill: "rgba(99, 102, 241, 0.08)" }}
+                cursor={{ fill: "rgba(99, 102, 241, 0.1)" }}
                 contentStyle={{
-                  background: "rgba(12, 12, 22, 0.95)",
-                  border: "1px solid rgba(255,255,255,0.12)",
+                  background: "var(--surface)",
+                  border: "1px solid var(--line-strong)",
                   borderRadius: 12,
-                  color: "#f5f5fa",
+                  color: "var(--ink)",
                   fontSize: 13,
                 }}
                 formatter={(v) => [`${v}%`, "Complete"]}
@@ -101,12 +101,12 @@ export function ProgressDashboard() {
             <p className="font-mono text-[11px] tracking-wider text-indigo-400 uppercase">
               Up next
             </p>
-            <p className="mt-1 text-base font-medium text-white">
+            <p className="mt-1 text-base font-medium text-ink">
               Day {nextDay.day} · {nextDay.title}
             </p>
           </div>
         ) : (
-          <p className="text-base font-medium text-white">All 60 days complete. Outstanding.</p>
+          <p className="text-base font-medium text-ink">All 60 days complete. Outstanding.</p>
         )}
         <div className="flex flex-wrap gap-3">
           {nextDay && (

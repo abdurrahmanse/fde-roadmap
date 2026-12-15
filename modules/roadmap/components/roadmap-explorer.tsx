@@ -15,13 +15,13 @@ export function RoadmapExplorer() {
         >
           <Tabs.Trigger
             value="path"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm text-muted transition-all data-[state=active]:bg-indigo-500/20 data-[state=active]:text-white data-[state=active]:shadow-[inset_0_0_0_1px_rgba(129,140,248,0.35)]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(129,140,248,0.4)]"
           >
             <Route size={15} /> Journey Path
           </Tabs.Trigger>
           <Tabs.Trigger
             value="graph"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm text-muted transition-all data-[state=active]:bg-indigo-500/20 data-[state=active]:text-white data-[state=active]:shadow-[inset_0_0_0_1px_rgba(129,140,248,0.35)]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(129,140,248,0.4)]"
           >
             <GitBranch size={15} /> Dependency Graph
           </Tabs.Trigger>
@@ -29,11 +29,11 @@ export function RoadmapExplorer() {
       </div>
 
       <Tabs.Content value="path" className="outline-none">
-        <VerticalRoadmapPath className="mx-auto max-w-4xl" />
+        <VerticalRoadmapPath className="mx-auto max-w-4xl xl:max-w-5xl" />
       </Tabs.Content>
 
       <Tabs.Content value="graph" className="outline-none">
-        <RoadmapGraph className="h-[780px]" />
+        <RoadmapGraph />
       </Tabs.Content>
     </Tabs.Root>
   );

@@ -24,7 +24,7 @@ function PhaseMilestone({ phase, index }: { phase: Phase; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="relative grid grid-cols-[44px_1fr] items-start gap-5 md:grid-cols-[1fr_72px_1fr] md:gap-0"
+      className="relative grid grid-cols-[36px_1fr] items-start gap-3.5 xs:grid-cols-[44px_1fr] xs:gap-5 md:grid-cols-[1fr_72px_1fr] md:gap-0 lg:grid-cols-[1fr_88px_1fr]"
     >
       {/* Left column (desktop even phases) */}
       <div className={cn("hidden md:block", isLeft ? "pr-8" : "order-3 pl-8")}>
@@ -32,13 +32,13 @@ function PhaseMilestone({ phase, index }: { phase: Phase; index: number }) {
       </div>
 
       {/* Center spine node */}
-      <div className="relative z-10 flex justify-center pt-5 md:order-2">
+      <div className="relative z-10 flex justify-center pt-4 xs:pt-5 md:order-2">
         <div
           className={cn(
-            "relative grid size-10 place-items-center rounded-full border font-mono text-xs font-semibold transition-all duration-500",
+            "relative grid size-9 place-items-center rounded-full border font-mono text-[11px] font-semibold transition-all duration-500 xs:size-10 xs:text-xs",
             complete
-              ? "border-indigo-400 bg-indigo-500 text-white shadow-[0_0_24px_rgba(99,102,241,0.8)]"
-              : "border-indigo-400/40 bg-[#0a0a16] text-indigo-300 shadow-[0_0_18px_rgba(99,102,241,0.3)]",
+              ? "border-indigo-400 bg-indigo-500 text-white shadow-[0_0_24px_rgba(99,102,241,0.75)]"
+              : "border-indigo-400/45 bg-surface text-accent-text shadow-[0_0_18px_rgba(99,102,241,0.28)]",
           )}
         >
           {complete ? <Check size={16} aria-label="Completed" /> : String(phase.order).padStart(2, "0")}
@@ -84,7 +84,7 @@ function PhaseMilestoneCard({
       <SpotlightCard
         interactive
         className={cn(
-          "p-6",
+          "p-4 xs:p-5 lg:p-6",
           complete && "border-indigo-400/35 bg-indigo-500/[0.06]",
         )}
       >
@@ -92,10 +92,10 @@ function PhaseMilestoneCard({
           <div className="flex items-center gap-3.5">
             <PhaseIcon icon={phase.icon} size="md" active={complete} />
             <div>
-              <p className="font-mono text-[11px] tracking-wider text-indigo-400 uppercase md:hidden">
+              <p className="font-mono text-[11px] tracking-wider text-accent-text uppercase md:hidden">
                 Days {phase.startDay}–{phase.endDay} · {phase.level}
               </p>
-              <h3 className="text-lg font-semibold tracking-tight text-white">{phase.title}</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-ink">{phase.title}</h3>
             </div>
           </div>
           <ArrowUpRight
@@ -111,7 +111,7 @@ function PhaseMilestoneCard({
           {phase.skills.slice(0, 4).map((skill) => (
             <span
               key={skill}
-              className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-white/75"
+              className="rounded-full border border-line bg-pill-bg px-2.5 py-0.5 text-[11px] text-ink-soft"
             >
               {skill}
             </span>
@@ -143,17 +143,17 @@ export function VerticalRoadmapPath({ className }: { className?: string }) {
       {/* Base dim vertical rail */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-6 bottom-6 left-[21px] w-px bg-white/[0.09] md:left-1/2 md:-translate-x-1/2"
+        className="pointer-events-none absolute top-6 bottom-6 left-[17px] w-px bg-line-strong xs:left-[21px] md:left-1/2 md:-translate-x-1/2"
       />
 
       {/* Scroll-linked electric glowing beam */}
       <motion.div
         aria-hidden
         style={{ scaleY }}
-        className="pointer-events-none absolute top-6 bottom-6 left-[21px] w-[2px] origin-top rounded-full bg-gradient-to-b from-indigo-400 via-indigo-500 to-violet-400 shadow-[0_0_16px_rgba(129,140,248,0.85)] md:left-1/2 md:-translate-x-1/2"
+        className="pointer-events-none absolute top-6 bottom-6 left-[17px] w-[2px] origin-top rounded-full bg-gradient-to-b from-indigo-400 via-indigo-500 to-violet-400 shadow-[0_0_16px_rgba(129,140,248,0.85)] xs:left-[21px] md:left-1/2 md:-translate-x-1/2"
       />
 
-      <ol className="space-y-8 md:space-y-12">
+      <ol className="space-y-6 xs:space-y-8 md:space-y-12 xl:space-y-14">
         {phases.map((phase, index) => (
           <PhaseMilestone key={phase.slug} phase={phase} index={index} />
         ))}

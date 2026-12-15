@@ -21,8 +21,8 @@ export function PhaseIcon({ icon, size = "md", active = false, className }: Phas
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-xl border transition-all duration-300",
         active
-          ? "border-indigo-400/50 bg-indigo-500/20 text-indigo-200 shadow-[0_0_24px_rgba(99,102,241,0.45)]"
-          : "border-white/12 bg-white/[0.04] text-indigo-300",
+          ? "border-indigo-400/50 bg-accent-soft text-accent-text shadow-[0_0_24px_rgba(99,102,241,0.35)]"
+          : "border-line bg-pill-bg text-accent-text",
         sizes[size],
         className,
       )}
