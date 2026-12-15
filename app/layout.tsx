@@ -29,18 +29,6 @@ export const viewport: Viewport = {
   ],
 };
 
-const themeInitScript = `
-(function(){
-  try {
-    var t = localStorage.getItem('fde-theme');
-    if (t === 'light') {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-    }
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -48,9 +36,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} dark antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body>
         <AppProviders>
           <div className="ambient-backdrop" aria-hidden>
