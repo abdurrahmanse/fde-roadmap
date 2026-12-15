@@ -15,7 +15,7 @@ export const performanceProduction: PhaseDraft = {
     "Deploy with preview environments and rollbacks",
     "Monitor errors and performance in production",
   ],
-  prerequisites: ["nextjs", "data-apis", "testing-quality"],
+  prerequisites: ["nextjs", "data-apis", "testing-quality", "design-systems"],
   project: {
     title: "Performance Budget Overhaul",
     description:
