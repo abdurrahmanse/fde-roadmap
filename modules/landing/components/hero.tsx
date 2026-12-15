@@ -60,7 +60,7 @@ export function Hero() {
                   01 Web Foundations → 10 The FDE Craft
                 </span>
                 <span className="hidden rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono backdrop-blur-md xs:inline-block">
-                  Scroll to trace the path ↓
+                  Explore 10 Phases ↓
                 </span>
               </div>
             </div>
