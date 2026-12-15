@@ -1,76 +1,85 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Tile } from "@/shared/ui/tile";
-import { Card } from "@/shared/ui/card";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
-import { SectionHeading } from "@/shared/ui/section-heading";
-import { Accordion } from "radix-ui";
-import { ChevronDown } from "lucide-react";
+import { SpotlightCard } from "@/shared/ui/card";
+import { Reveal } from "@/shared/ui/reveal";
 
-export const metadata: Metadata = { title: "What is an FDE?", description: "The forward deployed engineer role, explained." };
+export const metadata: Metadata = {
+  title: "What is an FDE?",
+  description: "The forward deployed engineer role, in short.",
+};
 
-const compare = [
-  { role: "Software Engineer", focus: "Builds the core product for many customers", context: "Inside the company, with a roadmap" },
-  { role: "Forward Deployed Engineer", focus: "Delivers working solutions for specific customers", context: "Embedded with the customer, solving the real problem" },
-  { role: "Solutions Engineer", focus: "Demos and scopes during the sale", context: "Pre-sales, customer-facing" },
-];
-
-const faqs = [
-  { q: "Why frontend for an FDE?", a: "The interface is where customers feel the product. Fast, polished, accessible UI built around their workflow is often the highest-leverage thing an FDE ships." },
-  { q: "Do I need backend skills?", a: "Enough to integrate: APIs, auth, data modeling and deployments. This roadmap covers them in Phases 5, 7 and 9." },
-  { q: "How does AI fit in?", a: "FDEs increasingly wire LLMs into customer workflows. Phase 10 covers tool calling, streaming and evaluation." },
-  { q: "How long does the roadmap take?", a: "Sixty focused days at roughly three hours per day. Many learners spread it over four to six months." },
+const pillars = [
+  {
+    step: "01",
+    title: "Discover",
+    text: "Sit with customers, cut through ambiguity, and frame the real problem worth solving.",
+  },
+  {
+    step: "02",
+    title: "Build & Ship",
+    text: "Prototype, integrate APIs and AI workflows, and deliver production software fast.",
+  },
+  {
+    step: "03",
+    title: "Feed Back",
+    text: "Turn field insights into reusable product capabilities that scale across every customer.",
+  },
 ];
 
 export default function FdePage() {
   return (
     <>
-      <Tile tone="parchment" className="pt-16 pb-14">
-        <PageHeader eyebrow="The role" title="What is a forward deployed engineer?" description="An engineer who works at the customer's side, combining product skill, communication and ownership to deliver outcomes." />
-      </Tile>
-      <Tile tone="dark">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
-            <Image src="/images/fde.jpg" alt="Two glass islands joined by a glowing bridge" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+      <PageHeader
+        eyebrow="The Role"
+        title={
+          <>
+            What is a <span className="text-electric">Forward Deployed</span> Engineer?
+          </>
+        }
+        description="An engineer embedded alongside the customer — uniting deep frontend craft, product sense, and end-to-end ownership."
+      />
+
+      <section className="container-page mx-auto max-w-4xl space-y-12 pb-16">
+        <Reveal>
+          <div className="glass-strong overflow-hidden rounded-3xl p-2">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[20px]">
+              <Image
+                src="/images/fde.jpg"
+                alt="Two glass islands connected by a luminous bridge"
+                fill
+                priority
+                sizes="(min-width: 896px) 896px, 100vw"
+                className="object-cover"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05050a]/75 via-transparent to-transparent"
+              />
+            </div>
           </div>
-          <div>
-            <h2 className="t-display text-balance">A bridge between product and problem.</h2>
-            <ul className="t-lead mt-6 space-y-3 text-fg-muted">
-              <li>Discover what the customer really needs</li>
-              <li>Build and integrate fast, in production</li>
-              <li>Feed learnings back to the product team</li>
-            </ul>
-          </div>
-        </div>
-      </Tile>
-      <Tile tone="light">
-        <SectionHeading title="How it differs" />
+        </Reveal>
+
         <div className="grid gap-5 md:grid-cols-3">
-          {compare.map((c, i) => (
-            <Card key={c.role} className={i === 1 ? "border-primary" : undefined}>
-              <h3 className="t-tagline">{c.role}</h3>
-              <p className="t-caption mt-3">{c.focus}</p>
-              <p className="t-caption mt-2 text-fg-muted">{c.context}</p>
-            </Card>
+          {pillars.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.08}>
+              <SpotlightCard interactive className="h-full p-6">
+                <p className="font-mono text-xs text-indigo-400">{p.step}</p>
+                <h2 className="mt-3 text-lg font-semibold tracking-tight text-white">{p.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+              </SpotlightCard>
+            </Reveal>
           ))}
         </div>
-      </Tile>
-      <Tile tone="parchment">
-        <SectionHeading title="Common questions" />
-        <Accordion.Root type="single" collapsible className="mx-auto max-w-2xl divide-y divide-line overflow-hidden rounded-[18px] border border-line bg-white">
-          {faqs.map((f) => (
-            <Accordion.Item key={f.q} value={f.q}>
-              <Accordion.Header>
-                <Accordion.Trigger className="group t-body-strong flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
-                  {f.q}
-                  <ChevronDown size={18} className="shrink-0 transition-transform group-data-[state=open]:rotate-180" aria-hidden />
-                </Accordion.Trigger>
-              </Accordion.Header>
-              <Accordion.Content className="t-caption px-5 pb-5 text-fg-muted">{f.a}</Accordion.Content>
-            </Accordion.Item>
-          ))}
-        </Accordion.Root>
-      </Tile>
+
+        <div className="flex justify-center pt-4">
+          <Link href="/roadmap" className="btn-primary">
+            Explore the 10-phase roadmap <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

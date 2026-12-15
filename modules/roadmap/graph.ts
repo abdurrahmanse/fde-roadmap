@@ -62,8 +62,8 @@ export function buildRoadmapGraph(): { nodes: PhaseFlowNode[]; edges: Edge[] } {
         target: phase.slug,
         type: "default",
         animated: true,
-        style: { strokeWidth: 1.75, stroke: "#2997ff", strokeDasharray: "6 6" },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#2997ff" },
+        style: { strokeWidth: 1.75, stroke: "#818cf8", strokeDasharray: "6 6" },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#818cf8" },
       })),
   );
 

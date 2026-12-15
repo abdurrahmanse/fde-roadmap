@@ -1,10 +1,26 @@
 import { cn } from "@/shared/lib/cn";
 
-export function SectionHeading({ title, description, className }: { title: string; description?: string; className?: string }) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "center",
+  className,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "center" | "left";
+  className?: string;
+}) {
+  const centered = align === "center";
   return (
-    <div className={cn("mx-auto mb-12 max-w-2xl text-center", className)}>
-      <h2 className="t-display text-balance">{title}</h2>
-      {description && <p className="t-lead mt-4 text-fg-muted">{description}</p>}
+    <div className={cn("mb-12 max-w-2xl", centered && "mx-auto text-center", className)}>
+      {eyebrow && (
+        <p className="mb-3 font-mono text-xs tracking-widest text-indigo-400 uppercase">{eyebrow}</p>
+      )}
+      <h2 className="t-display text-metallic text-balance">{title}</h2>
+      {description && <p className="t-lead mt-4 text-pretty text-muted">{description}</p>}
     </div>
   );
 }

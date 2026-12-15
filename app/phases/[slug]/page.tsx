@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Tile } from "@/shared/ui/tile";
-import { Card } from "@/shared/ui/card";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
-import { SectionHeading } from "@/shared/ui/section-heading";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
+import { SpotlightCard } from "@/shared/ui/card";
 import { DayFlow } from "@/modules/roadmap/components/day-flow";
 import { DayChecklist } from "@/modules/timeline/components/day-checklist";
-import { ResourceList } from "@/modules/phases/components/resource-list";
-import { PhaseStats } from "@/modules/phases/components/phase-stats";
-import { PhaseSubnav } from "@/modules/phases/components/phase-subnav";
 import { getAdjacentPhases, getPhase, phases } from "@/modules/roadmap/data";
 
 export function generateStaticParams() {
   return phases.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const phase = getPhase(slug);
-  return phase ? { title: phase.title, description: phase.summary } : {};
+  return phase ? { title: phase.title, description: phase.tagline } : {};
 }
 
 export default async function PhasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,81 +31,87 @@ export default async function PhasePage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
-      <Tile tone="parchment" className="pt-16 pb-14">
-        <div className="mb-6 flex justify-center">
-          <PhaseIcon icon={phase.icon} size="lg" />
+      <PageHeader
+        eyebrow={`Phase ${String(phase.order).padStart(2, "0")} · Days ${phase.startDay}–${phase.endDay} · ${phase.level}`}
+        title={phase.title}
+        description={phase.tagline}
+      >
+        <PhaseIcon icon={phase.icon} size="lg" active />
+      </PageHeader>
+
+      <section className="container-page mx-auto max-w-4xl space-y-10 pb-16">
+        {/* Core outcomes */}
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {phase.outcomes.map((o, i) => (
+            <li key={o}>
+              <SpotlightCard className="h-full p-5">
+                <p className="font-mono text-[11px] text-indigo-400">0{i + 1}</p>
+                <p className="mt-2 text-sm leading-relaxed text-white/85">{o}</p>
+              </SpotlightCard>
+            </li>
+          ))}
+        </ul>
+
+        {/* Day-by-day flow graph (desktop) + checklist */}
+        <div className="space-y-5">
+          <div className="flex items-baseline justify-between">
+            <h2 className="t-heading text-white">Day-by-day steps</h2>
+            <span className="font-mono text-xs text-subtle">
+              {phase.days.length} days · {phase.totalHours}h total
+            </span>
+          </div>
+          <div className="hidden md:block">
+            <DayFlow phase={phase} />
+          </div>
+          <DayChecklist days={phase.days} />
         </div>
-        <PageHeader
-          eyebrow={`Phase ${String(phase.order).padStart(2, "0")} · Days ${phase.startDay}–${phase.endDay}`}
-          title={phase.title}
-          description={phase.summary}
-        />
-        <PhaseStats phase={phase} />
-      </Tile>
-      <PhaseSubnav phase={phase} />
 
-      <Tile tone="light" id="overview">
-        <div className="grid gap-5 md:grid-cols-2">
-          <Card>
-            <h2 className="t-tagline">What you will achieve</h2>
-            <ul className="t-caption mt-4 space-y-2.5">
-              {phase.outcomes.map((o) => (
-                <li key={o} className="flex gap-2.5"><span className="mt-2 size-1 shrink-0 rounded-full bg-link" />{o}</li>
-              ))}
-            </ul>
-          </Card>
-          <Card>
-            <h2 className="t-tagline">Skills covered</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {phase.skills.map((s) => (
-                <span key={s} className="t-caption rounded-full border border-line bg-white px-3 py-1">{s}</span>
-              ))}
-            </div>
-            {phase.prerequisites.length > 0 && (
-              <p className="t-caption mt-5 text-fg-muted">
-                Prerequisites:{" "}
-                {phase.prerequisites.map((s, i) => (
-                  <span key={s}>
-                    {i > 0 && ", "}
-                    <Link href={`/phases/${s}`} className="text-link">{phases.find((p) => p.slug === s)?.title}</Link>
-                  </span>
-                ))}
-              </p>
-            )}
-          </Card>
-        </div>
-      </Tile>
-
-      <Tile tone="parchment" id="days">
-        <SectionHeading title="Day by day" description="Follow the flow, then check each day off as you finish its practice task." />
-        <div className="mb-8"><DayFlow phase={phase} /></div>
-        <DayChecklist days={phase.days} />
-      </Tile>
-
-      <Tile tone="dark" id="project">
-        <SectionHeading title="Phase project" description="Ship this to lock the phase in." />
-        <Card className="mx-auto max-w-3xl">
-          <h3 className="t-display-md">{phase.project.title}</h3>
-          <p className="t-lead mt-3 text-fg-muted">{phase.project.description}</p>
-          <ul className="mt-6 flex flex-wrap gap-2">
+        {/* Phase capstone project */}
+        <SpotlightCard strong className="p-6 md:p-8">
+          <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-indigo-400 uppercase">
+            <Sparkles size={14} aria-hidden /> Phase Project
+          </div>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight text-white">
+            {phase.project.title}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{phase.project.description}</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
             {phase.project.deliverables.map((d) => (
-              <li key={d} className="t-caption rounded-full border border-line px-3 py-1">{d}</li>
+              <li
+                key={d}
+                className="rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3 py-1 text-xs text-indigo-200"
+              >
+                {d}
+              </li>
             ))}
           </ul>
-        </Card>
-      </Tile>
+        </SpotlightCard>
 
-      <Tile tone="light" id="resources">
-        <SectionHeading title="Resources" description="Curated, high-signal material for this phase." />
-        <div className="mx-auto max-w-3xl"><ResourceList resources={phase.resources} /></div>
-      </Tile>
-
-      <Tile tone="parchment" className="py-12">
-        <div className="flex items-center justify-between gap-4">
-          {prev ? <Link href={`/phases/${prev.slug}`} className="text-link">&lsaquo; {prev.title}</Link> : <span />}
-          {next ? <Link href={`/phases/${next.slug}`} className="text-link">{next.title} &rsaquo;</Link> : <Link href="/progress" className="text-link">View your progress &rsaquo;</Link>}
-        </div>
-      </Tile>
+        {/* Previous / Next navigation */}
+        <nav
+          aria-label="Adjacent phases"
+          className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8"
+        >
+          {prev ? (
+            <Link href={`/phases/${prev.slug}`} className="btn-secondary">
+              <ArrowLeft size={15} /> {prev.title}
+            </Link>
+          ) : (
+            <Link href="/roadmap" className="btn-secondary">
+              <ArrowLeft size={15} /> Roadmap
+            </Link>
+          )}
+          {next ? (
+            <Link href={`/phases/${next.slug}`} className="btn-primary">
+              {next.title} <ArrowRight size={15} />
+            </Link>
+          ) : (
+            <Link href="/progress" className="btn-primary">
+              View Progress <ArrowRight size={15} />
+            </Link>
+          )}
+        </nav>
+      </section>
     </>
   );
 }

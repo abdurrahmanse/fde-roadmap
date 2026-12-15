@@ -1,26 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Tile } from "@/shared/ui/tile";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/shared/ui/reveal";
+import { SpotlightCard } from "@/shared/ui/card";
 
 export function FdeTeaser() {
   return (
-    <Tile tone="dark">
-      <div className="grid items-center gap-12 md:grid-cols-2">
-        <Reveal>
-          <p className="t-tagline text-fg-muted">Why forward deployed?</p>
-          <h2 className="t-display mt-2 text-balance">The engineer who sits next to the customer.</h2>
-          <p className="t-lead mt-4 text-fg-muted">
-            Forward deployed engineers turn messy real-world problems into working software, on site, with the people who use it.
-          </p>
-          <Link href="/fde" className="text-link mt-6 inline-block text-[17px]">What is an FDE? &rsaquo;</Link>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px]">
-            <Image src="/images/fde.jpg" alt="Two glass islands joined by a glowing bridge" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+    <section className="container-page py-20 md:py-28">
+      <Reveal>
+        <SpotlightCard strong className="overflow-hidden p-8 md:p-12">
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <div>
+              <p className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
+                The Destination
+              </p>
+              <h2 className="t-display text-metallic mt-3 text-balance">
+                The engineer who sits next to the customer.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted">
+                Forward Deployed Engineers bridge product and reality — discovering real problems,
+                shipping fast in production, and owning outcomes end to end.
+              </p>
+              <Link href="/fde" className="btn-secondary mt-7">
+                What is an FDE? <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10">
+              <Image
+                src="/images/fde.jpg"
+                alt="Two glass islands connected by a luminous bridge"
+                fill
+                sizes="(min-width: 768px) 520px, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-        </Reveal>
-      </div>
-    </Tile>
+        </SpotlightCard>
+      </Reveal>
+    </section>
   );
 }

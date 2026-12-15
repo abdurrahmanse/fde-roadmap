@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Tile } from "@/shared/ui/tile";
 import { PageHeader } from "@/shared/ui/page-header";
-import { RoadmapGraph } from "@/modules/roadmap/components/roadmap-graph";
+import { RoadmapExplorer } from "@/modules/roadmap/components/roadmap-explorer";
 
-export const metadata: Metadata = { title: "Roadmap", description: "The interactive graph of every phase and prerequisite." };
+export const metadata: Metadata = {
+  title: "Roadmap",
+  description: "Explore every phase as a scroll-driven journey or an interactive dependency graph.",
+};
 
 export default function RoadmapPage() {
   return (
     <>
-      <Tile tone="black" className="pt-16 pb-12">
-        <PageHeader eyebrow="Roadmap" title="Your path, as a graph." description="Arrows show what to learn before what. Branches can be taken in any order. Click a node for details." />
-        <div className="relative mx-auto mt-12 aspect-[16/7] max-w-4xl overflow-hidden rounded-[18px]">
-          <Image src="/images/path.jpg" alt="A glowing winding path across glass platforms" fill priority sizes="896px" className="object-cover" />
-        </div>
-      </Tile>
-      <Tile tone="dark" className="pt-0">
-        <RoadmapGraph className="h-[820px]" />
-      </Tile>
+      <PageHeader
+        eyebrow="Roadmap"
+        title="Your path, step by step."
+        description="Follow the vertical journey as it lights up, or switch to the dependency graph to inspect prerequisites."
+      />
+      <section className="container-page pb-16">
+        <RoadmapExplorer />
+      </section>
     </>
   );
 }

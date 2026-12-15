@@ -11,7 +11,6 @@ const nodeTypes = { phase: PhaseNode };
 
 interface RoadmapGraphProps {
   className?: string;
-  /** Disable pan/zoom and selection for decorative previews. */
   interactive?: boolean;
 }
 
@@ -21,14 +20,14 @@ function Graph({ className, interactive = true }: RoadmapGraphProps) {
   const selectedPhase = nodes.find((n) => n.id === selected)?.data.phase;
 
   return (
-    <div className={cn("tile-dark relative h-[760px] overflow-hidden rounded-[18px]", className)}>
+    <div className={cn("glass relative h-[760px] overflow-hidden rounded-3xl", className)}>
       <ReactFlow
         nodes={nodes.map((n) => ({ ...n, selected: n.id === selected }))}
         edges={edges}
         nodeTypes={nodeTypes}
         fitView
-        fitViewOptions={{ padding: 0.12 }}
-        minZoom={0.3}
+        fitViewOptions={{ padding: 0.14 }}
+        minZoom={0.35}
         maxZoom={1.4}
         nodesDraggable={false}
         nodesConnectable={false}
@@ -41,16 +40,16 @@ function Graph({ className, interactive = true }: RoadmapGraphProps) {
         onPaneClick={() => setSelected(null)}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="#48484a" />
+        <Background variant={BackgroundVariant.Dots} gap={24} size={1.2} color="rgba(255,255,255,0.12)" />
         {interactive && <Controls showInteractive={false} position="bottom-left" />}
         {interactive && (
           <MiniMap
             pannable
             zoomable
             position="bottom-right"
-            className="!hidden md:!block !rounded-xl !border !border-line"
-            maskColor="rgb(0 0 0 / 0.35)"
-            nodeColor="#2997ff"
+            className="!hidden md:!block !rounded-xl !border !border-white/10"
+            maskColor="rgba(5, 5, 10, 0.72)"
+            nodeColor="#818cf8"
           />
         )}
       </ReactFlow>

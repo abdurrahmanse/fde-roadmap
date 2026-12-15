@@ -6,17 +6,44 @@ interface PageHeaderProps {
   title: React.ReactNode;
   description?: React.ReactNode;
   className?: string;
+  align?: "center" | "left";
   children?: React.ReactNode;
 }
 
-/** Centered hero block for the top of each page; place inside a Tile. */
-export function PageHeader({ eyebrow, title, description, className, children }: PageHeaderProps) {
+export function PageHeader({
+  eyebrow,
+  title,
+  description,
+  className,
+  align = "center",
+  children,
+}: PageHeaderProps) {
+  const centered = align === "center";
   return (
-    <Reveal className={cn("mx-auto max-w-3xl text-center", className)}>
-      {eyebrow && <p className="t-tagline mb-3 text-fg-muted">{eyebrow}</p>}
-      <h1 className="t-hero text-balance">{title}</h1>
-      {description && <p className="t-lead mt-5 text-pretty text-fg-muted">{description}</p>}
-      {children && <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>}
-    </Reveal>
+    <header
+      className={cn(
+        "container-page pt-32 pb-12 md:pt-40 md:pb-16",
+        centered && "text-center",
+        className,
+      )}
+    >
+      <Reveal className={cn(centered && "mx-auto flex flex-col items-center")}>
+        {eyebrow && (
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium tracking-wider text-indigo-300 uppercase">
+            <span className="size-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]" />
+            {eyebrow}
+          </div>
+        )}
+        <h1 className="t-hero text-metallic max-w-4xl text-balance">{title}</h1>
+        {description && (
+          <p className="t-lead mt-5 max-w-2xl text-pretty text-muted">{description}</p>
+        )}
+        {children && (
+          <div className={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}>
+            {children}
+          </div>
+        )}
+      </Reveal>
+    </header>
   );
 }

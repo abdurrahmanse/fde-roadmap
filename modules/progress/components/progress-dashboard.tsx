@@ -1,69 +1,119 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
-import { Card } from "@/shared/ui/card";
+import { SpotlightCard } from "@/shared/ui/card";
 import { ProgressBar } from "./progress-bar";
 import { useProgress } from "../store";
-import { allDays, phases, totalDays, totalHours } from "@/modules/roadmap/data";
+import { allDays, phases, totalDays } from "@/modules/roadmap/data";
 
 export function ProgressDashboard() {
   const completed = useProgress((s) => s.completed);
   const reset = useProgress((s) => s.reset);
 
   const percent = Math.round((completed.length / totalDays) * 100);
-  const hoursDone = allDays.filter((d) => completed.includes(d.day)).reduce((s, d) => s + d.hours, 0);
   const nextDay = allDays.find((d) => !completed.includes(d.day));
   const data = phases.map((p) => ({
     name: String(p.order).padStart(2, "0"),
     title: p.title,
-    percent: Math.round((p.days.filter((d) => completed.includes(d.day)).length / p.days.length) * 100),
+    percent: Math.round(
+      (p.days.filter((d) => completed.includes(d.day)).length / p.days.length) * 100,
+    ),
   }));
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-5 md:grid-cols-3">
-        <Card>
-          <p className="t-caption text-fg-muted">Overall</p>
-          <p className="t-hero mt-1">{percent}%</p>
-          <ProgressBar value={percent} className="mt-4" label="Overall progress" />
-        </Card>
-        <Card>
-          <p className="t-caption text-fg-muted">Days completed</p>
-          <p className="t-hero mt-1">{completed.length}<span className="t-lead text-fg-muted"> / {totalDays}</span></p>
-        </Card>
-        <Card>
-          <p className="t-caption text-fg-muted">Hours practiced</p>
-          <p className="t-hero mt-1">{hoursDone}<span className="t-lead text-fg-muted"> / {totalHours}</span></p>
-        </Card>
+    <div className="mx-auto max-w-4xl space-y-5">
+      <div className="grid gap-5 md:grid-cols-2">
+        <SpotlightCard interactive>
+          <p className="font-mono text-xs tracking-wider text-indigo-400 uppercase">Overall</p>
+          <p className="t-hero text-metallic mt-2 tabular-nums">{percent}%</p>
+          <ProgressBar value={percent} className="mt-5" label="Overall progress" />
+        </SpotlightCard>
+        <SpotlightCard interactive>
+          <p className="font-mono text-xs tracking-wider text-indigo-400 uppercase">
+            Days completed
+          </p>
+          <p className="t-hero text-metallic mt-2 tabular-nums">
+            {completed.length}
+            <span className="text-2xl font-normal text-subtle"> / {totalDays}</span>
+          </p>
+          <p className="mt-4 text-sm text-muted">
+            {completed.length === 0
+              ? "Check off Day 1 to light up your path."
+              : `${totalDays - completed.length} days remaining.`}
+          </p>
+        </SpotlightCard>
       </div>
 
-      <Card>
-        <h2 className="t-tagline">Progress by phase</h2>
-        <div className="mt-4 h-64" role="img" aria-label="Bar chart of completion percentage for each phase">
+      <SpotlightCard strong className="p-6 md:p-8">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-base font-semibold tracking-tight text-white">Progress by phase</h2>
+          <span className="font-mono text-xs text-subtle">01 – 10</span>
+        </div>
+        <div className="mt-6 h-64" role="img" aria-label="Bar chart of completion percentage for each phase">
           <ResponsiveContainer>
             <BarChart data={data}>
-              <CartesianGrid vertical={false} stroke="#e0e0e0" />
-              <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
-              <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 12 }} unit="%" width={44} />
-              <Tooltip cursor={{ fill: "rgba(0,0,0,0.04)" }} formatter={(v) => [`${v}%`, "Complete"]} labelFormatter={(_, p) => p?.[0]?.payload?.title} />
+              <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" />
+              <XAxis
+                dataKey="name"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12, fill: "#9494a8" }}
+              />
+              <YAxis
+                domain={[0, 100]}
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12, fill: "#9494a8" }}
+                unit="%"
+                width={44}
+              />
+              <Tooltip
+                cursor={{ fill: "rgba(99, 102, 241, 0.08)" }}
+                contentStyle={{
+                  background: "rgba(12, 12, 22, 0.95)",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  borderRadius: 12,
+                  color: "#f5f5fa",
+                  fontSize: 13,
+                }}
+                formatter={(v) => [`${v}%`, "Complete"]}
+                labelFormatter={(_, p) => p?.[0]?.payload?.title}
+              />
               <Bar dataKey="percent" radius={[6, 6, 0, 0]}>
-                {data.map((d) => <Cell key={d.name} fill={d.percent === 100 ? "#0066cc" : "#7ab4ec"} />)}
+                {data.map((d) => (
+                  <Cell
+                    key={d.name}
+                    fill={d.percent === 100 ? "#818cf8" : "rgba(99, 102, 241, 0.45)"}
+                  />
+                ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </Card>
+      </SpotlightCard>
 
-      <div className="flex flex-col items-center justify-between gap-4 rounded-[18px] border border-line bg-card p-6 sm:flex-row">
+      <SpotlightCard className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         {nextDay ? (
-          <p className="t-body-strong">Up next: Day {nextDay.day} · {nextDay.title}</p>
+          <div>
+            <p className="font-mono text-[11px] tracking-wider text-indigo-400 uppercase">
+              Up next
+            </p>
+            <p className="mt-1 text-base font-medium text-white">
+              Day {nextDay.day} · {nextDay.title}
+            </p>
+          </div>
         ) : (
-          <p className="t-body-strong">All days complete. Congratulations!</p>
+          <p className="text-base font-medium text-white">All 60 days complete. Outstanding.</p>
         )}
-        <div className="flex gap-3">
-          {nextDay && <Link href={`/phases/${nextDay.phaseSlug}#days`} className="btn-primary">Continue</Link>}
+        <div className="flex flex-wrap gap-3">
+          {nextDay && (
+            <Link href={`/phases/${nextDay.phaseSlug}`} className="btn-primary">
+              Continue <ArrowRight size={15} />
+            </Link>
+          )}
           <button
             type="button"
             className="btn-secondary"
@@ -74,10 +124,10 @@ export function ProgressDashboard() {
               }
             }}
           >
-            Reset
+            <RotateCcw size={14} /> Reset
           </button>
         </div>
-      </div>
+      </SpotlightCard>
     </div>
   );
 }
