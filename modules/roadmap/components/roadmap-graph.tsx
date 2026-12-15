@@ -40,7 +40,6 @@ function Graph({ className, interactive = true }: RoadmapGraphProps) {
         onNodeClick={interactive ? (_, node: PhaseFlowNode) => setSelected(node.id) : undefined}
         onPaneClick={() => setSelected(null)}
         proOptions={{ hideAttribution: true }}
-        colorMode="dark"
       >
         <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="#48484a" />
         {interactive && <Controls showInteractive={false} position="bottom-left" />}

@@ -14,7 +14,6 @@ export const allProjects = phases.map((p) => ({
   ...p.project,
   phaseSlug: p.slug,
   phaseTitle: p.title,
-  accent: p.accent,
   level: p.level,
   order: p.order,
 }));

@@ -26,6 +26,7 @@ const registry: Record<string, LucideIcon> = {
   "shield-check": ShieldCheck,
 };
 
-export function getIcon(name: string): LucideIcon {
-  return registry[name] ?? BookOpen;
+export function PhaseGlyph({ name, ...props }: { name: string } & React.ComponentProps<LucideIcon>) {
+  const Icon = registry[name] ?? BookOpen;
+  return <Icon {...props} />;
 }

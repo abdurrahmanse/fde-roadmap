@@ -78,7 +78,6 @@ function Flow({ phase }: { phase: Phase }) {
         zoomOnScroll={false}
         preventScrolling={false}
         proOptions={{ hideAttribution: true }}
-        colorMode="light"
       >
         <Background variant={BackgroundVariant.Dots} gap={22} size={1.2} color="#d2d2d7" />
       </ReactFlow>
