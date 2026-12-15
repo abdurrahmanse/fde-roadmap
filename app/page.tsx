@@ -1,7 +1,7 @@
 import { Hero } from "@/modules/landing/components/hero";
 import { FdeTeaser } from "@/modules/landing/components/fde-teaser";
 import { FinalCta } from "@/modules/landing/components/final-cta";
-import { VerticalRoadmapPath } from "@/modules/roadmap/components/vertical-roadmap-path";
+import { JourneyBento } from "@/modules/roadmap/components/journey-bento";
 import { SectionHeading } from "@/shared/ui/section-heading";
 
 export default function HomePage() {
@@ -11,10 +11,10 @@ export default function HomePage() {
       <section className="container-page py-12 sm:py-16 lg:py-24">
         <SectionHeading
           eyebrow="The Journey"
-          title="Ten phases. One luminous path."
-          description="Scroll down to step through every stage — from web fundamentals to embedded customer engineering."
+          title="Ten phases. Engineered for momentum."
+          description="Filter by track, preview every capstone build, and jump straight into any phase."
         />
-        <VerticalRoadmapPath className="mx-auto max-w-4xl xl:max-w-5xl" />
+        <JourneyBento />
       </section>
       <FdeTeaser />
       <FinalCta />

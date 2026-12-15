@@ -13,7 +13,7 @@ export default function RoadmapPage() {
       <PageHeader
         eyebrow="Roadmap"
         title="Your path, step by step."
-        description="Follow the vertical journey as it lights up, or switch to the dependency graph to inspect prerequisites."
+        description="Filter the interactive Bento explorer by track, or switch to the dependency graph to inspect prerequisites."
       />
       <section className="container-page pb-16">
         <RoadmapExplorer />

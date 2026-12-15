@@ -43,8 +43,8 @@ A **Forward Deployed Engineer (FDE)** is a software engineer embedded directly a
 
 | Route | Description |
 |---|---|
-| `/` | Landing page with luminous hero showcase, scroll-driven vertical roadmap path, FDE overview teaser, and call to action |
-| `/roadmap` | Dual-mode roadmap explorer: switch via Radix Tabs between the **Journey Path** (scroll-linked vertical beam) and the **Dependency Graph** (interactive React Flow graph with detail drawer) |
+| `/` | Landing page with luminous hero showcase, interactive asymmetric Bento Journey explorer, FDE overview teaser, and call to action |
+| `/roadmap` | Dual-mode roadmap explorer: switch via Radix Tabs between the **Bento Explorer** (track-filtered spatial grid) and the **Dependency Graph** (interactive React Flow graph with detail drawer) |
 | `/phases/[slug]` | Dedicated page for each of the 10 phases with key outcomes, serpentine day-flow graph, interactive day checklist (with confetti celebration on phase completion), and phase project |
 | `/fde` | Concise breakdown of the Forward Deployed Engineer role and its 3 core pillars |
 | `/progress` | Local progress dashboard with completion stats, Recharts bar chart by phase, next-day shortcut, and reset control |
@@ -85,7 +85,7 @@ app/                            # Thin Next.js App Router pages & metadata
 └── sitemap.ts / robots.ts      # SEO routes
 
 modules/                        # Domain-scoped feature modules
-├── roadmap/                    # Phase data (01–10), selectors, graph builder, VerticalRoadmapPath, RoadmapGraph, DayFlow
+├── roadmap/                    # Phase data (01–10), selectors, graph builder, JourneyBento, RoadmapGraph, DayFlow
 ├── timeline/                   # Interactive DayChecklist with Radix Checkbox & confetti
 ├── progress/                   # Zustand persisted store, hooks, ProgressBar, ProgressDashboard (Recharts)
 └── landing/                    # Hero, FdeTeaser, FinalCta
