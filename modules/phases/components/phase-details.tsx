@@ -1,7 +1,8 @@
 "use client";
 
+import { use } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
@@ -10,25 +11,10 @@ import { DayFlow } from "@/modules/roadmap/components/day-flow";
 import { DayChecklist } from "@/modules/timeline/components/day-checklist";
 import { getAdjacentPhases, getPhase } from "@/modules/roadmap/data";
 
-export function PhaseDetails() {
-  const params = useParams<{ slug?: string }>();
-  const slug = typeof params?.slug === "string" ? params.slug : "";
-  const phase = slug ? getPhase(slug) : undefined;
-
-  if (!phase) {
-    return (
-      <section className="container-page flex min-h-[70dvh] flex-col items-center justify-center pt-28 text-center">
-        <p className="font-mono text-xs tracking-widest text-accent-text uppercase">404</p>
-        <h1 className="t-hero text-metallic mt-3">Phase not found.</h1>
-        <p className="t-lead mt-4 max-w-md text-muted">
-          Pick a phase from the roadmap to continue your journey.
-        </p>
-        <Link href="/roadmap" className="btn-primary mt-8">
-          Open Roadmap <ArrowRight size={16} />
-        </Link>
-      </section>
-    );
-  }
+export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
+  const phase = getPhase(slug);
+  if (!phase) notFound();
 
   const { prev, next } = getAdjacentPhases(phase.slug);
 

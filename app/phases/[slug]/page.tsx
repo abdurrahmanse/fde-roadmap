@@ -25,10 +25,10 @@ function PhaseFallback() {
   );
 }
 
-export default function PhasePage() {
+export default function PhasePage({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <Suspense fallback={<PhaseFallback />}>
-      <PhaseDetails />
+      <PhaseDetails params={params} />
     </Suspense>
   );
 }
