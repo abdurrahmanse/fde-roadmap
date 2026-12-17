@@ -5,12 +5,29 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SpotlightCard } from "@/shared/ui/card";
 import { SectionDivider } from "@/shared/ui/divider";
+import { JsonLd } from "@/shared/ui/json-ld";
 import { Reveal } from "@/shared/ui/reveal";
 import { FdeFaq } from "@/modules/fde/components/fde-faq";
+import { fdeFaqs } from "@/modules/fde/data/faqs";
+import { siteConfig } from "@/shared/config/site";
+
+const title = "What is a Forward Deployed Engineer?";
+const description =
+  "Understand the Forward Deployed Engineer (FDE) role: customer discovery, rapid production frontend engineering, and product feedback.";
 
 export const metadata: Metadata = {
   title: "What is an FDE?",
-  description: "The forward deployed engineer role, in short.",
+  description,
+  alternates: { canonical: "/fde" },
+  openGraph: {
+    title: `${title} · ${siteConfig.name}`,
+    description,
+    url: "/fde",
+  },
+  twitter: {
+    title: `${title} · ${siteConfig.name}`,
+    description,
+  },
 };
 
 const pillars = [
@@ -53,8 +70,38 @@ const comparisons = [
 ];
 
 export default function FdePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "What is an FDE?",
+            item: `${siteConfig.url}/fde`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: fdeFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.a,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHeader
         eyebrow="The Role"
         title={

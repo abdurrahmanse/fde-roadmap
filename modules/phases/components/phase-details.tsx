@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Badge } from "@/shared/ui/badge";
+import { JsonLd } from "@/shared/ui/json-ld";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
 import { SpotlightCard } from "@/shared/ui/card";
 import { ProgressBar } from "@/modules/progress/components/progress-bar";
@@ -27,6 +28,7 @@ import { useProgress } from "@/modules/progress/store";
 import { DayFlow } from "@/modules/roadmap/components/day-flow";
 import { DayChecklist } from "@/modules/timeline/components/day-checklist";
 import { getAdjacentPhases, getPhase, phases } from "@/modules/roadmap/data";
+import { siteConfig } from "@/shared/config/site";
 import type { Resource } from "@/modules/roadmap/types";
 
 const resourceKindLabel: Record<Resource["kind"], string> = {
@@ -81,6 +83,39 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
     .map((s) => phases.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Roadmap",
+            item: `${siteConfig.url}/roadmap`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: phase.title,
+            item: `${siteConfig.url}/phases/${phase.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "LearningResource",
+        name: `Phase ${String(phase.order).padStart(2, "0")}: ${phase.title}`,
+        description: phase.summary,
+        educationalLevel: phase.level,
+        timeRequired: `PT${phase.totalHours}H`,
+        teaches: phase.skills,
+        url: `${siteConfig.url}/phases/${phase.slug}`,
+      },
+    ],
+  };
+
   const onToggleAll = () => {
     const dayNumbers = phase.days.map((d) => d.day);
     if (allComplete) {
@@ -95,6 +130,7 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
 
   return (
     <>
+      <JsonLd data={jsonLd} />
       <PageHeader
         eyebrow={`Phase ${String(phase.order).padStart(2, "0")} · Days ${phase.startDay}–${phase.endDay} · ${phase.level}`}
         title={phase.title}

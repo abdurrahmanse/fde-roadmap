@@ -83,19 +83,25 @@ app/                            # Thin Next.js App Router pages & metadata
 ├── fde/page.tsx                # What is an FDE?
 ├── progress/page.tsx           # Progress dashboard & skill radar
 ├── not-found.tsx / error.tsx   # Custom 404 & error boundary
-└── sitemap.ts / robots.ts      # SEO routes
+├── favicon.ico / icon.svg      # Custom FDE brand favicons
+├── apple-icon.tsx              # Generated 180×180 Apple touch icon
+├── opengraph-image.tsx         # Generated 1200×630 Open Graph social card
+├── twitter-image.tsx           # Generated 1200×630 Twitter summary card
+├── manifest.ts                 # PWA Web App Manifest
+└── sitemap.ts / robots.ts      # SEO routes with priorities & host
 
 modules/                        # Domain-scoped feature modules
 ├── roadmap/                    # Phase data (01–10), selectors, graph builder, JourneyBento, RoadmapGraph, DayFlow
-├── phases/                     # PhaseDetails view (progress bar, resources, adjacent navigation)
+├── phases/                     # PhaseDetails view (progress bar, resources, JSON-LD, adjacent navigation)
 ├── timeline/                   # Interactive DayChecklist with Radix Checkbox, topic tags & confetti
 ├── progress/                   # Zustand persisted store, hooks (usePhaseProgress, useNextStep), ContinueButton, ProgressDashboard, SkillRadar
-├── fde/                        # FdeFaq (Radix Accordion)
+├── fde/                        # FdeFaq (Radix Accordion) & shared FAQ data
 └── landing/                    # Hero, MomentumStrip, FdeTeaser, FinalCta
 
 shared/                         # Cross-cutting UI & infrastructure
-├── ui/                         # SpotlightCard, PageHeader, SectionHeading, PhaseIcon, Reveal
-├── layout/                     # SiteHeader, CommandMenu (⌘K), ThemeToggle, SiteFooter
+├── ui/                         # BrandMark, Badge, SectionDivider, JsonLd, SpotlightCard, PageHeader, SectionHeading, PhaseIcon, Reveal
+├── seo/                        # Dynamic ImageResponse social card generator
+├── layout/                     # ScrollProgress, SiteHeader, CommandMenu (⌘K), ThemeToggle, SiteFooter
 ├── providers/                  # AppProviders, ThemeStore
 ├── config/                     # Site metadata & navigation links
 └── lib/                        # cn, icon registry, useMounted
