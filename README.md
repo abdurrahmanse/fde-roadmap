@@ -43,32 +43,33 @@ A **Forward Deployed Engineer (FDE)** is a software engineer embedded directly a
 
 | Route | Description |
 |---|---|
-| `/` | Landing page with luminous hero showcase, interactive asymmetric Bento Journey explorer, FDE overview teaser, and call to action |
-| `/roadmap` | Dual-mode roadmap explorer: switch via Radix Tabs between the **Bento Explorer** (track-filtered spatial grid) and the **Dependency Graph** (interactive React Flow graph with detail drawer) |
-| `/phases/[slug]` | Dedicated page for each of the 10 phases with key outcomes, serpentine day-flow graph, interactive day checklist (with confetti celebration on phase completion), and phase project |
-| `/fde` | Concise breakdown of the Forward Deployed Engineer role and its 3 core pillars |
-| `/progress` | Local progress dashboard with completion stats, Recharts bar chart by phase, next-day shortcut, and reset control |
+| `/` | Landing page with luminous hero showcase, live momentum metrics strip, interactive asymmetric Bento Journey explorer, FDE overview teaser, and smart Continue CTA |
+| `/roadmap` | Dual-mode roadmap explorer (URL-synced via `?view=graph`): switch via Radix Tabs between the **Bento Explorer** (track-filtered spatial grid) and the **Dependency Graph** (interactive React Flow graph with detail drawer) |
+| `/phases/[slug]` | Dedicated page for each of the 10 phases with prerequisites, outcomes, bulk phase progress toggle, serpentine day-flow graph, topic-tagged day checklist (with confetti celebration), phase project, and curated resources |
+| `/fde` | Breakdown of the Forward Deployed Engineer role: 3 core pillars, SWE vs FDE vs SE comparison, and Radix Accordion FAQ |
+| `/progress` | Local progress dashboard with animated `NumberFlow` counters (progress %, days, hours), Recharts phase bar chart & FDE skill radar, summary copy, next-day shortcut, and Radix AlertDialog reset |
 
 Additional capabilities:
-- **Dark & Light Mode Switch** — Persisted in `localStorage` with a pre-hydration init script to prevent theme flash.
+- **Dark & Light Mode Switch** — Persisted in `localStorage` via Zustand (`fde-theme`) with semantic CSS variables across all surfaces, graphs, and charts.
+- **Smart Continue CTA** — Dynamically adapts from `Start Day 1` to `Continue Day X` across the header, hero, and footer CTA based on your completed days.
 - **Multi-Layer Gradient Backdrop** — Deep obsidian/indigo/violet aurora gradient in Dark mode and airy ice-blue/lavender/sky gradient in Light mode.
 - **Spotlight Glass Cards** — Mouse-tracking radial spotlight glow on interactive cards (Linear / Raycast aesthetic).
-- **Command Palette (`⌘K` / `Ctrl+K`)** — Instant keyboard search across all pages, phases, and skills.
+- **Command Palette (`⌘K` / `Ctrl+K`)** — Instant keyboard search across all pages, phases, skills, all 60 days, and quick actions (theme toggle & next step).
 - **Private Local Progress** — All completed days are stored in `localStorage` via Zustand; nothing leaves your browser.
 
 ---
 
 ## 5-Device Responsive Design
 
-The layout, typography (`clamp`), navigation, vertical roadmap spine, interactive graph, detail drawer, and charts adapt cleanly across 5 device classes:
+The layout, typography (`clamp`), navigation, Bento grid, interactive graph, detail drawer, and charts adapt cleanly across 5 device classes:
 
 | Device Class | Breakpoint | Tailwind Prefix | Layout Adaptation |
 |---|---|---|---|
-| **Small Mobile** | `< 480px` | default | Compact floating header (logo mark + actions), stacked full-width CTAs, left-aligned 36px roadmap rail, bottom-sheet graph drawer |
-| **Large Mobile** | `480px – 639px` | `xs:` | Brand title visible in header, inline CTA row, 2-column outcome grids, 44px roadmap rail |
-| **Tablet** | `640px – 1023px` | `sm:` / `md:` | Full header nav pill bar + `Start Day 1` button, alternating 2-column center-spine vertical roadmap, right-side graph detail panel |
-| **Laptop** | `1024px – 1439px` | `lg:` / `xl:` | Expanded container (`min(100% - 3rem, 1360px)`), full-height interactive React Flow graph (`760px`), serpentine day-flow graph on phase pages |
-| **Desktop / Ultrawide** | `1440px+` | `2xl:` / `3xl:` | Generous outer gutters, wider showcase frames (`max-w-6xl`), `820px` dependency graph canvas, balanced typography ceiling |
+| **Small Mobile** | `< 480px` | default | Compact floating header (logo mark + actions), stacked full-width CTAs, 2x2 metrics strip, single-column Bento & checklist, bottom-sheet graph drawer |
+| **Large Mobile** | `480px – 639px` | `xs:` | Brand title visible in header, inline CTA row, 2-column outcome & progress grids |
+| **Tablet** | `640px – 1023px` | `sm:` / `md:` | Full header nav pill bar + smart Continue pill, 2-column Bento grid, 4-column metrics strip, right-side graph detail panel |
+| **Laptop** | `1024px – 1439px` | `lg:` / `xl:` | 12-column asymmetric Bento grid, full-height interactive React Flow graph (`760px`), serpentine day-flow graph, side-by-side Bar + Radar charts |
+| **Desktop / Ultrawide** | `1440px+` | `2xl:` / `3xl:` | Generous outer gutters (`max-w-[1360px]`), wider showcase frames (`max-w-6xl`), `820px` dependency graph canvas, balanced typography ceiling |
 
 ---
 
@@ -77,18 +78,20 @@ The layout, typography (`clamp`), navigation, vertical roadmap spine, interactiv
 ```text
 app/                            # Thin Next.js App Router pages & metadata
 ├── page.tsx                    # Landing page
-├── roadmap/page.tsx            # Journey Path + Dependency Graph
-├── phases/[slug]/page.tsx      # 10 statically generated phase pages
+├── roadmap/page.tsx            # Bento Explorer + Dependency Graph
+├── phases/[slug]/page.tsx      # 10 statically generated phase pages (via React.use(params) + Suspense)
 ├── fde/page.tsx                # What is an FDE?
-├── progress/page.tsx           # Progress dashboard
+├── progress/page.tsx           # Progress dashboard & skill radar
 ├── not-found.tsx / error.tsx   # Custom 404 & error boundary
 └── sitemap.ts / robots.ts      # SEO routes
 
 modules/                        # Domain-scoped feature modules
 ├── roadmap/                    # Phase data (01–10), selectors, graph builder, JourneyBento, RoadmapGraph, DayFlow
-├── timeline/                   # Interactive DayChecklist with Radix Checkbox & confetti
-├── progress/                   # Zustand persisted store, hooks, ProgressBar, ProgressDashboard (Recharts)
-└── landing/                    # Hero, FdeTeaser, FinalCta
+├── phases/                     # PhaseDetails view (progress bar, resources, adjacent navigation)
+├── timeline/                   # Interactive DayChecklist with Radix Checkbox, topic tags & confetti
+├── progress/                   # Zustand persisted store, hooks (usePhaseProgress, useNextStep), ContinueButton, ProgressDashboard, SkillRadar
+├── fde/                        # FdeFaq (Radix Accordion)
+└── landing/                    # Hero, MomentumStrip, FdeTeaser, FinalCta
 
 shared/                         # Cross-cutting UI & infrastructure
 ├── ui/                         # SpotlightCard, PageHeader, SectionHeading, PhaseIcon, Reveal
@@ -98,7 +101,7 @@ shared/                         # Cross-cutting UI & infrastructure
 └── lib/                        # cn, icon registry, useMounted
 ```
 
-> Adding or editing a phase in `modules/roadmap/data/phases/` automatically updates the vertical path, dependency graph, static routes, command search, sitemap, and progress tracker.
+> Adding or editing a phase in `modules/roadmap/data/phases/` automatically updates the Bento explorer, dependency graph, static routes, command search, sitemap, and progress tracker.
 
 ---
 
@@ -107,8 +110,8 @@ shared/                         # Cross-cutting UI & infrastructure
 - **Framework:** Next.js 16 (App Router, Turbopack, Cache Components) & React 19
 - **Language:** TypeScript 5
 - **Styling:** Tailwind CSS 4, custom CSS design tokens, `tw-animate-css`
-- **UI Primitives:** Radix UI (`Dialog`, `Tabs`, `Checkbox`, `VisuallyHidden`), `cmdk`, `lucide-react`, `sonner`
-- **Motion & Visualization:** Framer Motion (scroll-linked animations), React Flow (`@xyflow/react`), Recharts, `canvas-confetti`
+- **UI Primitives:** Radix UI (`Dialog`, `Tabs`, `Checkbox`, `AlertDialog`, `Accordion`, `VisuallyHidden`), `cmdk`, `lucide-react`, `sonner`
+- **Motion & Visualization:** Framer Motion, `@number-flow/react`, React Flow (`@xyflow/react`), Recharts (`BarChart`, `RadarChart`), `canvas-confetti`
 - **State:** Zustand (persisted to `localStorage`)
 
 ---
