@@ -6,10 +6,10 @@ import { SpotlightCard } from "@/shared/ui/card";
 
 export function FdeTeaser() {
   return (
-    <section className="container-page py-20 md:py-28">
+    <section className="container-page py-12 xs:py-14 md:py-20 lg:py-24 2xl:py-28">
       <Reveal>
-        <SpotlightCard strong className="overflow-hidden p-8 md:p-12">
-          <div className="grid items-center gap-10 md:grid-cols-2">
+        <SpotlightCard strong className="overflow-hidden p-5 xs:p-6 md:p-10 lg:p-12">
+          <div className="grid items-center gap-6 xs:gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
             <div>
               <p className="font-mono text-xs tracking-widest text-accent-text uppercase">
                 The Destination
@@ -21,7 +21,7 @@ export function FdeTeaser() {
                 Forward Deployed Engineers bridge product and reality — discovering real problems,
                 shipping fast in production, and owning outcomes end to end.
               </p>
-              <Link href="/fde" className="btn-secondary mt-7">
+              <Link href="/fde" className="btn-secondary mt-6 w-full xs:mt-7 xs:w-auto">
                 What is an FDE? <ArrowRight size={15} />
               </Link>
             </div>

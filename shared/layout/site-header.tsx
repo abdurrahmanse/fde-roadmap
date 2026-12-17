@@ -19,7 +19,7 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 sm:top-4">
       <div className="container-page">
-        <div className="glass-strong flex h-12 items-center justify-between gap-2 rounded-full px-2.5 pl-3 xs:h-13 xs:gap-3 sm:h-14 sm:px-3 sm:pl-4 lg:px-4">
+        <div className="glass-strong flex h-12 items-center justify-between gap-2 rounded-full px-2.5 pl-3 xs:h-13 xs:gap-3 sm:h-14 sm:px-3 sm:pl-4 lg:px-4 2xl:h-15">
           <Link href="/" className="group flex items-center gap-2 font-semibold tracking-tight text-ink sm:gap-2.5">
             <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white shadow-[0_0_16px_rgba(99,102,241,0.5)] transition-transform duration-200 group-hover:scale-105">
               F
@@ -27,7 +27,7 @@ export function SiteHeader() {
             <span className="hidden text-sm font-semibold tracking-tight xs:inline">{siteConfig.name}</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main" className="hidden items-center md:flex md:gap-0.5 lg:gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -36,7 +36,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-4 py-1.5 text-sm transition-colors",
+                    "relative rounded-full px-3 py-1.5 text-sm transition-colors lg:px-4",
                     active ? "font-medium text-ink" : "text-muted hover:text-ink",
                   )}
                 >

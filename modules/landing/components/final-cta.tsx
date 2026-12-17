@@ -4,9 +4,9 @@ import { ContinueButton } from "@/modules/progress/components/continue-button";
 
 export function FinalCta() {
   return (
-    <section className="container-page py-16 md:py-24">
+    <section className="container-page py-10 xs:py-12 md:py-16 lg:py-20 2xl:py-24">
       <Reveal>
-        <div className="glass-strong relative overflow-hidden rounded-3xl px-6 py-16 text-center md:px-12 md:py-20">
+        <div className="glass-strong relative overflow-hidden rounded-2xl px-5 py-10 text-center xs:px-6 xs:py-12 sm:rounded-3xl md:px-12 md:py-16 2xl:py-20">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[420px] -translate-x-1/2 rounded-full bg-indigo-500/25 blur-3xl"

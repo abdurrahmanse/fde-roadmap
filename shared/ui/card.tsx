@@ -34,7 +34,7 @@ export function SpotlightCard({
       ref={ref}
       onMouseMove={interactive ? handleMouseMove : onMouseMove}
       className={cn(
-        "group/card relative overflow-hidden rounded-2xl p-6",
+        "group/card relative overflow-hidden rounded-2xl p-4 xs:p-5 sm:p-6",
         strong ? "glass-strong" : "glass",
         interactive &&
           "transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong",

@@ -24,8 +24,8 @@ export function MomentumStrip() {
               key={m.label}
               className={
                 i === 1
-                  ? "border-l border-line px-5 py-4 text-center md:border-l-0 md:py-5"
-                  : "px-5 py-4 text-center md:py-5"
+                  ? "border-l border-line px-3 py-3.5 text-center xs:px-4 xs:py-4 md:border-l-0 md:py-5 2xl:py-6"
+                  : "px-3 py-3.5 text-center xs:px-4 xs:py-4 md:py-5 2xl:py-6"
               }
             >
               <p className="font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums sm:text-3xl">
@@ -40,7 +40,7 @@ export function MomentumStrip() {
 
           <Link
             href="/progress"
-            className="group border-l border-line px-5 py-4 text-center transition-colors hover:bg-accent-soft md:border-l-0 md:py-5"
+            className="group border-l border-line px-3 py-3.5 text-center transition-colors hover:bg-accent-soft xs:px-4 xs:py-4 md:border-l-0 md:py-5 2xl:py-6"
           >
             <p className="font-mono text-2xl font-semibold tracking-tight text-accent-text tabular-nums sm:text-3xl">
               <NumberFlow value={percent} suffix="%" />

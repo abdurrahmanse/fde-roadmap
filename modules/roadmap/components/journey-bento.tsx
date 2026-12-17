@@ -64,7 +64,7 @@ function BentoPhaseCard({
         interactive
         strong={featured}
         className={cn(
-          "flex h-full flex-col justify-between p-5 xs:p-6",
+          "flex h-full flex-col justify-between p-4 xs:p-5 lg:p-6 2xl:p-7",
           featured && "border-indigo-400/35",
           complete && "border-indigo-400/50 bg-accent-soft",
         )}
@@ -72,7 +72,7 @@ function BentoPhaseCard({
         {/* Oversized architectural watermark number */}
         <span
           aria-hidden
-          className="pointer-events-none absolute -right-2 -bottom-5 font-mono text-[6.5rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-all duration-500 select-none group-hover:scale-105 group-hover:text-indigo-500/[0.11]"
+          className="pointer-events-none absolute -right-2 -bottom-4 font-mono text-[4.5rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-all duration-500 select-none group-hover:scale-105 group-hover:text-indigo-500/[0.11] xs:-bottom-5 xs:text-[5.5rem] lg:text-[6.5rem] 2xl:text-[7.5rem]"
         >
           {num}
         </span>
@@ -171,7 +171,7 @@ export function JourneyBento({ className }: { className?: string }) {
         <div
           role="tablist"
           aria-label="Filter journey by track"
-          className="glass inline-flex flex-wrap justify-center gap-1 rounded-2xl p-1.5 sm:rounded-full"
+          className="glass grid w-full grid-cols-2 gap-1 rounded-2xl p-1.5 xs:inline-flex xs:w-auto xs:flex-wrap xs:justify-center sm:rounded-full"
         >
           {tracks.map((t) => {
             const active = track === t.id;
@@ -207,7 +207,7 @@ export function JourneyBento({ className }: { className?: string }) {
       {/* Asymmetric 12-Column Creative Bento Grid */}
       <motion.div
         layout
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12"
+        className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-12 lg:gap-5 2xl:gap-6"
       >
         <AnimatePresence mode="popLayout">
           {visible.map((phase) => {
@@ -223,6 +223,7 @@ export function JourneyBento({ className }: { className?: string }) {
                       : "lg:col-span-4";
             const wide = span === "lg:col-span-7" || span === "lg:col-span-6";
             const featured = phase.order === 1 || phase.order === 10;
+            const tabletSpan = track === "all" && featured ? "md:col-span-2" : "";
 
             return (
               <motion.div
@@ -232,7 +233,7 @@ export function JourneyBento({ className }: { className?: string }) {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className={span}
+                className={cn(tabletSpan, span)}
               >
                 <BentoPhaseCard phase={phase} wide={wide} featured={featured} />
               </motion.div>
