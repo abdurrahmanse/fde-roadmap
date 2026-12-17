@@ -42,8 +42,9 @@ export function DayChecklist({ days }: { days: Day[] }) {
         return (
           <li
             key={day.day}
+            id={`day-${day.day}`}
             className={cn(
-              "flex items-start gap-4 p-5 transition-colors hover:bg-pill-bg",
+              "flex scroll-mt-24 items-start gap-4 p-5 transition-colors hover:bg-pill-bg",
               done && "bg-accent-soft",
             )}
           >
@@ -73,7 +74,17 @@ export function DayChecklist({ days }: { days: Day[] }) {
                 </span>
                 <span className="font-mono text-xs text-subtle">{day.hours}h</span>
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{day.task}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {day.topics.map((topic) => (
+                  <span
+                    key={topic}
+                    className="rounded-full border border-line bg-pill-bg px-2 py-0.5 text-[11px] text-subtle"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">{day.task}</p>
             </label>
           </li>
         );

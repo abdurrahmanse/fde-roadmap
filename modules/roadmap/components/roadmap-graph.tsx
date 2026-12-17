@@ -38,9 +38,13 @@ function Graph({ className, interactive = true }: RoadmapGraphProps) {
         preventScrolling={false}
         onNodeClick={interactive ? (_, node: PhaseFlowNode) => setSelected(node.id) : undefined}
         onPaneClick={() => setSelected(null)}
-        proOptions={{ hideAttribution: true }}
       >
         <Background variant={BackgroundVariant.Dots} gap={24} size={1.2} color="var(--rf-dot)" />
+        {interactive && (
+          <div className="glass pointer-events-none absolute top-4 left-4 z-10 hidden rounded-full px-3.5 py-1.5 font-mono text-[11px] text-muted sm:block">
+            Click any phase to inspect · Drag to pan
+          </div>
+        )}
         {interactive && <Controls showInteractive={false} position="bottom-left" />}
         {interactive && (
           <MiniMap

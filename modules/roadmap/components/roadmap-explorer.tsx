@@ -1,13 +1,26 @@
 "use client";
 
+import { Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Tabs } from "radix-ui";
 import { GitBranch, LayoutGrid } from "lucide-react";
 import { JourneyBento } from "./journey-bento";
 import { RoadmapGraph } from "./roadmap-graph";
 
-export function RoadmapExplorer() {
+type ExplorerView = "bento" | "graph";
+
+function RoadmapExplorerInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const view: ExplorerView = searchParams.get("view") === "graph" ? "graph" : "bento";
+
+  const onValueChange = (next: string) => {
+    const mode: ExplorerView = next === "graph" ? "graph" : "bento";
+    router.replace(mode === "graph" ? "/roadmap?view=graph" : "/roadmap", { scroll: false });
+  };
+
   return (
-    <Tabs.Root defaultValue="bento">
+    <Tabs.Root value={view} onValueChange={onValueChange}>
       <div className="mb-10 flex justify-center">
         <Tabs.List
           aria-label="Roadmap view mode"
@@ -36,5 +49,13 @@ export function RoadmapExplorer() {
         <RoadmapGraph />
       </Tabs.Content>
     </Tabs.Root>
+  );
+}
+
+export function RoadmapExplorer() {
+  return (
+    <Suspense fallback={<JourneyBento />}>
+      <RoadmapExplorerInner />
+    </Suspense>
   );
 }
