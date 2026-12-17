@@ -3,6 +3,7 @@ import { Compass } from "lucide-react";
 import { Hero } from "@/modules/landing/components/hero";
 import { MomentumStrip } from "@/modules/landing/components/momentum-strip";
 import { StackRibbon } from "@/modules/landing/components/stack-ribbon";
+import { CareerFormulaChart } from "@/modules/landing/components/career-formula-chart";
 import { FdeTeaser } from "@/modules/landing/components/fde-teaser";
 import { FinalCta } from "@/modules/landing/components/final-cta";
 import { journeySectionCopy } from "@/modules/landing/data/content";
@@ -14,16 +15,16 @@ import { SectionDivider } from "@/shared/ui/divider";
 import { JsonLd } from "@/shared/ui/json-ld";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+  title: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
   description: siteConfig.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+    title: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
     description: siteConfig.description,
     url: "/",
   },
   twitter: {
-    title: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+    title: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
     description: siteConfig.description,
   },
 };
@@ -35,6 +36,8 @@ export default function HomePage() {
       <Hero />
       <MomentumStrip />
       <StackRibbon />
+      <CareerFormulaChart />
+      <SectionDivider />
       <section id="journey" className="container-page scroll-mt-20 py-12 sm:py-16 lg:py-24">
         <SectionHeading
           eyebrow={journeySectionCopy.eyebrow}

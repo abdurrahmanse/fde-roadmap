@@ -89,7 +89,7 @@ export function renderSocialCard() {
               fontWeight: 600,
             }}
           >
-            {totalDays} Days · {phases.length} Phases · {totalHours}h
+            0–7 Yr Formula · {phases.length} Stages · {totalDays} Milestones · {totalHours}h
           </div>
         </div>
 
@@ -104,18 +104,17 @@ export function renderSocialCard() {
               color: "#ffffff",
             }}
           >
-            From Junior Developer to Forward Deployed Engineer.
+            Zero to Pro Max Forward Deployed Engineer.
           </div>
           <div
             style={{
               fontSize: 24,
               lineHeight: 1.45,
-              color: "#a4a4be",
-              maxWidth: 840,
+              color: "#93a1b8",
+              maxWidth: 860,
             }}
           >
-            Master Web Foundations, TypeScript, React, Next.js, Design Systems, Testing, Production
-            Performance &amp; Customer Engineering.
+            Entry (Yr 0) → Mid (Yr 1–3) → Senior (Yr 3–5) → Pro Max Principal FDE (Yr 5–7+).
           </div>
         </div>
 
@@ -130,7 +129,7 @@ export function renderSocialCard() {
           }}
         >
           <div style={{ display: "flex", gap: 12 }}>
-            {["Bento Explorer", "Dependency Graph", "10 Capstone Builds", "Progress Radar"].map(
+            {["0–7y Growth Curve", "10 FDE Stages", "Dependency Graph", "10 Field Missions"].map(
               (label) => (
                 <span
                   key={label}

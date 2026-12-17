@@ -32,10 +32,10 @@ export function PhaseProgressBar({ phase }: { phase: Phase }) {
         <div className="flex items-center justify-between font-mono text-xs">
           <span className="inline-flex items-center gap-1.5 text-muted">
             <Gauge size={13} className="text-accent-text" aria-hidden />
-            Phase progress
+            Stage progress
           </span>
           <span className="text-ink tabular-nums">
-            {done}/{total} days ({percent}%)
+            {done}/{total} milestones ({percent}%)
           </span>
         </div>
         <ProgressBar value={percent} label={`${phase.title} progress`} />

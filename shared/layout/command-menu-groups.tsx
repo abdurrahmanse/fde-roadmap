@@ -72,11 +72,11 @@ export function CommandPagesGroup({ onSelect }: { onSelect: (href: string) => vo
 
 export function CommandPhasesGroup({ onSelect }: { onSelect: (href: string) => void }) {
   return (
-    <Command.Group heading="Phases" className={groupClass}>
+    <Command.Group heading="FDE Stages (01–10)" className={groupClass}>
       {phases.map((p) => (
         <Command.Item
           key={p.slug}
-          value={`${p.title} ${p.skills.join(" ")}`}
+          value={`${p.title} ${p.level} ${p.years} ${p.skills.join(" ")}`}
           onSelect={() => onSelect(`/phases/${p.slug}`)}
           className={itemClass}
         >
@@ -88,7 +88,7 @@ export function CommandPhasesGroup({ onSelect }: { onSelect: (href: string) => v
             {p.title}
           </span>
           <span className="font-mono text-[11px] text-subtle">
-            Days {p.startDay}–{p.endDay}
+            {p.years} · {p.level}
           </span>
         </Command.Item>
       ))}
@@ -98,18 +98,18 @@ export function CommandPhasesGroup({ onSelect }: { onSelect: (href: string) => v
 
 export function CommandDaysGroup({ onSelect }: { onSelect: (href: string) => void }) {
   return (
-    <Command.Group heading="Days (01–60)" className={groupClass}>
+    <Command.Group heading="Field Milestones (01–60)" className={groupClass}>
       {allDays.map((d) => (
         <Command.Item
           key={d.day}
-          value={`Day ${d.day} ${d.title} ${d.topics.join(" ")}`}
+          value={`Milestone ${d.day} M${d.day} ${d.title} ${d.topics.join(" ")}`}
           onSelect={() => onSelect(`/phases/${d.phaseSlug}#day-${d.day}`)}
           className={itemClass}
         >
           <span className="flex items-center gap-2 truncate">
             <CalendarDays size={13} className="shrink-0 text-accent-text" aria-hidden />
             <span className="font-mono text-xs text-accent-text">
-              D{String(d.day).padStart(2, "0")}
+              M{String(d.day).padStart(2, "0")}
             </span>
             <span className="truncate">{d.title}</span>
           </span>

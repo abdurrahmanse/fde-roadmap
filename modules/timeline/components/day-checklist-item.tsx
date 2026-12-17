@@ -40,7 +40,7 @@ export function DayChecklistItem({ day, done, onToggle }: DayChecklistItemProps)
             )}
           >
             <span className="mr-2 font-mono text-xs text-accent-text">
-              DAY {String(day.day).padStart(2, "0")}
+              M{String(day.day).padStart(2, "0")}
             </span>
             {day.title}
           </span>

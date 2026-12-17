@@ -3,7 +3,7 @@ import { siteConfig } from "@/shared/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+    name: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
     short_name: siteConfig.name,
     description: siteConfig.description,
     start_url: "/",

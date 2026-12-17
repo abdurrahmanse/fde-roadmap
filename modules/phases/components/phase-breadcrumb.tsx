@@ -17,7 +17,7 @@ export function PhaseBreadcrumb({ phase }: { phase: Phase }) {
       </Link>
       <ChevronRight size={13} aria-hidden />
       <span className="text-accent-text">
-        Phase {String(phase.order).padStart(2, "0")} · {phase.title}
+        Stage {String(phase.order).padStart(2, "0")} · {phase.title}
       </span>
     </nav>
   );

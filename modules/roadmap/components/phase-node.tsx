@@ -29,7 +29,7 @@ export function PhaseNode({ data, selected }: NodeProps<PhaseFlowNode>) {
           <PhaseIcon icon={phase.icon} size="sm" active={selected || complete} />
           <div className="min-w-0">
             <p className="font-mono text-[10px] tracking-wider text-accent-text uppercase">
-              Phase {String(phase.order).padStart(2, "0")} · Days {phase.startDay}–{phase.endDay}
+              Stage {String(phase.order).padStart(2, "0")} · {phase.years} · {phase.level}
             </p>
             <p className="truncate text-sm font-semibold tracking-tight text-ink">{phase.title}</p>
           </div>

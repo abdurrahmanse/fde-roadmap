@@ -1,5 +1,5 @@
 import { fdeFaqs } from "@/modules/fde/data/faqs";
-import { phases, totalDays, totalHours } from "@/modules/roadmap/data";
+import { phases, totalHours } from "@/modules/roadmap/data";
 import type { Phase } from "@/modules/roadmap/types";
 import { siteConfig } from "@/shared/config/site";
 
@@ -32,14 +32,14 @@ export function buildHomeJsonLd() {
       },
       {
         "@type": "Course",
-        name: `${siteConfig.name}: ${totalDays}-Day Frontend to FDE Curriculum`,
+        name: `${siteConfig.name}: 0–7 Year Entry to Pro Max FDE Formula`,
         description: siteConfig.description,
         provider: {
           "@type": "Organization",
           name: siteConfig.name,
           url: siteConfig.url,
         },
-        educationalLevel: "Beginner to Advanced",
+        educationalLevel: "Entry to Pro Max (0–7+ Years)",
         timeRequired: `PT${totalHours}H`,
         numberOfCredits: phases.length,
         hasPart: phases.map((p) => ({
@@ -64,7 +64,7 @@ export function buildRoadmapJsonLd() {
       ]),
       {
         "@type": "ItemList",
-        name: "FDE 10-Phase Curriculum",
+        name: "FDE 10-Stage Curriculum (0–7 Years)",
         numberOfItems: phases.length,
         itemListElement: phases.map((p) => ({
           "@type": "ListItem",
@@ -105,7 +105,7 @@ export function buildProgressJsonLd() {
     "@context": "https://schema.org",
     ...buildBreadcrumbList([
       { name: "Home", url: siteConfig.url },
-      { name: "Progress", url: `${siteConfig.url}/progress` },
+      { name: "Readiness", url: `${siteConfig.url}/progress` },
     ]),
   };
 }
@@ -121,9 +121,9 @@ export function buildPhaseJsonLd(phase: Phase) {
       ]),
       {
         "@type": "LearningResource",
-        name: `Phase ${String(phase.order).padStart(2, "0")}: ${phase.title}`,
+        name: `Stage ${String(phase.order).padStart(2, "0")}: ${phase.title} (${phase.years})`,
         description: phase.summary,
-        educationalLevel: phase.level,
+        educationalLevel: `${phase.level} (${phase.years})`,
         timeRequired: `PT${phase.totalHours}H`,
         teaches: phase.skills,
         url: `${siteConfig.url}/phases/${phase.slug}`,

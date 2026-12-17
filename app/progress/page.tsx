@@ -5,9 +5,9 @@ import { ProgressDashboard } from "@/modules/progress/components/progress-dashbo
 import { siteConfig } from "@/shared/config/site";
 import { buildProgressJsonLd } from "@/shared/seo/schemas";
 
-const title = "Progress Tracker";
+const title = "FDE Readiness";
 const description =
-  "Track your 60-day FDE Roadmap progress with completion stats, phase bar charts, and a live FDE skill radar.";
+  "Track your 0–7 year FDE progression from Entry to Pro Max across 60 field milestones and 10 disciplines.";
 
 export const metadata: Metadata = {
   title,
@@ -29,9 +29,9 @@ export default function ProgressPage() {
     <>
       <JsonLd data={buildProgressJsonLd()} />
       <PageHeader
-        eyebrow="Progress"
-        title="Your journey so far."
-        description="Stored privately in your browser. Nothing leaves your device."
+        eyebrow="Readiness"
+        title="Your FDE progression."
+        description="Stored locally in your browser. Zero tracking."
       />
       <section className="container-page pb-16">
         <ProgressDashboard />

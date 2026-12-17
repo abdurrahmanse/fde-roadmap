@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { Layers, Rocket } from "lucide-react";
+import { Crown, Layers } from "lucide-react";
 import { heroContent } from "../data/content";
 
 export function HeroShowcaseFrame() {
-  const { showcase } = heroContent;
+  const { showcase, ladder } = heroContent;
 
   return (
     <div className="relative">
@@ -37,29 +37,47 @@ export function HeroShowcaseFrame() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060911]/90 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060911]/92 via-[#060911]/30 to-transparent"
           />
 
-          {/* Top-left floating icon pill */}
           <div className="absolute top-3 left-3 flex flex-wrap gap-2 sm:top-4 sm:left-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white/90 backdrop-blur-md">
-              <Layers size={12} className="text-sky-300" aria-hidden /> 10 Phases
+              <Layers size={12} className="text-sky-300" aria-hidden /> 10 Stages
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white/90 backdrop-blur-md">
-              <Rocket size={12} className="text-cyan-300" aria-hidden /> FDE Ready
+              <Crown size={12} className="text-cyan-300" aria-hidden /> Pro Max FDE
             </span>
           </div>
 
-          <div className="absolute right-3.5 bottom-3.5 left-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/90 sm:right-4 sm:bottom-4 sm:left-4">
-            <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] tracking-wider uppercase backdrop-blur-md">
-              {showcase.routeCaption}
-            </span>
-            <a
-              href={showcase.anchorHref}
-              className="hidden rounded-full border border-white/20 bg-black/60 px-3 py-1 font-mono text-[10px] backdrop-blur-md transition-colors hover:border-sky-400/50 hover:bg-black/80 xs:inline-block"
-            >
-              {showcase.anchorLabel}
-            </a>
+          <div className="absolute right-3 bottom-3 left-3 space-y-2.5 sm:right-4 sm:bottom-4 sm:left-4">
+            {/* Compact 4-tier visual ladder */}
+            <div className="grid grid-cols-4 gap-1.5">
+              {ladder.map((step, i) => (
+                <div
+                  key={step.level}
+                  className={
+                    i === ladder.length - 1
+                      ? "rounded-lg border border-sky-400/50 bg-sky-500/20 px-2 py-1.5 text-center backdrop-blur-md"
+                      : "rounded-lg border border-white/12 bg-black/55 px-2 py-1.5 text-center backdrop-blur-md"
+                  }
+                >
+                  <p className="font-mono text-[9px] font-semibold text-white">{step.level}</p>
+                  <p className="font-mono text-[9px] text-sky-300">{step.years}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/90">
+              <span className="rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] tracking-wider uppercase backdrop-blur-md">
+                {showcase.routeCaption}
+              </span>
+              <a
+                href={showcase.anchorHref}
+                className="hidden rounded-full border border-white/20 bg-black/60 px-3 py-1 font-mono text-[10px] backdrop-blur-md transition-colors hover:border-sky-400/50 hover:bg-black/80 xs:inline-block"
+              >
+                {showcase.anchorLabel}
+              </a>
+            </div>
           </div>
         </div>
       </div>

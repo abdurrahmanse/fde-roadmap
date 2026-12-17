@@ -56,11 +56,11 @@ export function BentoPhaseCard({
               <PhaseIcon icon={phase.icon} size="md" active={complete || featured} />
               <div>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] tracking-wider text-accent-text uppercase">
-                  <span>Phase {num}</span>
+                  <span>Stage {num}</span>
                   <span className="text-subtle">·</span>
                   <span className="inline-flex items-center gap-1 text-muted">
                     <CalendarDays size={11} aria-hidden />
-                    {phase.startDay}–{phase.endDay}
+                    {phase.years}
                   </span>
                   <span className="hidden text-subtle sm:inline">·</span>
                   <span className="hidden items-center gap-1 text-subtle sm:inline-flex">
@@ -95,7 +95,7 @@ export function BentoPhaseCard({
           </div>
 
           <p className={cn("mt-4 text-sm leading-relaxed text-muted", wide && "max-w-lg")}>
-            {wide ? phase.summary : phase.tagline}
+            {phase.tagline}
           </p>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -111,7 +111,7 @@ export function BentoPhaseCard({
           <div className="flex items-center gap-2 text-xs text-subtle">
             <FolderGit2 size={13} className="shrink-0 text-accent-text" aria-hidden />
             <span className="truncate">
-              Build: <span className="font-medium text-ink-soft">{phase.project.title}</span>
+              Mission: <span className="font-medium text-ink-soft">{phase.project.title}</span>
             </span>
           </div>
 

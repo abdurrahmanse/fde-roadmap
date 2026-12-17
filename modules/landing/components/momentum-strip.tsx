@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import NumberFlow from "@number-flow/react";
-import { CalendarDays, Clock, Layers, Trophy } from "lucide-react";
-import { phases, totalDays, totalHours } from "@/modules/roadmap/data";
+import { CalendarDays, Layers, Target, Trophy } from "lucide-react";
+import { phases, totalDays } from "@/modules/roadmap/data";
 import { useNextStep } from "@/modules/progress/hooks";
 import { Reveal } from "@/shared/ui/reveal";
 import { MetricTile } from "./metric-tile";
@@ -13,22 +13,22 @@ export function MomentumStrip() {
 
   const metrics = [
     {
-      label: "Phases",
+      label: "Career Span",
+      value: "0–7",
+      suffix: "y",
+      icon: <CalendarDays size={15} aria-hidden />,
+    },
+    {
+      label: "FDE Stages",
       value: String(phases.length).padStart(2, "0"),
       suffix: "",
       icon: <Layers size={15} aria-hidden />,
     },
     {
-      label: "Focused Days",
+      label: "Field Milestones",
       value: String(totalDays),
       suffix: "",
-      icon: <CalendarDays size={15} aria-hidden />,
-    },
-    {
-      label: "Practice Hours",
-      value: String(totalHours),
-      suffix: "h",
-      icon: <Clock size={15} aria-hidden />,
+      icon: <Target size={15} aria-hidden />,
     },
   ];
 
@@ -54,7 +54,7 @@ export function MomentumStrip() {
             <MetricTile
               accent
               icon={<Trophy size={15} aria-hidden />}
-              label="Your Progress →"
+              label="FDE Readiness →"
               value={<NumberFlow value={percent} suffix="%" />}
             />
           </Link>

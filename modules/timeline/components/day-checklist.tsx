@@ -17,10 +17,10 @@ export function DayChecklist({ days }: { days: Day[] }) {
     if (wasDone) return;
     const phase = phases.find((p) => p.slug === day.phaseSlug)!;
     if (phase.days.every((d) => d.day === day.day || completed.includes(d.day))) {
-      toast.success(`Phase complete: ${phase.title}`);
+      toast.success(`Stage complete: ${phase.title}`);
       void launchPhaseConfetti();
     } else {
-      toast(`Day ${day.day} complete`);
+      toast(`Milestone #${day.day} complete`);
     }
   };
 

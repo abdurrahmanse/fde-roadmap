@@ -8,13 +8,14 @@ import { siteConfig } from "@/shared/config/site";
 import { buildFdeJsonLd } from "@/shared/seo/schemas";
 import { fdePageCopy } from "@/modules/fde/data/content";
 import { FdeHeroVisual } from "@/modules/fde/components/fde-hero-visual";
+import { FdeFormulaStrip } from "@/modules/fde/components/fde-formula-strip";
 import { FdePillarsGrid } from "@/modules/fde/components/fde-pillars-grid";
 import { FdeComparisonGrid } from "@/modules/fde/components/fde-comparison-grid";
 import { FdeFaqSection } from "@/modules/fde/components/fde-faq-section";
 
 const title = "What is a Forward Deployed Engineer?";
 const description =
-  "Understand the Forward Deployed Engineer (FDE) role: customer discovery, rapid production frontend engineering, and product feedback.";
+  "The FDE formula from Entry (Yr 0) to Pro Max (Yr 5–7+): Systems, Customer Discovery, Cloud Deploy, AI Agents & Platform Leverage.";
 
 export const metadata: Metadata = {
   title: "What is an FDE?",
@@ -49,6 +50,7 @@ export default function FdePage() {
 
       <section className="container-page space-y-10 pb-12 sm:space-y-12 sm:pb-16 lg:space-y-16 lg:pb-20">
         <FdeHeroVisual />
+        <FdeFormulaStrip />
         <FdePillarsGrid />
         <SectionDivider />
         <FdeComparisonGrid />

@@ -11,7 +11,7 @@ export function PhaseBarChart({ data }: { data: PhaseChartDatum[] }) {
       <div className="flex items-center justify-between">
         <h2 className="inline-flex items-center gap-2 text-base font-semibold tracking-tight text-ink">
           <BarChart3 size={16} className="text-accent-text" aria-hidden />
-          Progress by phase
+          Progress by stage
         </h2>
         <span className="font-mono text-xs text-subtle">01 – 10</span>
       </div>

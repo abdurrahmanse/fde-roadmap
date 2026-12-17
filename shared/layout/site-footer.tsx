@@ -45,7 +45,7 @@ export function SiteFooter() {
         <div className="mt-8 flex flex-col justify-between gap-2 border-t border-line pt-5 text-xs text-subtle sm:flex-row">
           <p className="inline-flex items-center gap-1.5">
             <Sparkles size={13} className="text-accent-text" aria-hidden />
-            60 focused days · 10 phases · 10 real builds.
+            60 milestones · 10 FDE stages · 0–7yr formula.
           </p>
           <p className="inline-flex items-center gap-1.5">
             <ShieldCheck size={13} className="text-accent-text" aria-hidden />

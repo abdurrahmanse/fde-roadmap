@@ -25,14 +25,16 @@ export function ProgressActionBar({
       {nextDay ? (
         <div>
           <p className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-accent-text uppercase">
-            <Flame size={12} aria-hidden /> Up next
+            <Flame size={12} aria-hidden /> Next milestone
           </p>
           <p className="mt-1 text-base font-medium text-ink">
-            Day {nextDay.day} · {nextDay.title}
+            M{String(nextDay.day).padStart(2, "0")} · {nextDay.title}
           </p>
         </div>
       ) : (
-        <p className="text-base font-medium text-ink">All {totalDays} days complete. Outstanding.</p>
+        <p className="text-base font-medium text-ink">
+          All {totalDays} milestones complete. Pro Max FDE unlocked.
+        </p>
       )}
 
       <div className="flex w-full flex-col gap-2.5 xs:w-auto xs:flex-row xs:flex-wrap xs:gap-3">

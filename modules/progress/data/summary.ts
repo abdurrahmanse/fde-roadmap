@@ -20,9 +20,10 @@ export function formatProgressSummary(
   completed: number[],
   percent: number,
   hoursDone: number,
+  tier: string,
 ): string {
-  const completedPhases = phases.filter((p) =>
+  const completedStages = phases.filter((p) =>
     p.days.every((d) => completed.includes(d.day)),
   ).length;
-  return `FDE Roadmap Progress: ${percent}% (${completed.length}/${totalDays} days · ${hoursDone}/${totalHours}h · ${completedPhases}/${phases.length} phases complete)`;
+  return `FDE Readiness (${tier}): ${percent}% (${completed.length}/${totalDays} milestones · ${hoursDone}/${totalHours}h · ${completedStages}/${phases.length} stages complete)`;
 }

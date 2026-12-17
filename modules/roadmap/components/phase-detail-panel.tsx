@@ -26,13 +26,13 @@ export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: ()
       </button>
       <PhaseIcon icon={phase.icon} size="lg" active />
       <p className="mt-4 font-mono text-[11px] tracking-wider text-accent-text uppercase">
-        Phase {String(phase.order).padStart(2, "0")} · {phase.level}
+        Stage {String(phase.order).padStart(2, "0")} · {phase.years} · {phase.level}
       </p>
       <h3 className="mt-1 text-2xl font-semibold tracking-tight text-ink">{phase.title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{phase.summary}</p>
 
       <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-subtle">
-        <Clock size={13} /> {phase.days.length} days · {phase.totalHours}h
+        <Clock size={13} /> {phase.days.length} milestones · {phase.totalHours}h
       </p>
 
       {prereqs.length > 0 && (
@@ -55,7 +55,7 @@ export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: ()
       </ul>
 
       <Link href={`/phases/${phase.slug}`} className="btn-primary mt-6 w-full">
-        Open phase <ArrowRight size={15} />
+        Open stage <ArrowRight size={15} />
       </Link>
     </aside>
   );

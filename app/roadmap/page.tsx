@@ -5,9 +5,9 @@ import { RoadmapExplorer } from "@/modules/roadmap/components/roadmap-explorer";
 import { siteConfig } from "@/shared/config/site";
 import { buildRoadmapJsonLd } from "@/shared/seo/schemas";
 
-const title = "Interactive Roadmap";
+const title = "0–7 Year FDE Roadmap";
 const description =
-  "Explore all 10 phases and 60 days through the interactive Bento Explorer or Prerequisite Dependency Graph.";
+  "Explore all 10 FDE stages from Entry (Yr 0) to Pro Max (Yr 5–7+) via the Tier Bento Explorer or Dependency Graph.";
 
 export const metadata: Metadata = {
   title,
@@ -29,9 +29,9 @@ export default function RoadmapPage() {
     <>
       <JsonLd data={buildRoadmapJsonLd()} />
       <PageHeader
-        eyebrow="Roadmap"
-        title="Your path, step by step."
-        description="Filter the interactive Bento explorer by track, or switch to the dependency graph to inspect prerequisites."
+        eyebrow="0–7 Year Formula"
+        title="Your path from Entry to Pro Max."
+        description="Filter by FDE tier, or inspect stage prerequisites in the interactive graph."
       />
       <section className="container-page pb-16">
         <RoadmapExplorer />

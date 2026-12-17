@@ -32,9 +32,9 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
     <>
       <JsonLd data={buildPhaseJsonLd(phase)} />
       <PageHeader
-        eyebrow={`Phase ${String(phase.order).padStart(2, "0")} · Days ${phase.startDay}–${phase.endDay} · ${phase.level}`}
+        eyebrow={`Stage ${String(phase.order).padStart(2, "0")} · ${phase.years} · ${phase.level}`}
         title={phase.title}
-        description={phase.summary}
+        description={phase.tagline}
       >
         <PhaseIcon icon={phase.icon} size="lg" active />
       </PageHeader>
@@ -46,9 +46,9 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
 
         <div className="space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="t-heading text-ink">Day-by-day steps</h2>
+            <h2 className="t-heading text-ink">Field Milestones</h2>
             <span className="font-mono text-xs text-subtle">
-              {phase.days.length} days · {phase.totalHours}h total
+              {phase.days.length} milestones · {phase.totalHours}h total
             </span>
           </div>
           <PhaseProgressBar phase={phase} />

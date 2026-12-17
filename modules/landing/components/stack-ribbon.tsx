@@ -24,7 +24,7 @@ export function StackRibbon() {
                   {String(phase.order).padStart(2, "0")}
                 </span>
                 <span className="hidden text-xs font-medium text-muted transition-colors group-hover:text-ink xl:inline">
-                  {phase.title.split(" ")[0]}
+                  {phase.shortTitle}
                 </span>
               </Link>
               {index < phases.length - 1 && (

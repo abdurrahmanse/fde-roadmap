@@ -20,7 +20,7 @@ export function DayNodeView({ data }: NodeProps<DayFlowNode>) {
       <Handle id="r-in" type="target" position={Position.Right} className="!size-1.5 !border-0 !bg-sky-400" />
       <Handle id="t-in" type="target" position={Position.Top} className="!size-1.5 !border-0 !bg-sky-400" />
       <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-        <span className="tracking-wider text-accent-text uppercase">Day {data.day.day}</span>
+        <span className="tracking-wider text-accent-text uppercase">M{String(data.day.day).padStart(2, "0")}</span>
         {done ? (
           <Check size={14} className="text-emerald-400" aria-label="Completed" />
         ) : (

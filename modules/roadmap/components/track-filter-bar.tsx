@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Blocks, Cpu, LayoutGrid, Rocket } from "lucide-react";
+import { Bot, Crown, Database, LayoutGrid, Terminal } from "lucide-react";
 import { cn } from "@/shared/lib/cn";
 import { journeyTracks, type TrackFilter } from "../data/tracks";
 
@@ -14,12 +14,14 @@ function TrackIcon({ id }: { id: TrackFilter }) {
   switch (id) {
     case "all":
       return <LayoutGrid size={13} aria-hidden />;
-    case "foundations":
-      return <Blocks size={13} aria-hidden />;
-    case "engineering":
-      return <Cpu size={13} aria-hidden />;
-    case "field":
-      return <Rocket size={13} aria-hidden />;
+    case "entry":
+      return <Terminal size={13} aria-hidden />;
+    case "mid":
+      return <Database size={13} aria-hidden />;
+    case "senior":
+      return <Bot size={13} aria-hidden />;
+    case "pro-max":
+      return <Crown size={13} aria-hidden />;
   }
 }
 
@@ -28,8 +30,8 @@ export function TrackFilterBar({ value, onChange }: TrackFilterBarProps) {
     <div className="mb-8 flex justify-center sm:mb-10">
       <div
         role="tablist"
-        aria-label="Filter journey by track"
-        className="glass grid w-full grid-cols-2 gap-1 rounded-2xl p-1.5 xs:inline-flex xs:w-auto xs:flex-wrap xs:justify-center sm:rounded-full"
+        aria-label="Filter journey by career tier"
+        className="glass flex flex-wrap justify-center gap-1 rounded-2xl p-1.5 sm:inline-flex sm:rounded-full"
       >
         {journeyTracks.map((t) => {
           const active = value === t.id;
@@ -41,7 +43,7 @@ export function TrackFilterBar({ value, onChange }: TrackFilterBarProps) {
               aria-selected={active}
               onClick={() => onChange(t.id)}
               className={cn(
-                "relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm",
+                "relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm",
                 active ? "text-ink" : "text-muted hover:text-ink",
               )}
             >

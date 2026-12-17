@@ -3,11 +3,19 @@ export const fdePageCopy = {
   headlineLead: "What is a",
   headlineAccent: "Forward Deployed",
   headlineTail: "Engineer?",
-  description:
-    "An engineer embedded alongside the customer — uniting deep frontend craft, product sense, and end-to-end ownership.",
+  description: "Full-stack builder embedded alongside customers — from 48h MVPs to Pro Max scale.",
   heroImage: {
     src: "/images/fde.jpg",
     alt: "Two glass islands connected by a luminous bridge",
+  },
+  formula: [
+    { label: "Systems", sub: "Data, APIs, Cloud, AI" },
+    { label: "Customer", sub: "Discovery & Field Speed" },
+    { label: "Product", sub: "SDKs & Platform Leverage" },
+  ],
+  formulaResult: {
+    label: "Pro Max FDE",
+    sub: "5–7+ Yr Compounding Impact",
   },
   comparisonSection: {
     eyebrow: "Role Comparison",
@@ -17,7 +25,7 @@ export const fdePageCopy = {
     eyebrow: "FAQ",
     title: "Common questions",
   },
-  ctaLabel: "Explore the 10-phase roadmap",
+  ctaLabel: "Explore the 0–7yr roadmap",
   ctaHref: "/roadmap",
 };
 
@@ -31,17 +39,17 @@ export const fdePillars: FdePillar[] = [
   {
     step: "01",
     title: "Discover",
-    text: "Sit with customers, cut through ambiguity, and frame the real problem worth solving.",
+    text: "Shadow real workflows and frame high-ROI problems in 1-page RFCs.",
   },
   {
     step: "02",
-    title: "Build & Ship",
-    text: "Prototype, integrate APIs and AI workflows, and deliver production software fast.",
+    title: "Deploy",
+    text: "Ship APIs, SQL pipelines, VPCs, and evaluated AI agents straight into production.",
   },
   {
     step: "03",
-    title: "Feed Back",
-    text: "Turn field insights into reusable product capabilities that scale across every customer.",
+    title: "Productize",
+    text: "Extract repeating client solutions into core SDKs that scale across every account.",
   },
 ];
 
@@ -55,20 +63,20 @@ export interface FdeComparison {
 export const fdeComparisons: FdeComparison[] = [
   {
     role: "Software Engineer",
-    focus: "Builds core platform features for all users on an internal roadmap.",
-    context: "Optimized for long-term architecture inside the product org.",
+    focus: "Builds core platform features on an internal roadmap.",
+    context: "Deeply focused inside the product engineering org.",
     featured: false,
   },
   {
     role: "Forward Deployed Engineer",
     focus: "Ships tailored production outcomes directly alongside customers.",
-    context: "Bridges customer discovery, full-stack frontend craft, and product feedback.",
+    context: "Unites systems depth, field speed, and product feedback.",
     featured: true,
   },
   {
     role: "Solutions Engineer",
-    focus: "Runs technical demos, proofs of concept, and scoping during pre-sales.",
-    context: "Focused on closing adoption before handoff to delivery teams.",
+    focus: "Runs technical demos and POCs during pre-sales.",
+    context: "Hands off to delivery before long-term production ownership.",
     featured: false,
   },
 ];

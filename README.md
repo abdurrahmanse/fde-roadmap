@@ -1,8 +1,8 @@
 # FDE Roadmap
 
-> **From Junior Developer to Forward Deployed Frontend Engineer — in 60 focused days.**
+> **Zero to Pro Max Forward Deployed Engineer — The 0–7 Year Field Formula.**
 
-A minimalist, creative, multi-page Next.js application that maps the day-by-day journey from junior software engineer to a confident **Frontend & Forward Deployed Engineer (FDE)**. Built with a modular monolith architecture, glassmorphism + gradient theming, dark/light mode switching, scroll-driven vertical roadmap animations, interactive dependency graphs, and 5-device responsive design.
+A clean, modern, multi-page Next.js application that maps the real-world **Forward Deployed Engineer (FDE)** progression from **Entry (Yr 0)** to **Pro Max / Principal (Yr 5–7+)** across 10 stages and 60 field milestones. Built with a modular monolith architecture, Carbon Studio (Cobalt · Cyan · Emerald) theming, Dark/Light mode switching, interactive dependency graphs, career compounding curves, and 5-device responsive design.
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react)](https://react.dev/)
@@ -22,20 +22,20 @@ A **Forward Deployed Engineer (FDE)** is a software engineer embedded directly a
 
 ---
 
-## 10-Phase · 60-Day Curriculum
+## 10-Stage · 0–7 Year FDE Curriculum
 
-| # | Phase | Days | Level | Capstone Project |
+| # | Stage | Years | Tier | Field Mission |
 |---|---|---|---|---|
-| 01 | **Web Foundations** | Days 1–6 | Beginner | Responsive Personal Landing Page |
-| 02 | **JavaScript Core** | Days 7–12 | Beginner | Vanilla JS Task Dashboard |
-| 03 | **TypeScript** | Days 13–18 | Intermediate | Typed API Client SDK |
-| 04 | **React Engineering** | Days 19–24 | Intermediate | Interactive Kanban Board |
-| 05 | **Next.js & Full-Stack** | Days 25–30 | Intermediate | Multi-Page Product Dashboard |
-| 06 | **Design Systems & UI Craft** | Days 31–36 | Intermediate | Glass Component Library |
-| 07 | **Data, APIs & State** | Days 37–42 | Intermediate | Real-Time Analytics Console |
-| 08 | **Testing & Quality** | Days 43–48 | Intermediate | Fully Tested Checkout Flow |
-| 09 | **Performance & Production** | Days 49–54 | Advanced | Performance Budget Overhaul |
-| 10 | **The FDE Craft** | Days 55–60 | Advanced | Customer-Ready AI Capstone |
+| 01 | **Systems & Speed Core** | Yr 0–0.5 | Entry | Field CLI Diagnostics Kit |
+| 02 | **48h Customer MVPs** | Yr 0.5–1 | Entry | 48-Hour Ops Console MVP |
+| 03 | **Enterprise Data & SQL** | Yr 1–2 | Mid | Multi-Source Enterprise Ingestor |
+| 04 | **APIs, SSO & Integrations** | Yr 2–2.5 | Mid | Resilient Bi-Directional Sync Engine |
+| 05 | **Cloud & Field Deploy** | Yr 2.5–3 | Mid | Customer-VPC Deployment Kit |
+| 06 | **Discovery & Scoping** | Yr 3–3.5 | Senior | Field Architecture & ROI Blueprint |
+| 07 | **AI Agents & Evals** | Yr 3.5–4.5 | Senior | Evaluated Enterprise Field Copilot |
+| 08 | **Security & Production SRE** | Yr 4.5–5 | Senior | Production Observability & Compliance Pack |
+| 09 | **Platform & Product Loop** | Yr 5–6 | Pro Max | Reusable Field-to-Platform SDK |
+| 10 | **Principal FDE Leadership** | Yr 6–7+ | Pro Max | Enterprise FDE Playbook & Reference Arch |
 
 ---
 
@@ -43,11 +43,11 @@ A **Forward Deployed Engineer (FDE)** is a software engineer embedded directly a
 
 | Route | Description |
 |---|---|
-| `/` | Landing page with luminous hero showcase, live momentum metrics strip, interactive asymmetric Bento Journey explorer, FDE overview teaser, and smart Continue CTA |
-| `/roadmap` | Dual-mode roadmap explorer (URL-synced via `?view=graph`): switch via Radix Tabs between the **Bento Explorer** (track-filtered spatial grid) and the **Dependency Graph** (interactive React Flow graph with detail drawer) |
-| `/phases/[slug]` | Dedicated page for each of the 10 phases with prerequisites, outcomes, bulk phase progress toggle, serpentine day-flow graph, topic-tagged day checklist (with confetti celebration), phase project, and curated resources |
-| `/fde` | Breakdown of the Forward Deployed Engineer role: 3 core pillars, SWE vs FDE vs SE comparison, and Radix Accordion FAQ |
-| `/progress` | Local progress dashboard with animated `NumberFlow` counters (progress %, days, hours), Recharts phase bar chart & FDE skill radar, summary copy, next-day shortcut, and Radix AlertDialog reset |
+| `/` | Asymmetric 12-col split Hero, 4-metric Strip, 10-stage `StackRibbon`, `0–7 Yr` FDE Career Formula AreaChart, tier-filtered `JourneyBento`, FDE teaser & CTA |
+| `/roadmap` | Dual-mode explorer (`?view=graph`): switch between the tier-filtered **Bento Explorer** and interactive React Flow **Dependency Graph** |
+| `/phases/[slug]` | Stage page with breadcrumb, prerequisites, outcomes, bulk milestone progress, serpentine `DayFlow` graph, topic-tagged checklist, Field Mission & curated resources |
+| `/fde` | FDE role breakdown: `Systems + Customer + Product = Pro Max FDE` formula strip, 3 pillars (`Discover`, `Deploy`, `Productize`), SWE vs FDE vs SE comparison & FAQ |
+| `/progress` | Local FDE Readiness dashboard with `NumberFlow` KPIs (Readiness %, Milestones, Current Tier `Entry → Pro Max`), Stage BarChart, 10-discipline Radar & reset modal |
 
 Additional capabilities:
 - **Dark & Light Mode Switch** — Persisted in `localStorage` via Zustand (`fde-theme`) with semantic CSS variables across all surfaces, graphs, and charts.

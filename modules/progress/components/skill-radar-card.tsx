@@ -8,9 +8,9 @@ export function SkillRadarCard() {
       <div className="flex items-center justify-between">
         <h2 className="inline-flex items-center gap-2 text-base font-semibold tracking-tight text-ink">
           <Radar size={16} className="text-accent-text" aria-hidden />
-          FDE skill radar
+          FDE 10-discipline radar
         </h2>
-        <span className="font-mono text-xs text-subtle">Target vs You</span>
+        <span className="font-mono text-xs text-subtle">Pro Max vs You</span>
       </div>
       <div className="mt-6">
         <SkillRadar />

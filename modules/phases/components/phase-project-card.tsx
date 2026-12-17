@@ -7,7 +7,7 @@ export function PhaseProjectCard({ project }: { project: PhaseProject }) {
   return (
     <SpotlightCard strong className="p-6 md:p-8">
       <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-accent-text uppercase">
-        <Sparkles size={14} aria-hidden /> Phase Project
+        <Sparkles size={14} aria-hidden /> Field Mission
       </div>
       <h2 className="mt-2 text-xl font-semibold tracking-tight text-ink">{project.title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
