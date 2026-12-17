@@ -1,61 +1,81 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Tabs } from "radix-ui";
-import { GitBranch, LayoutGrid } from "lucide-react";
+import type { TrackFilter } from "../data/tracks";
 import { JourneyBento } from "./journey-bento";
+import { MissionMatrixView } from "./mission-matrix-view";
 import { RoadmapGraph } from "./roadmap-graph";
+import { RoadmapToolbar } from "./roadmap-toolbar";
 
-type ExplorerView = "bento" | "graph";
+export type ExplorerView = "bento" | "graph" | "missions";
 
-function RoadmapExplorerInner() {
+interface RoadmapExplorerProps {
+  view?: ExplorerView;
+  onViewChange?: (view: ExplorerView) => void;
+  tier?: TrackFilter;
+  onTierChange?: (tier: TrackFilter) => void;
+}
+
+function parseView(raw: string | null): ExplorerView {
+  if (raw === "graph" || raw === "missions") return raw;
+  return "bento";
+}
+
+function RoadmapExplorerInner({
+  view: controlledView,
+  onViewChange,
+  tier: controlledTier,
+  onTierChange,
+}: RoadmapExplorerProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const view: ExplorerView = searchParams.get("view") === "graph" ? "graph" : "bento";
+  const [localTier, setLocalTier] = useState<TrackFilter>("all");
 
-  const onValueChange = (next: string) => {
-    const mode: ExplorerView = next === "graph" ? "graph" : "bento";
-    router.replace(mode === "graph" ? "/roadmap?view=graph" : "/roadmap", { scroll: false });
+  const view = controlledView ?? parseView(searchParams.get("view"));
+  const tier = controlledTier ?? localTier;
+
+  const handleViewChange = (next: string) => {
+    const mode = parseView(next);
+    if (onViewChange) {
+      onViewChange(mode);
+      return;
+    }
+    router.replace(mode === "bento" ? "/roadmap" : `/roadmap?view=${mode}`, { scroll: false });
+  };
+
+  const handleTierChange = (nextTier: TrackFilter) => {
+    if (onTierChange) {
+      onTierChange(nextTier);
+      return;
+    }
+    setLocalTier(nextTier);
   };
 
   return (
-    <Tabs.Root value={view} onValueChange={onValueChange}>
-      <div className="mb-7 flex justify-center sm:mb-10">
-        <Tabs.List
-          aria-label="Roadmap view mode"
-          className="glass inline-flex rounded-full p-1"
-        >
-          <Tabs.Trigger
-            value="bento"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(56,189,248,0.45)] xs:gap-2 xs:px-4 xs:text-sm sm:px-5"
-          >
-            <LayoutGrid size={15} /> Bento Explorer
-          </Tabs.Trigger>
-          <Tabs.Trigger
-            value="graph"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(56,189,248,0.45)] xs:gap-2 xs:px-4 xs:text-sm sm:px-5"
-          >
-            <GitBranch size={15} /> Dependency Graph
-          </Tabs.Trigger>
-        </Tabs.List>
-      </div>
+    <Tabs.Root value={view} onValueChange={handleViewChange}>
+      <RoadmapToolbar tier={tier} onTierChange={handleTierChange} />
 
       <Tabs.Content value="bento" className="outline-none">
-        <JourneyBento />
+        <JourneyBento track={tier} onTrackChange={handleTierChange} hideFilterBar />
       </Tabs.Content>
 
       <Tabs.Content value="graph" className="outline-none">
-        <RoadmapGraph />
+        <RoadmapGraph activeTier={tier} />
+      </Tabs.Content>
+
+      <Tabs.Content value="missions" className="outline-none">
+        <MissionMatrixView activeTier={tier} />
       </Tabs.Content>
     </Tabs.Root>
   );
 }
 
-export function RoadmapExplorer() {
+export function RoadmapExplorer(props: RoadmapExplorerProps) {
   return (
-    <Suspense fallback={<JourneyBento />}>
-      <RoadmapExplorerInner />
+    <Suspense fallback={<JourneyBento hideFilterBar />}>
+      <RoadmapExplorerInner {...props} />
     </Suspense>
   );
 }

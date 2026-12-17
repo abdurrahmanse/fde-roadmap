@@ -1,15 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Clock, X, ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, FolderGit2, X } from "lucide-react";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
+import { ProgressBar } from "@/modules/progress/components/progress-bar";
+import { usePhaseProgress } from "@/modules/progress/hooks";
 import type { Phase } from "../types";
 import { phases } from "../data";
 
-export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: () => void }) {
+interface PhaseDetailPanelProps {
+  phase: Phase;
+  onClose: () => void;
+  onSelectPhase?: (slug: string) => void;
+}
+
+export function PhaseDetailPanel({ phase, onClose, onSelectPhase }: PhaseDetailPanelProps) {
+  const { done, total, percent } = usePhaseProgress(phase);
   const prereqs = phase.prerequisites
-    .map((s) => phases.find((p) => p.slug === s)?.title)
-    .filter(Boolean);
+    .map((slug) => phases.find((p) => p.slug === slug))
+    .filter((p): p is Phase => Boolean(p));
 
   return (
     <aside
@@ -20,29 +29,72 @@ export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: ()
         type="button"
         onClick={onClose}
         aria-label="Close details"
-        className="absolute top-4 right-4 grid size-8 place-items-center rounded-full border border-line text-muted transition-colors hover:bg-pill-bg hover:text-ink"
+        className="absolute top-4 right-4 grid size-8 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:bg-pill-bg hover:text-ink"
       >
         <X size={15} />
       </button>
+
       <PhaseIcon icon={phase.icon} size="lg" active />
       <p className="mt-4 font-mono text-[11px] tracking-wider text-accent-text uppercase">
         Stage {String(phase.order).padStart(2, "0")} · {phase.years} · {phase.level}
       </p>
-      <h3 className="mt-1 text-2xl font-semibold tracking-tight text-ink">{phase.title}</h3>
+      <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
+        {phase.title}
+      </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{phase.summary}</p>
 
-      <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-subtle">
-        <Clock size={13} /> {phase.days.length} milestones · {phase.totalHours}h
-      </p>
+      <div className="mt-4 space-y-2 rounded-xl border border-line bg-pill-bg p-3">
+        <div className="flex items-center justify-between font-mono text-xs text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <Clock size={12} className="text-accent-text" aria-hidden />
+            {total} milestones · {phase.totalHours}h
+          </span>
+          <span className="tabular-nums text-ink">
+            {done}/{total} ({percent}%)
+          </span>
+        </div>
+        <ProgressBar value={percent} label={`${phase.title} readiness`} />
+      </div>
 
       {prereqs.length > 0 && (
-        <p className="mt-3 text-xs text-muted">
-          <span className="text-subtle">Requires: </span>
-          {prereqs.join(", ")}
-        </p>
+        <div className="mt-4">
+          <span className="font-mono text-[10px] tracking-wider text-subtle uppercase">
+            Prerequisites
+          </span>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {prereqs.map((pre) =>
+              onSelectPhase ? (
+                <button
+                  key={pre.slug}
+                  type="button"
+                  onClick={() => onSelectPhase(pre.slug)}
+                  className="cursor-pointer rounded-full border border-line bg-pill-bg px-2.5 py-1 text-xs text-ink-soft transition-colors hover:border-sky-400/50 hover:text-accent-text"
+                >
+                  {String(pre.order).padStart(2, "0")} {pre.shortTitle}
+                </button>
+              ) : (
+                <span
+                  key={pre.slug}
+                  className="rounded-full border border-line bg-pill-bg px-2.5 py-1 text-xs text-ink-soft"
+                >
+                  {pre.title}
+                </span>
+              ),
+            )}
+          </div>
+        </div>
       )}
 
-      <h4 className="mt-6 mb-2.5 text-xs font-semibold tracking-wider text-ink-soft uppercase">
+      <div className="mt-5 rounded-xl border border-line bg-pill-bg p-3.5">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-accent-text uppercase">
+          <FolderGit2 size={12} aria-hidden />
+          Field Mission
+        </span>
+        <p className="mt-1 font-display text-sm font-semibold text-ink">{phase.project.title}</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted">{phase.project.description}</p>
+      </div>
+
+      <h4 className="mt-5 mb-2.5 text-xs font-semibold tracking-wider text-ink-soft uppercase">
         Key outcomes
       </h4>
       <ul className="space-y-2 text-sm text-muted">

@@ -8,14 +8,28 @@ import { cn } from "@/shared/lib/cn";
 import { BentoPhaseCard } from "./bento-phase-card";
 import { TrackFilterBar } from "./track-filter-bar";
 
-/** Modern asymmetric Bento showcase with interactive track filtering. */
-export function JourneyBento({ className }: { className?: string }) {
-  const [track, setTrack] = useState<TrackFilter>("all");
+interface JourneyBentoProps {
+  className?: string;
+  track?: TrackFilter;
+  onTrackChange?: (track: TrackFilter) => void;
+  hideFilterBar?: boolean;
+}
+
+/** Modern asymmetric Bento showcase with interactive or controlled career tier filtering. */
+export function JourneyBento({
+  className,
+  track: controlledTrack,
+  onTrackChange,
+  hideFilterBar = false,
+}: JourneyBentoProps) {
+  const [localTrack, setLocalTrack] = useState<TrackFilter>("all");
+  const track = controlledTrack ?? localTrack;
+  const handleTrackChange = onTrackChange ?? setLocalTrack;
   const visible = phases.filter((p) => matchesTrack(p, track));
 
   return (
     <div className={className}>
-      <TrackFilterBar value={track} onChange={setTrack} />
+      {!hideFilterBar && <TrackFilterBar value={track} onChange={handleTrackChange} />}
 
       <motion.div
         layout

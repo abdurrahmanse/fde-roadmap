@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Check, FolderGit2, Signal } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, Clock, FolderGit2, GitCommitHorizontal, Signal } from "lucide-react";
 import type { Phase } from "../types";
 import { SpotlightCard } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
@@ -22,6 +22,10 @@ export function BentoPhaseCard({
   const { done, total, percent } = usePhaseProgress(phase);
   const complete = percent === 100;
   const num = String(phase.order).padStart(2, "0");
+  const prereqLabel =
+    phase.prerequisites.length > 0
+      ? `Requires ${phase.prerequisites.length} ${phase.prerequisites.length === 1 ? "stage" : "stages"}`
+      : "Entry point";
 
   return (
     <Link
@@ -36,6 +40,18 @@ export function BentoPhaseCard({
           complete && "border-emerald-400/45 bg-emerald-500/[0.06]",
         )}
       >
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70 transition-opacity group-hover:opacity-100",
+            complete
+              ? "bg-gradient-to-r from-emerald-400 via-cyan-400 to-transparent"
+              : featured
+                ? "bg-gradient-to-r from-blue-500 via-cyan-400 to-transparent"
+                : "bg-gradient-to-r from-sky-400/40 via-transparent to-transparent",
+          )}
+        />
+
         <span
           aria-hidden
           className="pointer-events-none absolute -right-2 -bottom-4 font-mono text-[4.5rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-all duration-500 select-none group-hover:scale-105 group-hover:text-sky-500/[0.12] xs:-bottom-5 xs:text-[5.5rem] lg:text-[6.5rem] 2xl:text-[7.5rem]"
@@ -94,11 +110,11 @@ export function BentoPhaseCard({
             </span>
           </div>
 
-          <p className={cn("mt-4 text-sm leading-relaxed text-muted", wide && "max-w-lg")}>
+          <p className={cn("mt-3.5 text-sm leading-relaxed text-muted", wide && "max-w-lg")}>
             {phase.tagline}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
             {phase.skills.slice(0, wide ? 5 : 3).map((skill) => (
               <Badge key={skill} variant="neutral" size="sm">
                 {skill}
@@ -107,18 +123,28 @@ export function BentoPhaseCard({
           </div>
         </div>
 
-        <div className="mt-6 space-y-3 border-t border-line pt-4">
-          <div className="flex items-center gap-2 text-xs text-subtle">
-            <FolderGit2 size={13} className="shrink-0 text-accent-text" aria-hidden />
-            <span className="truncate">
-              Mission: <span className="font-medium text-ink-soft">{phase.project.title}</span>
+        <div className="mt-5 space-y-3 border-t border-line pt-4">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-pill-bg px-3 py-2 text-xs">
+            <span className="flex min-w-0 items-center gap-2 text-subtle">
+              <FolderGit2 size={13} className="shrink-0 text-accent-text" aria-hidden />
+              <span className="truncate font-medium text-ink-soft">{phase.project.title}</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-subtle">
+              <Clock size={10} aria-hidden />
+              {phase.totalHours}h
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <ProgressBar value={percent} label={`${phase.title} progress`} />
-            <span className="font-mono text-[11px] text-subtle tabular-nums">
-              {done}/{total}
+            <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-subtle tabular-nums">
+              <span className="hidden items-center gap-1 sm:inline-flex">
+                <GitCommitHorizontal size={11} className="text-subtle" aria-hidden />
+                {prereqLabel} ·
+              </span>
+              <span>
+                {done}/{total}
+              </span>
             </span>
           </div>
         </div>
