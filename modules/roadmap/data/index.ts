@@ -1,26 +1,26 @@
 import type { Day, Phase, PhaseDraft } from "../types";
-import { webFoundations } from "./phases/01-web-foundations";
-import { javascriptCore } from "./phases/02-javascript-core";
-import { typescript } from "./phases/03-typescript";
-import { react } from "./phases/04-react";
-import { nextjs } from "./phases/05-nextjs";
-import { designSystems } from "./phases/06-design-systems";
-import { dataApis } from "./phases/07-data-apis";
-import { testingQuality } from "./phases/08-testing-quality";
-import { performanceProduction } from "./phases/09-performance-production";
-import { fdeCraft } from "./phases/10-fde-craft";
+import { engineeringCore } from "./phases/01-engineering-core";
+import { rapidPrototyping } from "./phases/02-rapid-prototyping";
+import { enterpriseData } from "./phases/03-enterprise-data";
+import { systemIntegration } from "./phases/04-system-integration";
+import { cloudDeployment } from "./phases/05-cloud-deployment";
+import { customerDiscovery } from "./phases/06-customer-discovery";
+import { aiAgentsEvals } from "./phases/07-ai-agents-evals";
+import { reliabilitySecurity } from "./phases/08-reliability-security";
+import { productLoop } from "./phases/09-product-loop";
+import { principalFde } from "./phases/10-principal-fde";
 
 const drafts: PhaseDraft[] = [
-  webFoundations,
-  javascriptCore,
-  typescript,
-  react,
-  nextjs,
-  designSystems,
-  dataApis,
-  testingQuality,
-  performanceProduction,
-  fdeCraft,
+  engineeringCore,
+  rapidPrototyping,
+  enterpriseData,
+  systemIntegration,
+  cloudDeployment,
+  customerDiscovery,
+  aiAgentsEvals,
+  reliabilitySecurity,
+  productLoop,
+  principalFde,
 ];
 
 function build(): Phase[] {

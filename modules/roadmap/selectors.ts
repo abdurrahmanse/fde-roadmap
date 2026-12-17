@@ -18,16 +18,16 @@ export const allProjects = phases.map((p) => ({
   order: p.order,
 }));
 
-/** Skill proficiency a learner should hold after finishing each phase (0-100). Used by the radar chart. */
+/** Pro Max FDE skill profile across all 10 field disciplines (0-100). */
 export const skillAreas = [
-  { area: "HTML / CSS", key: "web-foundations", target: 95 },
-  { area: "JavaScript", key: "javascript-core", target: 92 },
-  { area: "TypeScript", key: "typescript", target: 88 },
-  { area: "React", key: "react", target: 90 },
-  { area: "Full-stack", key: "nextjs", target: 82 },
-  { area: "UI / Design", key: "design-systems", target: 86 },
-  { area: "Data & APIs", key: "data-apis", target: 80 },
-  { area: "Testing", key: "testing-quality", target: 78 },
-  { area: "Performance", key: "performance-production", target: 76 },
-  { area: "FDE Craft", key: "fde-craft", target: 74 },
+  { area: "Systems", key: "engineering-core", target: 94 },
+  { area: "Rapid MVP", key: "rapid-prototyping", target: 92 },
+  { area: "Data & SQL", key: "enterprise-data", target: 90 },
+  { area: "APIs & SSO", key: "system-integration", target: 88 },
+  { area: "Cloud / IaC", key: "cloud-deployment", target: 86 },
+  { area: "Discovery", key: "customer-discovery", target: 88 },
+  { area: "AI Agents", key: "ai-agents-evals", target: 90 },
+  { area: "Security", key: "reliability-security", target: 84 },
+  { area: "SDK Loop", key: "product-loop", target: 86 },
+  { area: "Leadership", key: "principal-fde", target: 82 },
 ];
