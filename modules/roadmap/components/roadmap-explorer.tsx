@@ -28,13 +28,13 @@ function RoadmapExplorerInner() {
         >
           <Tabs.Trigger
             value="bento"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(129,140,248,0.4)] xs:gap-2 xs:px-4 xs:text-sm sm:px-5"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(56,189,248,0.45)] xs:gap-2 xs:px-4 xs:text-sm sm:px-5"
           >
             <LayoutGrid size={15} /> Bento Explorer
           </Tabs.Trigger>
           <Tabs.Trigger
             value="graph"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(129,140,248,0.4)] xs:gap-2 xs:px-4 xs:text-sm sm:px-5"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs text-muted transition-all data-[state=active]:bg-accent-soft data-[state=active]:text-ink data-[state=active]:shadow-[inset_0_0_0_1px_rgba(56,189,248,0.45)] xs:gap-2 xs:px-4 xs:text-sm sm:px-5"
           >
             <GitBranch size={15} /> Dependency Graph
           </Tabs.Trigger>

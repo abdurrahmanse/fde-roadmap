@@ -53,7 +53,7 @@ function Graph({ className, interactive = true }: RoadmapGraphProps) {
             position="bottom-right"
             className="!hidden md:!block !rounded-xl !border !border-line"
             maskColor="var(--rf-mask)"
-            nodeColor="#818cf8"
+            nodeColor="#38bdf8"
           />
         )}
       </ReactFlow>

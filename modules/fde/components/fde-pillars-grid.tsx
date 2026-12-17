@@ -1,6 +1,18 @@
+import { Hammer, Radar, RefreshCw } from "lucide-react";
 import { SpotlightCard } from "@/shared/ui/card";
 import { Reveal } from "@/shared/ui/reveal";
 import { fdePillars } from "../data/content";
+
+function PillarIcon({ step }: { step: string }) {
+  switch (step) {
+    case "01":
+      return <Radar size={18} aria-hidden />;
+    case "02":
+      return <Hammer size={18} aria-hidden />;
+    default:
+      return <RefreshCw size={18} aria-hidden />;
+  }
+}
 
 export function FdePillarsGrid() {
   return (
@@ -12,8 +24,13 @@ export function FdePillarsGrid() {
           className={i === 2 ? "xs:col-span-2 lg:col-span-1" : undefined}
         >
           <SpotlightCard interactive className="h-full p-5 xs:p-6">
-            <p className="font-mono text-xs text-accent-text">{p.step}</p>
-            <h2 className="mt-3 text-lg font-semibold tracking-tight text-ink">{p.title}</h2>
+            <div className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl border border-sky-400/35 bg-accent-soft text-accent-text">
+                <PillarIcon step={p.step} />
+              </span>
+              <span className="font-mono text-xs text-subtle">{p.step}</span>
+            </div>
+            <h2 className="mt-4 text-lg font-semibold tracking-tight text-ink">{p.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
           </SpotlightCard>
         </Reveal>

@@ -17,7 +17,12 @@ export function ProgressBar({ value, className, label }: ProgressBarProps) {
       className={cn("h-1.5 w-full overflow-hidden rounded-full bg-line", className)}
     >
       <div
-        className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-indigo-400 to-violet-400 shadow-[0_0_12px_rgba(129,140,248,0.65)] transition-[width] duration-700 ease-out"
+        className={cn(
+          "h-full rounded-full transition-[width] duration-700 ease-out",
+          value === 100
+            ? "bg-gradient-to-r from-emerald-400 to-cyan-400 shadow-[0_0_12px_rgba(16,185,129,0.6)]"
+            : "bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.6)]",
+        )}
         style={{ width: `${value}%` }}
       />
     </div>

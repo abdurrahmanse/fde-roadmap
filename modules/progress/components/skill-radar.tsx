@@ -48,8 +48,8 @@ export function SkillRadar() {
           <Radar
             name="You today"
             dataKey="you"
-            stroke="#818cf8"
-            fill="#6366f1"
+            stroke="#38bdf8"
+            fill="#0284c7"
             fillOpacity={0.38}
           />
           <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted)" }} />

@@ -33,8 +33,8 @@ export function buildDayFlowGraph(phase: Phase): { nodes: DayFlowNode[]; edges: 
       type: "smoothstep",
       animated: true,
       ...handles,
-      style: { stroke: "#818cf8", strokeWidth: 1.5 },
-      markerEnd: { type: MarkerType.ArrowClosed, color: "#818cf8" },
+      style: { stroke: "#38bdf8", strokeWidth: 1.5 },
+      markerEnd: { type: MarkerType.ArrowClosed, color: "#38bdf8" },
     };
   });
 

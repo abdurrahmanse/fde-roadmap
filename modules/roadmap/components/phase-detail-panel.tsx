@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Clock, X } from "lucide-react";
+import { CheckCircle2, Clock, X, ArrowRight } from "lucide-react";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
 import type { Phase } from "../types";
 import { phases } from "../data";
@@ -48,8 +48,8 @@ export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: ()
       <ul className="space-y-2 text-sm text-muted">
         {phase.outcomes.map((o) => (
           <li key={o} className="flex gap-2.5">
-            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-indigo-400" />
-            {o}
+            <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent-text" aria-hidden />
+            <span>{o}</span>
           </li>
         ))}
       </ul>

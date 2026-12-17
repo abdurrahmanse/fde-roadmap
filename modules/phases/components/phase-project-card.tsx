@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { CheckCircle2, Sparkles } from "lucide-react";
 import { SpotlightCard } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
 import type { PhaseProject } from "@/modules/roadmap/types";
@@ -14,7 +14,9 @@ export function PhaseProjectCard({ project }: { project: PhaseProject }) {
       <ul className="mt-4 flex flex-wrap gap-2">
         {project.deliverables.map((d) => (
           <li key={d}>
-            <Badge variant="accent">{d}</Badge>
+            <Badge variant="accent" icon={<CheckCircle2 size={11} aria-hidden />}>
+              {d}
+            </Badge>
           </li>
         ))}
       </ul>

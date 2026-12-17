@@ -1,7 +1,7 @@
 "use client";
 
 import { Accordion } from "radix-ui";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 import { fdeFaqs } from "../data/faqs";
 
 export function FdeFaq() {
@@ -15,7 +15,10 @@ export function FdeFaq() {
         <Accordion.Item key={f.q} value={f.q}>
           <Accordion.Header>
             <Accordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-ink transition-colors hover:bg-pill-bg sm:px-6 sm:text-base">
-              <span>{f.q}</span>
+              <span className="flex items-center gap-3">
+                <HelpCircle size={16} className="shrink-0 text-accent-text" aria-hidden />
+                <span>{f.q}</span>
+              </span>
               <ChevronDown
                 size={16}
                 className="shrink-0 text-subtle transition-transform duration-200 group-data-[state=open]:rotate-180 group-data-[state=open]:text-accent-text"
@@ -23,7 +26,7 @@ export function FdeFaq() {
               />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="px-5 pb-5 text-sm leading-relaxed text-muted sm:px-6">
+          <Accordion.Content className="px-5 pb-5 pl-12 text-sm leading-relaxed text-muted sm:px-6 sm:pl-13">
             {f.a}
           </Accordion.Content>
         </Accordion.Item>

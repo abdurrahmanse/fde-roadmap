@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Copy } from "lucide-react";
+import { ArrowRight, Copy, Flame } from "lucide-react";
 import { SpotlightCard } from "@/shared/ui/card";
 import { totalDays } from "@/modules/roadmap/data";
 import type { Day } from "@/modules/roadmap/types";
@@ -24,7 +24,9 @@ export function ProgressActionBar({
     <SpotlightCard className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
       {nextDay ? (
         <div>
-          <p className="font-mono text-[11px] tracking-wider text-accent-text uppercase">Up next</p>
+          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-accent-text uppercase">
+            <Flame size={12} aria-hidden /> Up next
+          </p>
           <p className="mt-1 text-base font-medium text-ink">
             Day {nextDay.day} · {nextDay.title}
           </p>

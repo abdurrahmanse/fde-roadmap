@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, FolderGit2, Signal } from "lucide-react";
 import type { Phase } from "../types";
 import { SpotlightCard } from "@/shared/ui/card";
 import { Badge } from "@/shared/ui/badge";
@@ -33,12 +33,12 @@ export function BentoPhaseCard({
         featured={featured}
         className={cn(
           "flex h-full flex-col justify-between p-4 xs:p-5 lg:p-6 2xl:p-7",
-          complete && "border-indigo-400/50 bg-accent-soft",
+          complete && "border-emerald-400/45 bg-emerald-500/[0.06]",
         )}
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute -right-2 -bottom-4 font-mono text-[4.5rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-all duration-500 select-none group-hover:scale-105 group-hover:text-indigo-500/[0.11] xs:-bottom-5 xs:text-[5.5rem] lg:text-[6.5rem] 2xl:text-[7.5rem]"
+          className="pointer-events-none absolute -right-2 -bottom-4 font-mono text-[4.5rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-all duration-500 select-none group-hover:scale-105 group-hover:text-sky-500/[0.12] xs:-bottom-5 xs:text-[5.5rem] lg:text-[6.5rem] 2xl:text-[7.5rem]"
         >
           {num}
         </span>
@@ -46,7 +46,7 @@ export function BentoPhaseCard({
         {featured && (
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-20 -right-20 size-52 rounded-full bg-indigo-500/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+            className="pointer-events-none absolute -top-20 -right-20 size-52 rounded-full bg-sky-500/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
 
@@ -58,11 +58,15 @@ export function BentoPhaseCard({
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] tracking-wider text-accent-text uppercase">
                   <span>Phase {num}</span>
                   <span className="text-subtle">·</span>
-                  <span className="text-muted">
-                    Days {phase.startDay}–{phase.endDay}
+                  <span className="inline-flex items-center gap-1 text-muted">
+                    <CalendarDays size={11} aria-hidden />
+                    {phase.startDay}–{phase.endDay}
                   </span>
                   <span className="hidden text-subtle sm:inline">·</span>
-                  <span className="hidden text-subtle sm:inline">{phase.level}</span>
+                  <span className="hidden items-center gap-1 text-subtle sm:inline-flex">
+                    <Signal size={11} aria-hidden />
+                    {phase.level}
+                  </span>
                 </div>
                 <h3 className="mt-0.5 text-lg font-semibold tracking-tight text-ink sm:text-xl">
                   {phase.title}
@@ -74,8 +78,8 @@ export function BentoPhaseCard({
               className={cn(
                 "grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-300",
                 complete
-                  ? "border-indigo-400 bg-indigo-500 text-white shadow-[0_0_16px_rgba(99,102,241,0.55)]"
-                  : "border-line bg-pill-bg text-muted group-hover:border-indigo-400/50 group-hover:bg-accent-soft group-hover:text-accent-text",
+                  ? "border-emerald-400 bg-emerald-500 text-white shadow-[0_0_16px_rgba(16,185,129,0.55)]"
+                  : "border-line bg-pill-bg text-muted group-hover:border-sky-400/50 group-hover:bg-accent-soft group-hover:text-accent-text",
               )}
             >
               {complete ? (
@@ -103,9 +107,9 @@ export function BentoPhaseCard({
           </div>
         </div>
 
-        <div className="mt-6 space-y-3 pt-2">
-          <div className="flex items-center gap-1.5 text-xs text-subtle">
-            <Sparkles size={12} className="shrink-0 text-accent-text" aria-hidden />
+        <div className="mt-6 space-y-3 border-t border-line pt-4">
+          <div className="flex items-center gap-2 text-xs text-subtle">
+            <FolderGit2 size={13} className="shrink-0 text-accent-text" aria-hidden />
             <span className="truncate">
               Build: <span className="font-medium text-ink-soft">{phase.project.title}</span>
             </span>

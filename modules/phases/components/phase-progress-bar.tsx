@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCheck, RotateCcw } from "lucide-react";
+import { CheckCheck, Gauge, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { SpotlightCard } from "@/shared/ui/card";
 import { ProgressBar } from "@/modules/progress/components/progress-bar";
@@ -30,7 +30,10 @@ export function PhaseProgressBar({ phase }: { phase: Phase }) {
     <SpotlightCard className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
       <div className="flex-1 space-y-2">
         <div className="flex items-center justify-between font-mono text-xs">
-          <span className="text-muted">Phase progress</span>
+          <span className="inline-flex items-center gap-1.5 text-muted">
+            <Gauge size={13} className="text-accent-text" aria-hidden />
+            Phase progress
+          </span>
           <span className="text-ink tabular-nums">
             {done}/{total} days ({percent}%)
           </span>
