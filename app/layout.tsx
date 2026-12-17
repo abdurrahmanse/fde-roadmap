@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
   title: {
-    default: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+    default: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -49,12 +49,12 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+    title: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Junior to Forward Deployed Engineer`,
+    title: `${siteConfig.name} — Zero to Pro Max Forward Deployed Engineer`,
     description: siteConfig.description,
   },
   robots: {

@@ -4,7 +4,7 @@ import { SkillRadar } from "./skill-radar";
 
 export function SkillRadarCard() {
   return (
-    <SpotlightCard strong className="p-4 xs:p-5 md:p-7 2xl:p-8">
+    <SpotlightCard strong className="min-w-0 p-4 xs:p-5 md:p-7 2xl:p-8">
       <div className="flex items-center justify-between">
         <h2 className="inline-flex items-center gap-2 text-base font-semibold tracking-tight text-ink">
           <Radar size={16} className="text-accent-text" aria-hidden />

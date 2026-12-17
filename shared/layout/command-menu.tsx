@@ -57,19 +57,19 @@ export function CommandMenu() {
         <Dialog.Content className="glass-strong fixed top-[14%] left-1/2 z-[61] w-[min(580px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl animate-in fade-in-0 zoom-in-95">
           <VisuallyHidden.Root>
             <Dialog.Title>Search the roadmap</Dialog.Title>
-            <Dialog.Description>Jump directly to any page, phase, day, or quick action</Dialog.Description>
+            <Dialog.Description>Jump directly to any page, stage, milestone, or quick action</Dialog.Description>
           </VisuallyHidden.Root>
           <Command label="Search">
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search size={16} className="text-subtle" aria-hidden />
               <Command.Input
-                placeholder="Search phases, days, skills, or actions…"
+                placeholder="Search stages, milestones, skills, or actions…"
                 className="w-full bg-transparent py-4 text-sm text-ink outline-none placeholder:text-subtle"
               />
             </div>
             <Command.List className="max-h-96 overflow-y-auto p-2">
               <Command.Empty className="p-8 text-center text-sm text-muted">
-                No matching phases, days, or actions.
+                No matching stages, milestones, or actions.
               </Command.Empty>
               <CommandActionsGroup
                 theme={theme}

@@ -14,8 +14,8 @@ export function HeroShowcaseFrame() {
       <div className="glass-featured overflow-hidden rounded-2xl p-1.5 sm:rounded-3xl sm:p-2">
         <div className="flex items-center justify-between gap-2 px-3 py-2 text-[11px] text-muted sm:px-4 sm:py-2.5">
           <div className="flex items-center gap-1.5" aria-hidden>
-            <span className="size-2 rounded-full bg-white/20" />
-            <span className="size-2 rounded-full bg-white/15" />
+            <span className="size-2 rounded-full bg-subtle/35" />
+            <span className="size-2 rounded-full bg-subtle/25" />
             <span className="size-2 rounded-full bg-sky-400/70" />
           </div>
           <span className="truncate font-mono text-[10px] tracking-wider text-subtle uppercase sm:text-[11px]">

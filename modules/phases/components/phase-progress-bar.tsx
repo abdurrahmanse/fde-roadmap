@@ -21,7 +21,7 @@ export function PhaseProgressBar({ phase }: { phase: Phase }) {
       toast(`Cleared ${phase.title}`);
     } else {
       setDaysComplete(dayNumbers, true);
-      toast.success(`Phase complete: ${phase.title}`);
+      toast.success(`Stage complete: ${phase.title}`);
       void launchPhaseConfetti();
     }
   };
@@ -47,7 +47,7 @@ export function PhaseProgressBar({ phase }: { phase: Phase }) {
       >
         {allComplete ? (
           <>
-            <RotateCcw size={13} aria-hidden /> Clear phase
+            <RotateCcw size={13} aria-hidden /> Clear stage
           </>
         ) : (
           <>

@@ -35,7 +35,7 @@ export function MomentumStrip() {
   return (
     <section aria-label="Roadmap metrics" className="container-page pb-6 sm:pb-8">
       <Reveal>
-        <div className="glass grid grid-cols-2 divide-y divide-line overflow-hidden rounded-2xl md:grid-cols-4 md:divide-x md:divide-y-0">
+        <div className="glass grid grid-cols-2 overflow-hidden rounded-2xl md:grid-cols-4 md:divide-x md:divide-line">
           {metrics.map((m, i) => (
             <MetricTile
               key={m.label}
@@ -43,13 +43,19 @@ export function MomentumStrip() {
               label={m.label}
               value={m.value}
               suffix={m.suffix}
-              className={i === 1 ? "border-l border-line md:border-l-0" : undefined}
+              className={
+                i === 1
+                  ? "border-l border-line md:border-l-0"
+                  : i === 2
+                    ? "border-t border-line md:border-t-0"
+                    : undefined
+              }
             />
           ))}
 
           <Link
             href="/progress"
-            className="group border-l border-line transition-colors hover:bg-accent-soft md:border-l-0"
+            className="group border-t border-l border-line transition-colors hover:bg-accent-soft md:border-t-0 md:border-l-0"
           >
             <MetricTile
               accent

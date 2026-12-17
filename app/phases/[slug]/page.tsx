@@ -5,9 +5,9 @@ import { PhaseFallback } from "@/modules/phases/components/phase-fallback";
 import { phases } from "@/modules/roadmap/data";
 import { siteConfig } from "@/shared/config/site";
 
-const title = "Phase Curriculum";
+const title = "Stage Curriculum";
 const description =
-  "Day-by-day tasks, key outcomes, capstone build, and curated resources for this FDE Roadmap phase.";
+  "Field milestones, key outcomes, capstone mission, and curated resources for this FDE stage.";
 
 export const metadata: Metadata = {
   title,

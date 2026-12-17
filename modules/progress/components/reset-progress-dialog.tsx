@@ -27,7 +27,7 @@ export function ResetProgressDialog({ completedCount, onConfirm }: ResetProgress
             Reset all progress?
           </AlertDialog.Title>
           <AlertDialog.Description className="mt-2 text-sm leading-relaxed text-muted">
-            This clears all {completedCount} completed days stored in your browser. This action
+            This clears all {completedCount} completed milestones stored in your browser. This action
             cannot be undone.
           </AlertDialog.Description>
           <div className="mt-6 flex justify-end gap-3">
