@@ -88,7 +88,7 @@ function Flow({ phase }: { phase: Phase }) {
   }, [phase]);
 
   return (
-    <div className="glass h-[320px] overflow-hidden rounded-2xl">
+    <div className="glass h-[280px] overflow-hidden rounded-2xl lg:h-[320px] 2xl:h-[360px]">
       <ReactFlow
         nodes={nodes}
         edges={edges}

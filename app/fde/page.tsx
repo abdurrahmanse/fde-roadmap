@@ -64,16 +64,16 @@ export default function FdePage() {
         description="An engineer embedded alongside the customer — uniting deep frontend craft, product sense, and end-to-end ownership."
       />
 
-      <section className="container-page space-y-14 pb-16">
+      <section className="container-page space-y-10 pb-12 sm:space-y-12 sm:pb-16 lg:space-y-16 lg:pb-20">
         <Reveal>
-          <div className="glass-strong overflow-hidden rounded-3xl p-2">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[20px]">
+          <div className="glass-strong overflow-hidden rounded-2xl p-1.5 sm:rounded-3xl sm:p-2">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] xs:aspect-[16/10] md:aspect-[16/9] sm:rounded-[20px] 2xl:aspect-[21/10]">
               <Image
                 src="/images/fde.jpg"
                 alt="Two glass islands connected by a luminous bridge"
                 fill
                 priority
-                sizes="(min-width: 1280px) 1200px, 100vw"
+                sizes="(min-width: 1440px) 1320px, 100vw"
                 className="object-cover"
               />
               <div
@@ -84,10 +84,14 @@ export default function FdePage() {
           </div>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08}>
-              <SpotlightCard interactive className="h-full p-6">
+            <Reveal
+              key={p.title}
+              delay={i * 0.08}
+              className={i === 2 ? "xs:col-span-2 lg:col-span-1" : undefined}
+            >
+              <SpotlightCard interactive className="h-full p-5 xs:p-6">
                 <p className="font-mono text-xs text-accent-text">{p.step}</p>
                 <h2 className="mt-3 text-lg font-semibold tracking-tight text-ink">{p.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
@@ -103,13 +107,13 @@ export default function FdePage() {
             </p>
             <h2 className="t-heading text-metallic mt-2">How FDE differs</h2>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {comparisons.map((c) => (
+          <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {comparisons.map((c, i) => (
               <SpotlightCard
                 key={c.role}
                 interactive
                 strong={c.featured}
-                className={c.featured ? "h-full border-indigo-400/40 p-6" : "h-full p-6"}
+                className={`${c.featured ? "h-full border-indigo-400/40 p-5 xs:p-6" : "h-full p-5 xs:p-6"} ${i === 2 ? "xs:col-span-2 lg:col-span-1" : ""}`}
               >
                 <h3 className="text-base font-semibold tracking-tight text-ink">{c.role}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.focus}</p>

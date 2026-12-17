@@ -44,7 +44,7 @@ export function DayChecklist({ days }: { days: Day[] }) {
             key={day.day}
             id={`day-${day.day}`}
             className={cn(
-              "flex scroll-mt-24 items-start gap-4 p-5 transition-colors hover:bg-pill-bg",
+              "flex scroll-mt-24 items-start gap-3 p-3.5 transition-colors hover:bg-pill-bg xs:gap-4 xs:p-4 sm:p-5",
               done && "bg-accent-soft",
             )}
           >

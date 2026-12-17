@@ -14,7 +14,7 @@ export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: ()
   return (
     <aside
       aria-label={`${phase.title} details`}
-      className="glass-strong absolute inset-x-3 bottom-3 z-10 max-h-[72%] overflow-y-auto rounded-2xl p-5 sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-4 sm:max-h-none sm:w-[min(360px,calc(100%-2rem))] sm:p-6 animate-in fade-in-0 slide-in-from-bottom-6 sm:slide-in-from-right-6"
+      className="glass-strong absolute inset-x-2.5 bottom-2.5 z-10 max-h-[75%] overflow-y-auto rounded-2xl p-4 xs:inset-x-3 xs:bottom-3 xs:p-5 md:inset-x-auto md:top-4 md:right-4 md:bottom-4 md:max-h-none md:w-[360px] md:p-6 lg:w-[380px] animate-in fade-in-0 slide-in-from-bottom-6 md:slide-in-from-right-6"
     >
       <button
         type="button"
@@ -25,7 +25,7 @@ export function PhaseDetailPanel({ phase, onClose }: { phase: Phase; onClose: ()
         <X size={15} />
       </button>
       <PhaseIcon icon={phase.icon} size="lg" active />
-      <p className="mt-4 font-mono text-[11px] tracking-wider text-indigo-400 uppercase">
+      <p className="mt-4 font-mono text-[11px] tracking-wider text-accent-text uppercase">
         Phase {String(phase.order).padStart(2, "0")} · {phase.level}
       </p>
       <h3 className="mt-1 text-2xl font-semibold tracking-tight text-ink">{phase.title}</h3>

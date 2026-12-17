@@ -20,7 +20,7 @@ function Graph({ className, interactive = true }: RoadmapGraphProps) {
   const selectedPhase = nodes.find((n) => n.id === selected)?.data.phase;
 
   return (
-    <div className={cn("glass relative h-[480px] overflow-hidden rounded-2xl xs:h-[540px] sm:rounded-3xl md:h-[660px] lg:h-[760px] 2xl:h-[820px]", className)}>
+    <div className={cn("glass relative h-[440px] overflow-hidden rounded-2xl xs:h-[520px] sm:rounded-3xl md:h-[640px] lg:h-[740px] 2xl:h-[820px]", className)}>
       <ReactFlow
         nodes={nodes.map((n) => ({ ...n, selected: n.id === selected }))}
         edges={edges}

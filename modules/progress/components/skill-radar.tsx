@@ -28,7 +28,7 @@ export function SkillRadar() {
 
   return (
     <div
-      className="h-56 xs:h-64 sm:h-72"
+      className="h-52 xs:h-60 sm:h-64 lg:h-72 2xl:h-80"
       role="img"
       aria-label="Radar chart comparing target FDE skill profile with your current progress"
     >

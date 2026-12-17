@@ -65,11 +65,11 @@ The layout, typography (`clamp`), navigation, Bento grid, interactive graph, det
 
 | Device Class | Breakpoint | Tailwind Prefix | Layout Adaptation |
 |---|---|---|---|
-| **Small Mobile** | `< 480px` | default | Compact floating header (logo mark + actions), stacked full-width CTAs, 2x2 metrics strip, single-column Bento & checklist, bottom-sheet graph drawer |
-| **Large Mobile** | `480px – 639px` | `xs:` | Brand title visible in header, inline CTA row, 2-column outcome & progress grids |
-| **Tablet** | `640px – 1023px` | `sm:` / `md:` | Full header nav pill bar + smart Continue pill, 2-column Bento grid, 4-column metrics strip, right-side graph detail panel |
-| **Laptop** | `1024px – 1439px` | `lg:` / `xl:` | 12-column asymmetric Bento grid, full-height interactive React Flow graph (`760px`), serpentine day-flow graph, side-by-side Bar + Radar charts |
-| **Desktop / Ultrawide** | `1440px+` | `2xl:` / `3xl:` | Unified `1200px` outer container across all pages and sections, `820px` dependency graph canvas, balanced typography ceiling |
+| **Small Mobile** | `320px – 479px` | default | Compact header (icon mark + actions), `24px` outer gutters, 2x2 Bento track filter, stacked full-width CTAs, 2x2 metrics strip, single-column grids, bottom-sheet graph drawer |
+| **Large Mobile** | `480px – 767px` | `xs:` / `sm:` | Brand title visible in header, `32px` outer gutters, inline CTA row, 2-column Bento, balanced 2-column outcome/pillar grids (`xs:col-span-2` on 3rd item), `520px` graph |
+| **Tablet** | `768px – 1023px` | `md:` | Full header nav pill bar + smart Continue pill, `48px` outer gutters, 2-column Bento with full-width featured phases, 4-column metrics strip, right-side graph detail panel (`360px`) |
+| **Laptop** | `1024px – 1439px` | `lg:` / `xl:` | `1280px` max container (`64px` gutters), 12-column asymmetric Bento grid, `740px` interactive React Flow graph, serpentine day-flow graph, side-by-side Bar + Radar charts |
+| **Desktop / Ultrawide** | `1440px+` | `2xl:` / `3xl:` | Unified `1320px` outer container across all pages and sections, `21:10` widescreen hero & FDE frames, `820px` dependency graph canvas, `320px` chart height |
 
 ---
 

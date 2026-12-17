@@ -91,9 +91,9 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
         )}
 
         {/* Core outcomes */}
-        <ul className="grid grid-cols-1 gap-4 xs:grid-cols-2 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3.5 xs:grid-cols-2 xs:gap-4 lg:grid-cols-3">
           {phase.outcomes.map((o, i) => (
-            <li key={o}>
+            <li key={o} className="xs:last:col-span-2 lg:last:col-span-1">
               <SpotlightCard className="h-full p-5">
                 <p className="font-mono text-[11px] text-accent-text">0{i + 1}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{o}</p>
@@ -124,7 +124,7 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
             <button
               type="button"
               onClick={onToggleAll}
-              className="btn-secondary shrink-0 !px-4 !py-2 !text-xs"
+              className="btn-secondary w-full shrink-0 !px-4 !py-2 !text-xs sm:w-auto"
             >
               {allComplete ? (
                 <>
@@ -201,23 +201,23 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
         {/* Previous / Next navigation */}
         <nav
           aria-label="Adjacent phases"
-          className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
+          className="flex flex-col gap-3 border-t border-line pt-8 xs:flex-row xs:items-center xs:justify-between"
         >
           {prev ? (
-            <Link href={`/phases/${prev.slug}`} className="btn-secondary">
+            <Link href={`/phases/${prev.slug}`} className="btn-secondary w-full xs:w-auto">
               <ArrowLeft size={15} /> {prev.title}
             </Link>
           ) : (
-            <Link href="/roadmap" className="btn-secondary">
+            <Link href="/roadmap" className="btn-secondary w-full xs:w-auto">
               <ArrowLeft size={15} /> Roadmap
             </Link>
           )}
           {next ? (
-            <Link href={`/phases/${next.slug}`} className="btn-primary">
+            <Link href={`/phases/${next.slug}`} className="btn-primary w-full xs:w-auto">
               {next.title} <ArrowRight size={15} />
             </Link>
           ) : (
-            <Link href="/progress" className="btn-primary">
+            <Link href="/progress" className="btn-primary w-full xs:w-auto">
               View Progress <ArrowRight size={15} />
             </Link>
           )}

@@ -82,13 +82,13 @@ export function ProgressDashboard() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <SpotlightCard strong className="p-6 md:p-8">
+        <SpotlightCard strong className="p-4 xs:p-5 md:p-7 2xl:p-8">
           <div className="flex items-baseline justify-between">
             <h2 className="text-base font-semibold tracking-tight text-ink">Progress by phase</h2>
             <span className="font-mono text-xs text-subtle">01 – 10</span>
           </div>
           <div
-            className="mt-6 h-56 xs:h-64 sm:h-72"
+            className="mt-6 h-52 xs:h-60 sm:h-64 lg:h-72 2xl:h-80"
             role="img"
             aria-label="Bar chart of completion percentage for each phase"
           >
@@ -134,7 +134,7 @@ export function ProgressDashboard() {
           </div>
         </SpotlightCard>
 
-        <SpotlightCard strong className="p-6 md:p-8">
+        <SpotlightCard strong className="p-4 xs:p-5 md:p-7 2xl:p-8">
           <div className="flex items-baseline justify-between">
             <h2 className="text-base font-semibold tracking-tight text-ink">FDE skill radar</h2>
             <span className="font-mono text-xs text-subtle">Target vs You</span>
@@ -159,19 +159,30 @@ export function ProgressDashboard() {
           <p className="text-base font-medium text-ink">All {totalDays} days complete. Outstanding.</p>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex w-full flex-col gap-2.5 xs:w-auto xs:flex-row xs:flex-wrap xs:gap-3">
           {nextDay && (
-            <Link href={`/phases/${nextDay.phaseSlug}#day-${nextDay.day}`} className="btn-primary">
+            <Link
+              href={`/phases/${nextDay.phaseSlug}#day-${nextDay.day}`}
+              className="btn-primary w-full xs:w-auto"
+            >
               Continue <ArrowRight size={15} />
             </Link>
           )}
-          <button type="button" className="btn-secondary" onClick={copySummary}>
+          <button
+            type="button"
+            className="btn-secondary w-full xs:w-auto"
+            onClick={copySummary}
+          >
             <Copy size={14} aria-hidden /> Copy summary
           </button>
 
           <AlertDialog.Root>
             <AlertDialog.Trigger asChild>
-              <button type="button" className="btn-secondary" disabled={completedCount === 0}>
+              <button
+                type="button"
+                className="btn-secondary w-full xs:w-auto"
+                disabled={completedCount === 0}
+              >
                 <RotateCcw size={14} aria-hidden /> Reset
               </button>
             </AlertDialog.Trigger>
