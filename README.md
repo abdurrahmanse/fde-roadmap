@@ -90,21 +90,21 @@ app/                            # Thin Next.js App Router pages & metadata
 ├── manifest.ts                 # PWA Web App Manifest
 └── sitemap.ts / robots.ts      # SEO routes with priorities & host
 
-modules/                        # Domain-scoped feature modules
-├── roadmap/                    # Phase data (01–10), selectors, graph builder, JourneyBento, RoadmapGraph, DayFlow
-├── phases/                     # PhaseDetails view (progress bar, resources, JSON-LD, adjacent navigation)
-├── timeline/                   # Interactive DayChecklist with Radix Checkbox, topic tags & confetti
-├── progress/                   # Zustand persisted store, hooks (usePhaseProgress, useNextStep), ContinueButton, ProgressDashboard, SkillRadar
-├── fde/                        # FdeFaq (Radix Accordion) & shared FAQ data
-└── landing/                    # Hero, MomentumStrip, FdeTeaser, FinalCta
+modules/                        # Domain-scoped feature modules (strict data / UI split)
+├── roadmap/                    # data/ (phases 01–10, tracks, day-flow-layout), graph.ts, JourneyBento, TrackFilterBar, BentoPhaseCard, RoadmapGraph, DayFlow, DayNodeView
+├── phases/                     # data/ (resource-kinds), PhaseDetails + 8 small section components (Breadcrumb, Prerequisites, Outcomes, ProgressBar, ProjectCard, ResourcesList, AdjacentNav, Fallback)
+├── timeline/                   # DayChecklist + DayChecklistItem (Radix Checkbox, topic tags & confetti)
+├── progress/                   # data/ (summary builders), store, hooks, ContinueButton, ProgressStatsGrid, PhaseBarChart, SkillRadarCard, SkillRadar, ResetProgressDialog, ProgressActionBar
+├── fde/                        # data/ (content, faqs), FdeHeroVisual, FdePillarsGrid, FdeComparisonGrid, FdeFaqSection, FdeFaq
+└── landing/                    # data/ (content), Hero, HeroShowcaseFrame, MomentumStrip, MetricTile, FdeTeaser, FinalCta
 
 shared/                         # Cross-cutting UI & infrastructure
-├── ui/                         # BrandMark, Badge, SectionDivider, JsonLd, SpotlightCard, PageHeader, SectionHeading, PhaseIcon, Reveal
-├── seo/                        # Dynamic ImageResponse social card generator
-├── layout/                     # ScrollProgress, SiteHeader, CommandMenu (⌘K), ThemeToggle, SiteFooter
+├── ui/                         # AmbientBackdrop, SkipLink, BrandMark, Badge, SectionDivider, JsonLd, SpotlightCard, PageHeader, SectionHeading, PhaseIcon, Reveal
+├── seo/                        # Dynamic ImageResponse social card & JSON-LD schema builders
+├── layout/                     # ScrollProgress, SiteHeader, DesktopNav, MobileNavDrawer, CommandMenu (⌘K), CommandMenuGroups, ThemeToggle, SiteFooter
 ├── providers/                  # AppProviders, ThemeStore
-├── config/                     # Site metadata & navigation links
-└── lib/                        # cn, icon registry, useMounted
+├── config/                     # Site metadata, SEO keywords & navigation links
+└── lib/                        # cn, icon registry, confetti, useMounted
 ```
 
 > Adding or editing a phase in `modules/roadmap/data/phases/` automatically updates the Bento explorer, dependency graph, static routes, command search, sitemap, and progress tracker.
