@@ -1,4 +1,5 @@
 import { Hero } from "@/modules/landing/components/hero";
+import { MomentumStrip } from "@/modules/landing/components/momentum-strip";
 import { FdeTeaser } from "@/modules/landing/components/fde-teaser";
 import { FinalCta } from "@/modules/landing/components/final-cta";
 import { JourneyBento } from "@/modules/roadmap/components/journey-bento";
@@ -8,7 +9,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <section className="container-page py-12 sm:py-16 lg:py-24">
+      <MomentumStrip />
+      <section id="journey" className="container-page scroll-mt-20 py-12 sm:py-16 lg:py-24">
         <SectionHeading
           eyebrow="The Journey"
           title="Ten phases. Engineered for momentum."

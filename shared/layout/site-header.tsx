@@ -10,6 +10,7 @@ import { navItems, siteConfig } from "@/shared/config/site";
 import { cn } from "@/shared/lib/cn";
 import { CommandMenu } from "./command-menu";
 import { ThemeToggle } from "./theme-toggle";
+import { ContinueButton } from "@/modules/progress/components/continue-button";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -55,12 +56,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <CommandMenu />
             <ThemeToggle />
-            <Link
-              href="/phases/web-foundations"
-              className="hidden rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-canvas transition-transform hover:scale-[1.03] active:scale-[0.97] sm:inline-flex"
-            >
-              Start Day 1
-            </Link>
+            <ContinueButton variant="header" className="hidden sm:inline-flex" />
             <Dialog.Root open={open} onOpenChange={setOpen}>
               <Dialog.Trigger asChild>
                 <button
@@ -106,13 +102,10 @@ export function SiteHeader() {
                     ))}
                   </nav>
                   <div className="mt-auto pt-6">
-                    <Link
-                      href="/phases/web-foundations"
+                    <ContinueButton
                       onClick={() => setOpen(false)}
-                      className="btn-primary w-full"
-                    >
-                      Start Day 1
-                    </Link>
+                      className="w-full"
+                    />
                   </div>
                 </Dialog.Content>
               </Dialog.Portal>

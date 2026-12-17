@@ -4,18 +4,23 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { Dialog, VisuallyHidden } from "radix-ui";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Moon, Search, Sun } from "lucide-react";
 import { navItems } from "@/shared/config/site";
-import { phases } from "@/modules/roadmap/data";
+import { allDays, phases } from "@/modules/roadmap/data";
+import { useThemeStore } from "@/shared/providers/theme-store";
+import { useNextStep } from "@/modules/progress/hooks";
 
 const itemClass =
-  "flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-sm text-ink-soft transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink";
+  "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm text-ink-soft transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink";
 const groupClass =
   "text-[11px] font-mono uppercase tracking-wider text-subtle [&_[cmdk-group-heading]]:px-3.5 [&_[cmdk-group-heading]]:py-2";
 
 export function CommandMenu() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const theme = useThemeStore((s) => s.theme);
+  const toggleTheme = useThemeStore((s) => s.toggleTheme);
+  const nextStep = useNextStep();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -50,23 +55,47 @@ export function CommandMenu() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-md animate-in fade-in-0" />
-        <Dialog.Content className="glass-strong fixed top-[16%] left-1/2 z-[61] w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl animate-in fade-in-0 zoom-in-95">
+        <Dialog.Content className="glass-strong fixed top-[14%] left-1/2 z-[61] w-[min(580px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl animate-in fade-in-0 zoom-in-95">
           <VisuallyHidden.Root>
             <Dialog.Title>Search the roadmap</Dialog.Title>
-            <Dialog.Description>Jump directly to any page or phase</Dialog.Description>
+            <Dialog.Description>Jump directly to any page, phase, day, or quick action</Dialog.Description>
           </VisuallyHidden.Root>
           <Command label="Search">
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search size={16} className="text-subtle" aria-hidden />
               <Command.Input
-                placeholder="Jump to a phase, skill, or page…"
+                placeholder="Search phases, days, skills, or actions…"
                 className="w-full bg-transparent py-4 text-sm text-ink outline-none placeholder:text-subtle"
               />
             </div>
-            <Command.List className="max-h-80 overflow-y-auto p-2">
+            <Command.List className="max-h-96 overflow-y-auto p-2">
               <Command.Empty className="p-8 text-center text-sm text-muted">
-                No matching phases or pages.
+                No matching phases, days, or actions.
               </Command.Empty>
+              <Command.Group heading="Actions" className={groupClass}>
+                <Command.Item
+                  value="Toggle dark light theme mode switch"
+                  onSelect={() => {
+                    toggleTheme();
+                    setOpen(false);
+                  }}
+                  className={itemClass}
+                >
+                  <span className="flex items-center gap-2">
+                    {theme === "dark" ? <Sun size={14} aria-hidden /> : <Moon size={14} aria-hidden />}
+                    Switch to {theme === "dark" ? "Light" : "Dark"} Mode
+                  </span>
+                  <span className="font-mono text-[11px] text-subtle">Theme</span>
+                </Command.Item>
+                <Command.Item
+                  value={`Next step ${nextStep.label}`}
+                  onSelect={() => go(nextStep.href)}
+                  className={itemClass}
+                >
+                  <span>{nextStep.label}</span>
+                  <ArrowRight size={14} className="text-accent-text" aria-hidden />
+                </Command.Item>
+              </Command.Group>
               <Command.Group heading="Pages" className={groupClass}>
                 {navItems.map((n) => (
                   <Command.Item key={n.href} value={n.label} onSelect={() => go(n.href)} className={itemClass}>
@@ -92,6 +121,24 @@ export function CommandMenu() {
                     <span className="font-mono text-[11px] text-subtle">
                       Days {p.startDay}–{p.endDay}
                     </span>
+                  </Command.Item>
+                ))}
+              </Command.Group>
+              <Command.Group heading="Days (01–60)" className={groupClass}>
+                {allDays.map((d) => (
+                  <Command.Item
+                    key={d.day}
+                    value={`Day ${d.day} ${d.title} ${d.topics.join(" ")}`}
+                    onSelect={() => go(`/phases/${d.phaseSlug}#day-${d.day}`)}
+                    className={itemClass}
+                  >
+                    <span className="truncate">
+                      <span className="mr-2 font-mono text-xs text-accent-text">
+                        D{String(d.day).padStart(2, "0")}
+                      </span>
+                      {d.title}
+                    </span>
+                    <span className="shrink-0 font-mono text-[11px] text-subtle">{d.hours}h</span>
                   </Command.Item>
                 ))}
               </Command.Group>

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { Reveal } from "@/shared/ui/reveal";
+import { ContinueButton } from "@/modules/progress/components/continue-button";
 import { phases, totalDays } from "@/modules/roadmap/data";
 
 export function Hero() {
@@ -25,10 +26,8 @@ export function Hero() {
         </p>
 
         <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 xs:w-auto xs:flex-row xs:items-center sm:mt-9 sm:gap-3.5">
-          <Link href="/phases/web-foundations" className="btn-primary">
-            Start Day 1 <ArrowRight size={16} />
-          </Link>
-          <Link href="/roadmap" className="btn-secondary">
+          <ContinueButton />
+          <Link href="/roadmap?view=graph" className="btn-secondary">
             <Compass size={16} /> View Dependency Graph
           </Link>
         </div>
@@ -59,9 +58,12 @@ export function Hero() {
                 <span className="font-mono tracking-wider uppercase">
                   01 Web Foundations → 10 The FDE Craft
                 </span>
-                <span className="hidden rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono backdrop-blur-md xs:inline-block">
+                <a
+                  href="#journey"
+                  className="hidden rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono backdrop-blur-md transition-colors hover:bg-black/70 xs:inline-block"
+                >
                   Explore 10 Phases ↓
-                </span>
+                </a>
               </div>
             </div>
           </div>

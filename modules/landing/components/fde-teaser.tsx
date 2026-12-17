@@ -11,7 +11,7 @@ export function FdeTeaser() {
         <SpotlightCard strong className="overflow-hidden p-8 md:p-12">
           <div className="grid items-center gap-10 md:grid-cols-2">
             <div>
-              <p className="font-mono text-xs tracking-widest text-indigo-400 uppercase">
+              <p className="font-mono text-xs tracking-widest text-accent-text uppercase">
                 The Destination
               </p>
               <h2 className="t-display text-metallic mt-3 text-balance">
