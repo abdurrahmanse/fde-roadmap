@@ -4,6 +4,7 @@ import { FdeTeaser } from "@/modules/landing/components/fde-teaser";
 import { FinalCta } from "@/modules/landing/components/final-cta";
 import { JourneyBento } from "@/modules/roadmap/components/journey-bento";
 import { SectionHeading } from "@/shared/ui/section-heading";
+import { SectionDivider } from "@/shared/ui/divider";
 
 export default function HomePage() {
   return (
@@ -18,7 +19,9 @@ export default function HomePage() {
         />
         <JourneyBento />
       </section>
+      <SectionDivider />
       <FdeTeaser />
+      <SectionDivider />
       <FinalCta />
     </>
   );

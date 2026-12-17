@@ -1,273 +1,86 @@
 ---
-version: alpha
-name: Apple-design-analysis
-description: A photography-first interface that turns marketing into a museum gallery. Edge-to-edge product tiles alternate light and dark canvases, framed by SF Pro Display headlines with negative letter-spacing and a single Action Blue (#0066cc) interactive color. UI chrome recedes so the product can speak — no decorative gradients, no shadows on chrome, only the one signature drop-shadow under product imagery resting on a surface.
+version: 2.0
+name: FDE-Roadmap-Design-System
+description: A modern, creative, minimalist glassmorphism + electric-gradient design system inspired by Linear, Vercel, and Raycast. Supports full Dark and Light themes, 3-tier frosted glass elevation, pointer-tracking spotlight borders, and unified 5-device fluid responsiveness.
+---
 
-colors:
-  primary: "#0066cc"
-  primary-focus: "#0071e3"
-  primary-on-dark: "#2997ff"
-  ink: "#1d1d1f"
-  body: "#1d1d1f"
-  body-on-dark: "#ffffff"
-  body-muted: "#cccccc"
-  ink-muted-80: "#333333"
-  ink-muted-48: "#7a7a7a"
-  divider-soft: "#f0f0f0"
-  hairline: "#e0e0e0"
-  canvas: "#ffffff"
-  canvas-parchment: "#f5f5f7"
-  surface-pearl: "#fafafc"
-  surface-tile-1: "#272729"
-  surface-tile-2: "#2a2a2c"
-  surface-tile-3: "#252527"
-  surface-black: "#000000"
-  surface-chip-translucent: "#d2d2d7"
-  on-primary: "#ffffff"
-  on-dark: "#ffffff"
+# FDE Roadmap Design System
 
-typography:
-  hero-display:
-    fontFamily: "SF Pro Display, system-ui, -apple-system, sans-serif"
-    fontSize: 56px
-    fontWeight: 600
-    lineHeight: 1.07
-    letterSpacing: -0.28px
-  display-lg:
-    fontFamily: "SF Pro Display, system-ui, -apple-system, sans-serif"
-    fontSize: 40px
-    fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: 0
-  display-md:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 34px
-    fontWeight: 600
-    lineHeight: 1.47
-    letterSpacing: -0.374px
-  lead:
-    fontFamily: "SF Pro Display, system-ui, -apple-system, sans-serif"
-    fontSize: 28px
-    fontWeight: 400
-    lineHeight: 1.14
-    letterSpacing: 0.196px
-  lead-airy:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 24px
-    fontWeight: 300
-    lineHeight: 1.5
-    letterSpacing: 0
-  tagline:
-    fontFamily: "SF Pro Display, system-ui, -apple-system, sans-serif"
-    fontSize: 21px
-    fontWeight: 600
-    lineHeight: 1.19
-    letterSpacing: 0.231px
-  body-strong:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 17px
-    fontWeight: 600
-    lineHeight: 1.24
-    letterSpacing: -0.374px
-  body:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 17px
-    fontWeight: 400
-    lineHeight: 1.47
-    letterSpacing: -0.374px
-  dense-link:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 17px
-    fontWeight: 400
-    lineHeight: 2.41
-    letterSpacing: 0
-  caption:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.43
-    letterSpacing: -0.224px
-  caption-strong:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 14px
-    fontWeight: 600
-    lineHeight: 1.29
-    letterSpacing: -0.224px
-  button-large:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 18px
-    fontWeight: 300
-    lineHeight: 1.0
-    letterSpacing: 0
-  button-utility:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.29
-    letterSpacing: -0.224px
-  fine-print:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.0
-    letterSpacing: -0.12px
-  micro-legal:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 10px
-    fontWeight: 400
-    lineHeight: 1.3
-    letterSpacing: -0.08px
-  nav-link:
-    fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.0
-    letterSpacing: -0.12px
+## 1. Color Tokens (`app/globals.css`)
 
-rounded:
-  none: 0px
-  xs: 5px
-  sm: 8px
-  md: 11px
-  lg: 18px
-  pill: 9999px
-  full: 9999px
+### Dark Mode (Default)
+| Token | Value | Purpose |
+|---|---|---|
+| `--canvas` | `#060612` | Base deep obsidian canvas |
+| `--surface` | `#0e0e1e` | Elevated surface |
+| `--surface-2` | `#15152a` | Secondary surface |
+| `--ink` | `#f5f5fa` | Primary text |
+| `--ink-soft` | `rgb(245 245 250 / 0.84)` | Secondary readable copy |
+| `--muted` | `#9898b0` | Supporting descriptions |
+| `--subtle` | `#6b6b84` | Metadata & monospace labels |
+| `--accent` | `#6366f1` | Electric Indigo primary accent |
+| `--accent-bright` | `#818cf8` | Luminous highlights & progress beams |
+| `--accent-soft` | `rgb(99 102 241 / 0.14)` | Tinted pill & active tab fill |
+| `--accent-text` | `#a5b4fc` | High-contrast accent text |
+| `--line` | `rgb(255 255 255 / 0.09)` | Subtle card hairline |
+| `--line-strong` | `rgb(255 255 255 / 0.18)` | Hover/elevated hairline |
 
-spacing:
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 17px
-  lg: 24px
-  xl: 32px
-  xxl: 48px
-  section: 80px
+### Light Mode
+| Token | Value | Purpose |
+|---|---|---|
+| `--canvas` | `#f4f6ff` | Airy ice-blue canvas |
+| `--surface` | `#ffffff` | Elevated frosted white surface |
+| `--surface-2` | `#eef1ff` | Secondary tinted surface |
+| `--ink` | `#0f172a` | Primary slate ink |
+| `--ink-soft` | `rgb(15 23 42 / 0.82)` | Secondary readable copy |
+| `--muted` | `#475569` | Supporting descriptions |
+| `--subtle` | `#64748b` | Metadata & monospace labels |
+| `--accent` | `#4f46e5` | Deep Indigo primary accent |
+| `--accent-bright` | `#6366f1` | Luminous highlights |
+| `--accent-soft` | `rgb(79 70 229 / 0.1)` | Tinted pill & active tab fill |
+| `--accent-text` | `#4338ca` | WCAG-AA accent text on light |
+| `--line` | `rgb(15 23 42 / 0.09)` | Subtle hairline |
+| `--line-strong` | `rgb(15 23 42 / 0.18)` | Hover/elevated hairline |
 
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.body}"
-    rounded: "{rounded.pill}"
-    padding: 11px 22px
-  button-primary-focus:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.pill}"
-  button-primary-active:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.pill}"
-  button-secondary-pill:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.primary}"
-    typography: "{typography.body}"
-    rounded: "{rounded.pill}"
-    padding: 11px 22px
-  button-dark-utility:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-dark}"
-    typography: "{typography.button-utility}"
-    rounded: "{rounded.sm}"
-    padding: 8px 15px
-  button-pearl-capsule:
-    backgroundColor: "{colors.surface-pearl}"
-    textColor: "{colors.ink-muted-80}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.md}"
-    padding: 8px 14px
-  button-store-hero:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-large}"
-    rounded: "{rounded.pill}"
-    padding: 14px 28px
-  button-icon-circular:
-    backgroundColor: "{colors.surface-chip-translucent}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-    size: 44px
-  text-link:
-    backgroundColor: transparent
-    textColor: "{colors.primary}"
-    typography: "{typography.body}"
-  text-link-on-dark:
-    backgroundColor: transparent
-    textColor: "{colors.primary-on-dark}"
-    typography: "{typography.body}"
-  global-nav:
-    backgroundColor: "{colors.surface-black}"
-    textColor: "{colors.on-dark}"
-    typography: "{typography.nav-link}"
-    height: 44px
-  sub-nav-frosted:
-    backgroundColor: "{colors.canvas-parchment}"
-    textColor: "{colors.ink}"
-    typography: "{typography.tagline}"
-    height: 52px
-  product-tile-light:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.display-lg}"
-    rounded: "{rounded.none}"
-    padding: 80px
-  product-tile-parchment:
-    backgroundColor: "{colors.canvas-parchment}"
-    textColor: "{colors.ink}"
-    typography: "{typography.display-lg}"
-    rounded: "{rounded.none}"
-    padding: 80px
-  product-tile-dark:
-    backgroundColor: "{colors.surface-tile-1}"
-    textColor: "{colors.on-dark}"
-    typography: "{typography.display-lg}"
-    rounded: "{rounded.none}"
-    padding: 80px
-  product-tile-dark-2:
-    backgroundColor: "{colors.surface-tile-2}"
-    textColor: "{colors.on-dark}"
-    rounded: "{rounded.none}"
-  product-tile-dark-3:
-    backgroundColor: "{colors.surface-tile-3}"
-    textColor: "{colors.on-dark}"
-    rounded: "{rounded.none}"
-  store-utility-card:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-strong}"
-    rounded: "{rounded.lg}"
-    padding: 24px
-  configurator-option-chip:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.pill}"
-    padding: 12px 16px
-  configurator-option-chip-selected:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-  search-input:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.pill}"
-    padding: 12px 20px
-    height: 44px
-  floating-sticky-bar:
-    backgroundColor: "{colors.canvas-parchment}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    height: 64px
-    padding: 12px 32px
-  environment-quote-card:
-    backgroundColor: "{colors.surface-tile-1}"
-    textColor: "{colors.on-dark}"
-    typography: "{typography.display-lg}"
-    rounded: "{rounded.none}"
-    padding: 80px
-  footer:
-    backgroundColor: "{colors.canvas-parchment}"
-    textColor: "{colors.ink-muted-80}"
-    typography: "{typography.fine-print}"
-    padding: 64px
+---
+
+## 2. Ambient Living Backdrop
+- **Multi-layer radial + linear gradient** (`--gradient-backdrop`)
+- **3 slow-drifting aurora orbs** (`.ambient-orb-1`, `.ambient-orb-2`, `.ambient-orb-3` with `aurora-drift` keyframes, disabled under `prefers-reduced-motion`)
+- **Radial-masked architectural grid** (`.ambient-grid`, `64px × 64px`)
+- **Subtle film-grain noise overlay** (`.ambient-noise` SVG `feTurbulence` at `0.032` dark / `0.022` light)
+
+---
+
+## 3. 3-Tier Glass Elevation System
+1. **Level 1 — `.glass`**: Standard frosted surface (`blur(20px) saturate(150%)`) with 1px `--line` border and inner top highlight.
+2. **Level 2 — `.glass-strong`**: Elevated surface (`blur(28px) saturate(165%)`) with soft drop shadow, stronger border, and top specular rim highlight.
+3. **Level 3 — `.glass-featured`**: Dual-background (`padding-box` / `border-box`) luminous electric gradient border + indigo outer glow for hero frames and featured cards.
+
+Interactive cards use `SpotlightCard` (`shared/ui/card.tsx`), combining a pointer-tracking radial interior glow with a masked 1px luminous border ring.
+
+---
+
+## 4. Typography & Core Components
+- **Fonts**: `GeistSans` (`--font-sans`) & `GeistMono` (`--font-mono`)
+- **Fluid Scale**:
+  - `.t-hero`: `clamp(2rem, 5.8vw, 4.85rem)`, weight `600`, tracking `-0.04em`
+  - `.t-display`: `clamp(1.6rem, 3.8vw, 3.1rem)`, weight `600`, tracking `-0.035em`
+  - `.t-heading`: `clamp(1.2rem, 2.2vw, 1.75rem)`, weight `600`, tracking `-0.025em`
+  - `.t-lead`: `clamp(0.975rem, 1.5vw, 1.25rem)`, weight `400`, tracking `-0.01em`
+- **Core Primitives**:
+  - `BrandMark` (`shared/ui/brand-mark.tsx`): Custom geometric forward-path prism SVG mark
+  - `Badge` (`shared/ui/badge.tsx`): `accent`, `neutral`, `outline`, `success` variants (`sm` / `md`) with optional glowing status dot
+  - `SectionDivider` (`shared/ui/divider.tsx`): `.hairline-glow` electric gradient rule
+  - `ScrollProgress` (`shared/layout/scroll-progress.tsx`): Top viewport reading-progress beam
+  - `.btn-primary` / `.btn-secondary`: Pill CTAs with electric gradient fill / frosted glass border
+
+---
+
+## 5. 5-Device Unified Container (`.container-page`)
+All pages and structural sections align to the exact same `.container-page` width:
+- **Small Mobile (`320px–479px`)**: `min(100% - 1.5rem, 1280px)`
+- **Large Mobile (`480px–767px`)**: `min(100% - 2rem, 1280px)`
+- **Tablet (`768px–1023px`)**: `min(100% - 3rem, 1280px)`
+- **Laptop (`1024px–1439px`)**: `min(100% - 4rem, 1280px)`
+- **Desktop / Ultrawide (`1440px+`)**: `min(100% - 5rem, 1320px)`

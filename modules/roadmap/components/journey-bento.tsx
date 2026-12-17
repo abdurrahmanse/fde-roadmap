@@ -7,6 +7,7 @@ import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { phases } from "../data";
 import type { Phase } from "../types";
 import { SpotlightCard } from "@/shared/ui/card";
+import { Badge } from "@/shared/ui/badge";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
 import { ProgressBar } from "@/modules/progress/components/progress-bar";
 import { usePhaseProgress } from "@/modules/progress/hooks";
@@ -62,10 +63,9 @@ function BentoPhaseCard({
     >
       <SpotlightCard
         interactive
-        strong={featured}
+        featured={featured}
         className={cn(
           "flex h-full flex-col justify-between p-4 xs:p-5 lg:p-6 2xl:p-7",
-          featured && "border-indigo-400/35",
           complete && "border-indigo-400/50 bg-accent-soft",
         )}
       >
@@ -90,12 +90,14 @@ function BentoPhaseCard({
             <div className="flex items-center gap-3">
               <PhaseIcon icon={phase.icon} size="md" active={complete || featured} />
               <div>
-                <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-accent-text uppercase">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] tracking-wider text-accent-text uppercase">
                   <span>Phase {num}</span>
                   <span className="text-subtle">·</span>
                   <span className="text-muted">
                     Days {phase.startDay}–{phase.endDay}
                   </span>
+                  <span className="hidden text-subtle sm:inline">·</span>
+                  <span className="hidden text-subtle sm:inline">{phase.level}</span>
                 </div>
                 <h3 className="mt-0.5 text-lg font-semibold tracking-tight text-ink sm:text-xl">
                   {phase.title}
@@ -129,12 +131,9 @@ function BentoPhaseCard({
 
           <div className="mt-4 flex flex-wrap gap-1.5">
             {phase.skills.slice(0, wide ? 5 : 3).map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full border border-line bg-pill-bg px-2.5 py-0.5 text-[11px] text-ink-soft"
-              >
+              <Badge key={skill} variant="neutral" size="sm">
                 {skill}
-              </span>
+              </Badge>
             ))}
           </div>
         </div>

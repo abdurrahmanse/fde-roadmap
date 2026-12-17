@@ -3,9 +3,22 @@
 import { use, useEffect } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, CheckCheck, RotateCcw, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCheck,
+  FileText,
+  GraduationCap,
+  PlayCircle,
+  RotateCcw,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/shared/ui/page-header";
+import { Badge } from "@/shared/ui/badge";
 import { PhaseIcon } from "@/shared/ui/phase-chip";
 import { SpotlightCard } from "@/shared/ui/card";
 import { ProgressBar } from "@/modules/progress/components/progress-bar";
@@ -23,6 +36,22 @@ const resourceKindLabel: Record<Resource["kind"], string> = {
   book: "Book",
   tool: "Tool",
 };
+
+function ResourceKindIcon({ kind }: { kind: Resource["kind"] }) {
+  const props = { size: 16, className: "text-accent-text", "aria-hidden": true as const };
+  switch (kind) {
+    case "docs":
+      return <FileText {...props} />;
+    case "course":
+      return <GraduationCap {...props} />;
+    case "video":
+      return <PlayCircle {...props} />;
+    case "book":
+      return <BookOpen {...props} />;
+    case "tool":
+      return <Wrench {...props} />;
+  }
+}
 
 async function celebratePhase() {
   const { default: confetti } = await import("canvas-confetti");
@@ -75,16 +104,30 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
       </PageHeader>
 
       <section className="container-page space-y-10 pb-16">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-subtle"
+        >
+          <Link href="/roadmap" className="transition-colors hover:text-ink">
+            Roadmap
+          </Link>
+          <span>/</span>
+          <span className="text-accent-text">
+            Phase {String(phase.order).padStart(2, "0")} · {phase.title}
+          </span>
+        </nav>
+
         {prereqPhases.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-muted">
             <span className="font-mono uppercase tracking-wider text-subtle">Prerequisites:</span>
             {prereqPhases.map((pre) => (
-              <Link
-                key={pre.slug}
-                href={`/phases/${pre.slug}`}
-                className="rounded-full border border-line bg-pill-bg px-3 py-1 text-ink-soft transition-colors hover:border-indigo-400/40 hover:bg-accent-soft hover:text-ink"
-              >
-                {String(pre.order).padStart(2, "0")} · {pre.title}
+              <Link key={pre.slug} href={`/phases/${pre.slug}`} className="rounded-full">
+                <Badge
+                  variant="neutral"
+                  className="transition-colors hover:border-indigo-400/40 hover:bg-accent-soft hover:text-ink"
+                >
+                  {String(pre.order).padStart(2, "0")} · {pre.title}
+                </Badge>
               </Link>
             ))}
           </div>
@@ -155,11 +198,8 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
           <p className="mt-2 text-sm leading-relaxed text-muted">{phase.project.description}</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {phase.project.deliverables.map((d) => (
-              <li
-                key={d}
-                className="rounded-full border border-indigo-400/30 bg-accent-soft px-3 py-1 text-xs text-accent-text"
-              >
-                {d}
+              <li key={d}>
+                <Badge variant="accent">{d}</Badge>
               </li>
             ))}
           </ul>
@@ -179,13 +219,18 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
                   rel="noreferrer"
                   className="group flex items-center justify-between gap-4 p-4 transition-colors hover:bg-pill-bg sm:px-5"
                 >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent-text">
-                      {r.title}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-subtle">
-                      {resourceKindLabel[r.kind]} · {r.free ? "Free" : "Paid"}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-pill-bg">
+                      <ResourceKindIcon kind={r.kind} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent-text">
+                        {r.title}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                        {resourceKindLabel[r.kind]} · {r.free ? "Free" : "Paid"}
+                      </p>
+                    </div>
                   </div>
                   <ArrowUpRight
                     size={16}

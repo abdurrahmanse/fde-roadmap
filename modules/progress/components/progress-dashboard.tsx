@@ -42,7 +42,7 @@ export function ProgressDashboard() {
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-5 xs:grid-cols-2 md:grid-cols-3">
-        <SpotlightCard interactive>
+        <SpotlightCard interactive featured={percent === 100}>
           <p className="font-mono text-xs tracking-wider text-accent-text uppercase">Overall</p>
           <p className="t-hero text-metallic mt-2 tabular-nums">
             <NumberFlow value={percent} suffix="%" />
@@ -94,6 +94,16 @@ export function ProgressDashboard() {
           >
             <ResponsiveContainer>
               <BarChart data={data}>
+                <defs>
+                  <linearGradient id="phaseBarComplete" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#a78bfa" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#6366f1" stopOpacity={0.9} />
+                  </linearGradient>
+                  <linearGradient id="phaseBarPartial" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#818cf8" stopOpacity={0.7} />
+                    <stop offset="100%" stopColor="#6366f1" stopOpacity={0.3} />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid vertical={false} stroke="var(--line)" />
                 <XAxis
                   dataKey="name"
@@ -125,7 +135,7 @@ export function ProgressDashboard() {
                   {data.map((d) => (
                     <Cell
                       key={d.name}
-                      fill={d.percent === 100 ? "#818cf8" : "rgba(99, 102, 241, 0.45)"}
+                      fill={d.percent === 100 ? "url(#phaseBarComplete)" : "url(#phaseBarPartial)"}
                     />
                   ))}
                 </Bar>

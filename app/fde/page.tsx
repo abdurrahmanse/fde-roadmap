@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SpotlightCard } from "@/shared/ui/card";
+import { SectionDivider } from "@/shared/ui/divider";
 import { Reveal } from "@/shared/ui/reveal";
 import { FdeFaq } from "@/modules/fde/components/fde-faq";
 
@@ -100,6 +101,8 @@ export default function FdePage() {
           ))}
         </div>
 
+        <SectionDivider />
+
         <div className="space-y-5">
           <div className="text-center">
             <p className="font-mono text-xs tracking-widest text-accent-text uppercase">
@@ -112,8 +115,8 @@ export default function FdePage() {
               <SpotlightCard
                 key={c.role}
                 interactive
-                strong={c.featured}
-                className={`${c.featured ? "h-full border-indigo-400/40 p-5 xs:p-6" : "h-full p-5 xs:p-6"} ${i === 2 ? "xs:col-span-2 lg:col-span-1" : ""}`}
+                featured={c.featured}
+                className={`h-full p-5 xs:p-6 ${i === 2 ? "xs:col-span-2 lg:col-span-1" : ""}`}
               >
                 <h3 className="text-base font-semibold tracking-tight text-ink">{c.role}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.focus}</p>
@@ -122,6 +125,8 @@ export default function FdePage() {
             ))}
           </div>
         </div>
+
+        <SectionDivider />
 
         <div className="space-y-5">
           <div className="text-center">
