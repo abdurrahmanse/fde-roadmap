@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/shared/ui/page-header";
-import { JsonLd } from "@/shared/ui/json-ld";
-import { RoadmapExplorer } from "@/modules/roadmap/components/roadmap-explorer";
+import { RoadmapWorkspace } from "@/modules/roadmap/components/roadmap-workspace";
 import { siteConfig } from "@/shared/config/site";
 import { buildRoadmapJsonLd } from "@/shared/seo/schemas";
+import { JsonLd } from "@/shared/ui/json-ld";
 
 const title = "0–7 Year FDE Roadmap";
 const description =
-  "Explore all 10 FDE stages from Entry (Yr 0) to Pro Max (Yr 5–7+) via the Tier Bento Explorer or Dependency Graph.";
+  "Explore all 10 FDE stages from Entry (Yr 0) to Pro Max (Yr 5–7+) via the Tier Ladder, Bento Explorer, Dependency Graph, and Field Missions.";
 
 export const metadata: Metadata = {
   title,
@@ -28,14 +27,7 @@ export default function RoadmapPage() {
   return (
     <>
       <JsonLd data={buildRoadmapJsonLd()} />
-      <PageHeader
-        eyebrow="0–7 Year Formula"
-        title="Your path from Entry to Pro Max."
-        description="Filter by FDE tier, or inspect stage prerequisites in the interactive graph."
-      />
-      <section className="container-page pb-16">
-        <RoadmapExplorer />
-      </section>
+      <RoadmapWorkspace />
     </>
   );
 }
