@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import "@xyflow/react/dist/style.css";
 import "./globals.css";
 import { AppProviders } from "@/shared/providers/app-providers";
@@ -10,22 +10,22 @@ import { SiteHeader } from "@/shared/layout/site-header";
 import { SiteFooter } from "@/shared/layout/site-footer";
 import { siteConfig } from "@/shared/config/site";
 
-const spaceGrotesk = Space_Grotesk({
+const outfit = Outfit({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-display",
+  variable: "--font-outfit",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--font-inter",
 });
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} dark antialiased`}
+      className={`${outfit.variable} ${inter.variable} ${jetBrainsMono.variable} dark antialiased`}
     >
       <body>
         <AppProviders>

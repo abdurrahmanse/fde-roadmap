@@ -1,15 +1,15 @@
 ---
 version: 3.0
 name: Carbon-Studio-Cobalt-Cyan
-description: A crisp, modern, minimalist glassmorphism + Carbon Studio design system pairing Space Grotesk display typography, Plus Jakarta Sans UI copy, and JetBrains Mono metrics with Cobalt, Cyan, and Emerald accents across Dark and Light themes.
+description: A crisp, modern, minimalist glassmorphism + Carbon Studio design system pairing Outfit display typography, Inter UI copy, and JetBrains Mono metrics with Cobalt, Cyan, and Emerald accents across Dark and Light themes.
 ---
 
 # FDE Roadmap Design System (v3.0 — Carbon Studio)
 
 ## 1. Typography System (`app/layout.tsx`, `app/globals.css`)
-- **Display / Headings (`--font-display`)**: `Space Grotesk` (weights `500`, `600`, `700`) via `next/font/google`
-- **Body / UI (`--font-sans`)**: `Plus Jakarta Sans` (weights `400`, `500`, `600`, `700`) via `next/font/google`
-- **Monospace / Badges / Counters (`--font-mono`)**: `JetBrains Mono` (weights `400`, `500`, `600`) via `next/font/google`
+- **Display / Headings (`--font-outfit` → `--font-display`)**: `Outfit` (weights `500`, `600`, `700`) via `next/font/google`
+- **Body / UI (`--font-inter` → `--font-sans`)**: `Inter` (weights `400`, `500`, `600`, `700`) via `next/font/google`
+- **Monospace / Badges / Counters (`--font-jetbrains` → `--font-mono`)**: `JetBrains Mono` (weights `400`, `500`, `600`) via `next/font/google`
 
 ---
 

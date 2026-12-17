@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Compass } from "lucide-react";
 import { Hero } from "@/modules/landing/components/hero";
 import { MomentumStrip } from "@/modules/landing/components/momentum-strip";
 import { StackRibbon } from "@/modules/landing/components/stack-ribbon";
@@ -37,6 +38,7 @@ export default function HomePage() {
       <section id="journey" className="container-page scroll-mt-20 py-12 sm:py-16 lg:py-24">
         <SectionHeading
           eyebrow={journeySectionCopy.eyebrow}
+          icon={<Compass size={12} aria-hidden />}
           title={journeySectionCopy.title}
           description={journeySectionCopy.description}
         />
