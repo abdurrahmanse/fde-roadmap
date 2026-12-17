@@ -4,6 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import "@xyflow/react/dist/style.css";
 import "./globals.css";
 import { AppProviders } from "@/shared/providers/app-providers";
+import { AmbientBackdrop } from "@/shared/ui/ambient-backdrop";
+import { SkipLink } from "@/shared/ui/skip-link";
 import { ScrollProgress } from "@/shared/layout/scroll-progress";
 import { SiteHeader } from "@/shared/layout/site-header";
 import { SiteFooter } from "@/shared/layout/site-footer";
@@ -72,19 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body>
         <AppProviders>
-          <div className="ambient-backdrop" aria-hidden>
-            <div className="ambient-orb-1" />
-            <div className="ambient-orb-2" />
-            <div className="ambient-orb-3" />
-            <div className="ambient-grid" />
-            <div className="ambient-noise" />
-          </div>
-          <a
-            href="#main"
-            className="sr-only z-[70] rounded-full bg-ink px-4 py-2 text-sm font-medium text-canvas focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-          >
-            Skip to content
-          </a>
+          <AmbientBackdrop />
+          <SkipLink />
           <ScrollProgress />
           <SiteHeader />
           <main id="main" className="min-h-[75dvh]">
