@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SpotlightCard } from "@/shared/ui/card";
 import { Reveal } from "@/shared/ui/reveal";
+import { FdeFaq } from "@/modules/fde/components/fde-faq";
 
 export const metadata: Metadata = {
   title: "What is an FDE?",
@@ -29,6 +30,27 @@ const pillars = [
   },
 ];
 
+const comparisons = [
+  {
+    role: "Software Engineer",
+    focus: "Builds core platform features for all users on an internal roadmap.",
+    context: "Optimized for long-term architecture inside the product org.",
+    featured: false,
+  },
+  {
+    role: "Forward Deployed Engineer",
+    focus: "Ships tailored production outcomes directly alongside customers.",
+    context: "Bridges customer discovery, full-stack frontend craft, and product feedback.",
+    featured: true,
+  },
+  {
+    role: "Solutions Engineer",
+    focus: "Runs technical demos, proofs of concept, and scoping during pre-sales.",
+    context: "Focused on closing adoption before handoff to delivery teams.",
+    featured: false,
+  },
+];
+
 export default function FdePage() {
   return (
     <>
@@ -42,7 +64,7 @@ export default function FdePage() {
         description="An engineer embedded alongside the customer — uniting deep frontend craft, product sense, and end-to-end ownership."
       />
 
-      <section className="container-page mx-auto max-w-4xl space-y-12 pb-16">
+      <section className="container-page mx-auto max-w-4xl space-y-14 pb-16">
         <Reveal>
           <div className="glass-strong overflow-hidden rounded-3xl p-2">
             <div className="relative aspect-[16/9] overflow-hidden rounded-[20px]">
@@ -74,7 +96,38 @@ export default function FdePage() {
           ))}
         </div>
 
-        <div className="flex justify-center pt-4">
+        <div className="space-y-5">
+          <div className="text-center">
+            <p className="font-mono text-xs tracking-widest text-accent-text uppercase">
+              Role Comparison
+            </p>
+            <h2 className="t-heading text-metallic mt-2">How FDE differs</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {comparisons.map((c) => (
+              <SpotlightCard
+                key={c.role}
+                interactive
+                strong={c.featured}
+                className={c.featured ? "h-full border-indigo-400/40 p-6" : "h-full p-6"}
+              >
+                <h3 className="text-base font-semibold tracking-tight text-ink">{c.role}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.focus}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{c.context}</p>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-5">
+          <div className="text-center">
+            <p className="font-mono text-xs tracking-widest text-accent-text uppercase">FAQ</p>
+            <h2 className="t-heading text-metallic mt-2">Common questions</h2>
+          </div>
+          <FdeFaq />
+        </div>
+
+        <div className="flex justify-center pt-2">
           <Link href="/roadmap" className="btn-primary">
             Explore the 10-phase roadmap <ArrowRight size={16} />
           </Link>
