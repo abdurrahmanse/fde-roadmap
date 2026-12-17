@@ -15,12 +15,12 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import { SpotlightCard } from "@/shared/ui/card";
+import { ChartFrame } from "@/shared/ui/chart-frame";
 import { Reveal } from "@/shared/ui/reveal";
 import { SectionHeading } from "@/shared/ui/section-heading";
 import {
@@ -74,53 +74,50 @@ export function RoadmapBreakdownSection() {
               </div>
             </div>
 
-            <div
+            <ChartFrame
               className="mt-6 h-56 xs:h-64 sm:h-72"
-              role="img"
-              aria-label="Bar chart comparing hours and milestones across Entry, Mid, Senior, and Pro Max tiers"
+              label="Bar chart comparing hours and milestones across Entry, Mid, Senior, and Pro Max tiers"
             >
-              <ResponsiveContainer>
-                <BarChart data={effortData} barGap={6}>
-                  <CartesianGrid vertical={false} stroke="var(--line)" />
-                  <XAxis
-                    dataKey="tier"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 12, fill: "var(--muted)" }}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 12, fill: "var(--muted)" }}
-                    width={36}
-                  />
-                  <Tooltip
-                    cursor={{ fill: "var(--pill-bg)" }}
-                    contentStyle={{
-                      background: "var(--surface)",
-                      border: "1px solid var(--line-strong)",
-                      borderRadius: 12,
-                      color: "var(--ink)",
-                      fontSize: 13,
-                    }}
-                  />
-                  <Bar
-                    dataKey="hours"
-                    name="Build Hours"
-                    fill="#3b82f6"
-                    radius={[6, 6, 0, 0]}
-                    maxBarSize={36}
-                  />
-                  <Bar
-                    dataKey="milestones"
-                    name="Milestones"
-                    fill="#22d3ee"
-                    radius={[6, 6, 0, 0]}
-                    maxBarSize={36}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+              <BarChart data={effortData} barGap={6}>
+                <CartesianGrid vertical={false} stroke="var(--line)" />
+                <XAxis
+                  dataKey="tier"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fontSize: 12, fill: "var(--muted)" }}
+                />
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fontSize: 12, fill: "var(--muted)" }}
+                  width={36}
+                />
+                <Tooltip
+                  cursor={{ fill: "var(--pill-bg)" }}
+                  contentStyle={{
+                    background: "var(--surface)",
+                    border: "1px solid var(--line-strong)",
+                    borderRadius: 12,
+                    color: "var(--ink)",
+                    fontSize: 13,
+                  }}
+                />
+                <Bar
+                  dataKey="hours"
+                  name="Build Hours"
+                  fill="#3b82f6"
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={36}
+                />
+                <Bar
+                  dataKey="milestones"
+                  name="Milestones"
+                  fill="#22d3ee"
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={36}
+                />
+              </BarChart>
+            </ChartFrame>
           </SpotlightCard>
 
           <SpotlightCard

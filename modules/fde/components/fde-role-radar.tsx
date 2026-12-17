@@ -6,10 +6,10 @@ import {
   PolarGrid,
   Radar,
   RadarChart,
-  ResponsiveContainer,
   Tooltip,
 } from "recharts";
 import { SpotlightCard } from "@/shared/ui/card";
+import { ChartFrame } from "@/shared/ui/chart-frame";
 import { roleRadarData } from "../data/content";
 
 export function FdeRoleRadar() {
@@ -33,54 +33,51 @@ export function FdeRoleRadar() {
         </div>
       </div>
 
-      <div
+      <ChartFrame
         className="mt-4 h-64 xs:h-72 sm:h-80"
-        role="img"
-        aria-label="Radar chart comparing FDE, Software Engineer, and Solutions Engineer capabilities"
+        label="Radar chart comparing FDE, Software Engineer, and Solutions Engineer capabilities"
       >
-        <ResponsiveContainer>
-          <RadarChart data={roleRadarData}>
-            <PolarGrid stroke="var(--line)" />
-            <PolarAngleAxis
-              dataKey="axis"
-              tick={{ fontSize: 11, fill: "var(--muted)" }}
-            />
-            <Tooltip
-              contentStyle={{
-                background: "var(--surface)",
-                border: "1px solid var(--line-strong)",
-                borderRadius: 12,
-                color: "var(--ink)",
-                fontSize: 12,
-              }}
-            />
-            <Radar
-              name="Forward Deployed Engineer"
-              dataKey="fde"
-              stroke="#38bdf8"
-              strokeWidth={2}
-              fill="#38bdf8"
-              fillOpacity={0.28}
-            />
-            <Radar
-              name="Software Engineer"
-              dataKey="swe"
-              stroke="#64748b"
-              strokeWidth={1.75}
-              fill="#64748b"
-              fillOpacity={0.12}
-            />
-            <Radar
-              name="Solutions Engineer"
-              dataKey="se"
-              stroke="#10b981"
-              strokeWidth={1.75}
-              strokeDasharray="4 4"
-              fill="transparent"
-            />
-          </RadarChart>
-        </ResponsiveContainer>
-      </div>
+        <RadarChart data={roleRadarData}>
+          <PolarGrid stroke="var(--line)" />
+          <PolarAngleAxis
+            dataKey="axis"
+            tick={{ fontSize: 11, fill: "var(--muted)" }}
+          />
+          <Tooltip
+            contentStyle={{
+              background: "var(--surface)",
+              border: "1px solid var(--line-strong)",
+              borderRadius: 12,
+              color: "var(--ink)",
+              fontSize: 12,
+            }}
+          />
+          <Radar
+            name="Forward Deployed Engineer"
+            dataKey="fde"
+            stroke="#38bdf8"
+            strokeWidth={2}
+            fill="#38bdf8"
+            fillOpacity={0.28}
+          />
+          <Radar
+            name="Software Engineer"
+            dataKey="swe"
+            stroke="#64748b"
+            strokeWidth={1.75}
+            fill="#64748b"
+            fillOpacity={0.12}
+          />
+          <Radar
+            name="Solutions Engineer"
+            dataKey="se"
+            stroke="#10b981"
+            strokeWidth={1.75}
+            strokeDasharray="4 4"
+            fill="transparent"
+          />
+        </RadarChart>
+      </ChartFrame>
     </SpotlightCard>
   );
 }

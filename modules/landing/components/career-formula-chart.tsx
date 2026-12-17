@@ -7,12 +7,12 @@ import {
   AreaChart,
   CartesianGrid,
   Legend,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import { SpotlightCard } from "@/shared/ui/card";
+import { ChartFrame } from "@/shared/ui/chart-frame";
 import { SectionHeading } from "@/shared/ui/section-heading";
 import { Reveal } from "@/shared/ui/reveal";
 import {
@@ -55,79 +55,76 @@ export function CareerFormulaChart() {
             <span className="font-mono text-xs text-subtle">Systems · Customer · Leverage</span>
           </div>
 
-          <div
+          <ChartFrame
             className="mt-6 h-56 xs:h-64 sm:h-72 lg:h-80"
-            role="img"
-            aria-label="Area chart showing Forward Deployed Engineer growth from Year 0 to Year 7+"
+            label="Area chart showing Forward Deployed Engineer growth from Year 0 to Year 7+"
           >
-            <ResponsiveContainer>
-              <AreaChart data={careerCurveData}>
-                <defs>
-                  <linearGradient id="fdeSysGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="fdeCustGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#06b6d4" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="fdeLevGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid vertical={false} stroke="var(--line)" />
-                <XAxis
-                  dataKey="year"
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 12, fill: "var(--muted)" }}
-                />
-                <YAxis
-                  domain={[0, 100]}
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 12, fill: "var(--muted)" }}
-                  unit="%"
-                  width={44}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "var(--surface)",
-                    border: "1px solid var(--line-strong)",
-                    borderRadius: 12,
-                    color: "var(--ink)",
-                    fontSize: 13,
-                  }}
-                />
-                <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted)" }} />
-                <Area
-                  type="monotone"
-                  dataKey="systems"
-                  name="Systems & AI"
-                  stroke="#3b82f6"
-                  strokeWidth={2}
-                  fill="url(#fdeSysGrad)"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="customer"
-                  name="Customer Ownership"
-                  stroke="#06b6d4"
-                  strokeWidth={2}
-                  fill="url(#fdeCustGrad)"
-                />
-                <Area
-                  type="monotone"
-                  dataKey="leverage"
-                  name="Org Leverage"
-                  stroke="#10b981"
-                  strokeWidth={2.2}
-                  fill="url(#fdeLevGrad)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
+            <AreaChart data={careerCurveData}>
+              <defs>
+                <linearGradient id="fdeSysGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="fdeCustGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#06b6d4" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="fdeLevGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid vertical={false} stroke="var(--line)" />
+              <XAxis
+                dataKey="year"
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12, fill: "var(--muted)" }}
+              />
+              <YAxis
+                domain={[0, 100]}
+                tickLine={false}
+                axisLine={false}
+                tick={{ fontSize: 12, fill: "var(--muted)" }}
+                unit="%"
+                width={44}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--line-strong)",
+                  borderRadius: 12,
+                  color: "var(--ink)",
+                  fontSize: 13,
+                }}
+              />
+              <Legend wrapperStyle={{ fontSize: 12, color: "var(--muted)" }} />
+              <Area
+                type="monotone"
+                dataKey="systems"
+                name="Systems & AI"
+                stroke="#3b82f6"
+                strokeWidth={2}
+                fill="url(#fdeSysGrad)"
+              />
+              <Area
+                type="monotone"
+                dataKey="customer"
+                name="Customer Ownership"
+                stroke="#06b6d4"
+                strokeWidth={2}
+                fill="url(#fdeCustGrad)"
+              />
+              <Area
+                type="monotone"
+                dataKey="leverage"
+                name="Org Leverage"
+                stroke="#10b981"
+                strokeWidth={2.2}
+                fill="url(#fdeLevGrad)"
+              />
+            </AreaChart>
+          </ChartFrame>
         </SpotlightCard>
       </Reveal>
 

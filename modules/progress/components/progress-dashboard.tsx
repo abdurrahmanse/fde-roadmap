@@ -1,6 +1,7 @@
 "use client";
 
 import { toast } from "sonner";
+import { useMounted } from "@/shared/lib/use-mounted";
 import { useNextStep } from "../hooks";
 import { useProgress } from "../store";
 import { buildPhaseChartData, formatProgressSummary } from "../data/summary";
@@ -12,13 +13,15 @@ import { ProgressActionBar } from "./progress-action-bar";
 export function ProgressDashboard() {
   const completed = useProgress((s) => s.completed);
   const reset = useProgress((s) => s.reset);
+  const mounted = useMounted();
+  const activeCompleted = mounted ? completed : [];
   const { percent, completedCount, hoursDone, nextDay, currentTier, tierYears } = useNextStep();
-  const chartData = buildPhaseChartData(completed);
+  const chartData = buildPhaseChartData(activeCompleted);
 
   const copySummary = async () => {
     try {
       await navigator.clipboard.writeText(
-        formatProgressSummary(completed, percent, hoursDone, currentTier),
+        formatProgressSummary(activeCompleted, percent, hoursDone, currentTier),
       );
       toast.success("Readiness summary copied");
     } catch {

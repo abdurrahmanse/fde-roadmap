@@ -7,7 +7,9 @@ import type { Level, Phase } from "@/modules/roadmap/types";
 
 export function usePhaseProgress(phase: Phase) {
   const completed = useProgress((s) => s.completed);
-  const done = phase.days.filter((d) => completed.includes(d.day)).length;
+  const mounted = useMounted();
+  const activeCompleted = mounted ? completed : [];
+  const done = phase.days.filter((d) => activeCompleted.includes(d.day)).length;
   return { done, total: phase.days.length, percent: Math.round((done / phase.days.length) * 100) };
 }
 

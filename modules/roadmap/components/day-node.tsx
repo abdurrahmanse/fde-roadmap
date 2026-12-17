@@ -2,12 +2,15 @@
 
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Check, Clock } from "lucide-react";
+import { useMounted } from "@/shared/lib/use-mounted";
 import { useProgress } from "@/modules/progress/store";
 import { cn } from "@/shared/lib/cn";
 import type { DayFlowNode } from "../data/day-flow-layout";
 
 export function DayNodeView({ data }: NodeProps<DayFlowNode>) {
-  const done = useProgress((s) => s.completed.includes(data.day.day));
+  const storedDone = useProgress((s) => s.completed.includes(data.day.day));
+  const mounted = useMounted();
+  const done = mounted && storedDone;
 
   return (
     <div
