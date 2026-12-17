@@ -8,8 +8,9 @@
   --breakpoint-xs: 30rem;
   --breakpoint-3xl: 100rem;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -22,6 +23,7 @@
   --color-accent-bright: var(--accent-bright);
   --color-accent-soft: var(--accent-soft);
   --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-pill-bg: var(--pill-bg);
@@ -45,83 +47,85 @@
   to { stroke-dashoffset: -24; }
 }
 
-/* ---------- Dark Mode Tokens (Default) ---------- */
+/* ---------- Dark Mode Tokens (Carbon Studio — Cobalt & Cyan) ---------- */
 :root,
 .dark {
-  --canvas: #060612;
-  --surface: #0e0e1e;
-  --surface-2: #15152a;
-  --ink: #f5f5fa;
-  --ink-soft: rgb(245 245 250 / 0.84);
-  --muted: #9898b0;
-  --subtle: #6b6b84;
-  --accent: #6366f1;
-  --accent-bright: #818cf8;
-  --accent-soft: rgb(99 102 241 / 0.14);
-  --accent-text: #a5b4fc;
+  --canvas: #060911;
+  --surface: #0c1220;
+  --surface-2: #121a2d;
+  --ink: #f4f7fb;
+  --ink-soft: rgb(244 247 251 / 0.85);
+  --muted: #93a1b8;
+  --subtle: #64748b;
+  --accent: #3b82f6;
+  --accent-bright: #38bdf8;
+  --accent-soft: rgb(56 189 248 / 0.13);
+  --accent-text: #7dd3fc;
+  --success: #10b981;
   --line: rgb(255 255 255 / 0.09);
   --line-strong: rgb(255 255 255 / 0.18);
   --pill-bg: rgb(255 255 255 / 0.045);
 
-  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.02) 100%);
-  --glass-strong-bg: linear-gradient(180deg, rgb(18 18 36 / 0.86) 0%, rgb(11 11 24 / 0.9) 100%);
-  --glass-featured-bg: linear-gradient(180deg, rgb(24 24 52 / 0.9) 0%, rgb(13 13 28 / 0.94) 100%);
-  --glass-featured-border: linear-gradient(135deg, rgb(129 140 248 / 0.55) 0%, rgb(167 139 250 / 0.35) 50%, rgb(255 255 255 / 0.12) 100%);
-  --glass-featured-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.65), 0 0 40px -12px rgb(99 102 241 / 0.25);
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0.015) 100%);
+  --glass-strong-bg: linear-gradient(180deg, rgb(14 21 38 / 0.88) 0%, rgb(9 14 26 / 0.92) 100%);
+  --glass-featured-bg: linear-gradient(180deg, rgb(16 26 48 / 0.92) 0%, rgb(10 16 32 / 0.95) 100%);
+  --glass-featured-border: linear-gradient(135deg, rgb(56 189 248 / 0.55) 0%, rgb(59 130 246 / 0.38) 50%, rgb(255 255 255 / 0.12) 100%);
+  --glass-featured-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.65), 0 0 42px -12px rgb(14 165 233 / 0.25);
   --glass-highlight: rgb(255 255 255 / 0.1);
-  --glass-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
-  --grid-line: rgb(255 255 255 / 0.038);
-  --noise-opacity: 0.032;
+  --glass-shadow: 0 20px 50px rgb(0 0 0 / 0.52);
+  --grid-line: rgb(148 163 184 / 0.16);
+  --noise-opacity: 0.028;
 
   --gradient-backdrop:
-    radial-gradient(ellipse 80% 55% at 15% -10%, rgb(99 102 241 / 0.32), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 12%, rgb(139 92 246 / 0.24), transparent 58%),
-    radial-gradient(ellipse 65% 50% at 50% 105%, rgb(56 189 248 / 0.16), transparent 62%),
-    linear-gradient(135deg, #060612 0%, #0d0b24 45%, #130b2c 75%, #070c1c 100%);
+    radial-gradient(ellipse 80% 55% at 15% -10%, rgb(37 99 235 / 0.26), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 12%, rgb(6 182 212 / 0.2), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 50% 105%, rgb(16 185 129 / 0.11), transparent 62%),
+    linear-gradient(135deg, #060911 0%, #091124 45%, #081529 75%, #060a14 100%);
 
-  --metallic-gradient: linear-gradient(180deg, #ffffff 15%, rgb(255 255 255 / 0.68) 100%);
-  --electric-gradient: linear-gradient(110deg, #c7d2fe 0%, #818cf8 45%, #c084fc 100%);
-  --rf-dot: rgba(255, 255, 255, 0.13);
-  --rf-mask: rgba(6, 6, 18, 0.72);
+  --metallic-gradient: linear-gradient(180deg, #ffffff 15%, rgb(226 232 240 / 0.72) 100%);
+  --electric-gradient: linear-gradient(110deg, #e0f2fe 0%, #38bdf8 48%, #3b82f6 100%);
+  --rf-dot: rgba(148, 163, 184, 0.2);
+  --rf-mask: rgba(6, 9, 17, 0.74);
 }
 
-/* ---------- Light Mode Tokens ---------- */
+/* ---------- Light Mode Tokens (Studio Alabaster) ---------- */
 .light {
-  --canvas: #f4f6ff;
+  --canvas: #f6f9fc;
   --surface: #ffffff;
-  --surface-2: #eef1ff;
-  --ink: #0f172a;
-  --ink-soft: rgb(15 23 42 / 0.82);
+  --surface-2: #edf4fb;
+  --ink: #0b1220;
+  --ink-soft: rgb(11 18 32 / 0.84);
   --muted: #475569;
   --subtle: #64748b;
-  --accent: #4f46e5;
-  --accent-bright: #6366f1;
-  --accent-soft: rgb(79 70 229 / 0.1);
-  --accent-text: #4338ca;
+  --accent: #2563eb;
+  --accent-bright: #0284c7;
+  --accent-soft: rgb(37 99 235 / 0.1);
+  --accent-text: #0369a1;
+  --success: #059669;
   --line: rgb(15 23 42 / 0.09);
   --line-strong: rgb(15 23 42 / 0.18);
   --pill-bg: rgb(15 23 42 / 0.04);
 
-  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.78) 0%, rgb(255 255 255 / 0.56) 100%);
-  --glass-strong-bg: linear-gradient(180deg, rgb(255 255 255 / 0.92) 0%, rgb(248 250 255 / 0.84) 100%);
-  --glass-featured-bg: linear-gradient(180deg, rgb(255 255 255 / 0.96) 0%, rgb(241 245 255 / 0.9) 100%);
-  --glass-featured-border: linear-gradient(135deg, rgb(99 102 241 / 0.55) 0%, rgb(168 85 247 / 0.32) 50%, rgb(15 23 42 / 0.1) 100%);
-  --glass-featured-shadow: 0 22px 50px -12px rgb(30 41 90 / 0.12), 0 0 36px -12px rgb(99 102 241 / 0.18);
-  --glass-highlight: rgb(255 255 255 / 0.95);
-  --glass-shadow: 0 18px 42px rgb(30 41 90 / 0.08);
-  --grid-line: rgb(15 23 42 / 0.045);
-  --noise-opacity: 0.022;
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.82) 0%, rgb(255 255 255 / 0.62) 100%);
+  --glass-strong-bg: linear-gradient(180deg, rgb(255 255 255 / 0.94) 0%, rgb(246 250 255 / 0.88) 100%);
+  --glass-featured-bg: linear-gradient(180deg, rgb(255 255 255 / 0.97) 0%, rgb(239 246 255 / 0.92) 100%);
+  --glass-featured-border: linear-gradient(135deg, rgb(37 99 235 / 0.5) 0%, rgb(6 182 212 / 0.36) 50%, rgb(15 23 42 / 0.1) 100%);
+  --glass-featured-shadow: 0 22px 50px -12px rgb(15 23 42 / 0.1), 0 0 36px -12px rgb(14 165 233 / 0.18);
+  --glass-highlight: rgb(255 255 255 / 0.96);
+  --glass-shadow: 0 18px 42px rgb(15 23 42 / 0.08);
+  --grid-line: rgb(15 23 42 / 0.12);
+  --noise-opacity: 0.018;
 
   --gradient-backdrop:
-    radial-gradient(ellipse 80% 55% at 15% -10%, rgb(99 102 241 / 0.2), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 12%, rgb(168 85 247 / 0.18), transparent 58%),
-    radial-gradient(ellipse 65% 50% at 50% 105%, rgb(56 189 248 / 0.18), transparent 62%),
-    linear-gradient(135deg, #f8faff 0%, #eef2ff 38%, #f5ecff 72%, #ecfeff 100%);
+    radial-gradient(ellipse 80% 55% at 15% -10%, rgb(59 130 246 / 0.16), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 12%, rgb(6 182 212 / 0.15), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 50% 105%, rgb(16 185 129 / 0.1), transparent 62%),
+    linear-gradient(135deg, #f8fbff 0%, #eff6ff 38%, #ecfeff 72%, #f1f5f9 100%);
 
-  --metallic-gradient: linear-gradient(180deg, #0f172a 15%, #334155 100%);
-  --electric-gradient: linear-gradient(110deg, #4338ca 0%, #6366f1 50%, #9333ea 100%);
-  --rf-dot: rgba(15, 23, 42, 0.14);
-  --rf-mask: rgba(244, 246, 255, 0.72);
+  --metallic-gradient: linear-gradient(180deg, #0b1220 15%, #334155 100%);
+  --electric-gradient: linear-gradient(110deg, #1d4ed8 0%, #0284c7 52%, #0891b2 100%);
+  --rf-dot: rgba(15, 23, 42, 0.16);
+  --rf-mask: rgba(246, 249, 252, 0.76);
 }
 
 html {
@@ -161,12 +165,10 @@ body {
 .ambient-grid {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 75% 60% at 50% 10%, black 15%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 10%, black 15%, transparent 75%);
+  background-image: radial-gradient(var(--grid-line) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 78% 65% at 50% 14%, black 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 65% at 50% 14%, black 20%, transparent 78%);
 }
 
 .ambient-orb-1,
@@ -183,7 +185,7 @@ body {
   left: 8%;
   width: min(52vw, 680px);
   height: min(52vw, 680px);
-  background: radial-gradient(circle, rgb(99 102 241 / 0.24), transparent 68%);
+  background: radial-gradient(circle, rgb(37 99 235 / 0.24), transparent 68%);
   animation: aurora-drift 22s ease-in-out infinite;
 }
 
@@ -192,7 +194,7 @@ body {
   right: -8%;
   width: min(46vw, 580px);
   height: min(46vw, 580px);
-  background: radial-gradient(circle, rgb(139 92 246 / 0.18), transparent 68%);
+  background: radial-gradient(circle, rgb(6 182 212 / 0.19), transparent 68%);
   animation: aurora-drift 28s ease-in-out infinite reverse;
 }
 
@@ -201,7 +203,7 @@ body {
   left: 28%;
   width: min(50vw, 640px);
   height: min(50vw, 640px);
-  background: radial-gradient(circle, rgb(56 189 248 / 0.13), transparent 68%);
+  background: radial-gradient(circle, rgb(16 185 129 / 0.12), transparent 68%);
   animation: aurora-drift 25s ease-in-out infinite 4s;
 }
 
@@ -259,22 +261,25 @@ body {
   opacity: 0.55;
 }
 
-/* ---------- Typography Helpers (fluid across 5 devices) ---------- */
+/* ---------- Typography Helpers (Space Grotesk display + Plus Jakarta Sans body) ---------- */
 .t-hero {
-  font-size: clamp(2rem, 5.8vw, 4.85rem);
-  line-height: 1.04;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+  line-height: 1.03;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
 .t-display {
-  font-size: clamp(1.6rem, 3.8vw, 3.1rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.6vw, 3rem);
   line-height: 1.08;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.035em;
 }
 
 .t-heading {
+  font-family: var(--font-display);
   font-size: clamp(1.2rem, 2.2vw, 1.75rem);
   line-height: 1.2;
   font-weight: 600;
@@ -314,11 +319,11 @@ body {
   font-weight: 500;
   letter-spacing: -0.01em;
   color: #ffffff;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%);
-  border: 1px solid rgb(165 180 252 / 0.35);
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 60%, #06b6d4 100%);
+  border: 1px solid rgb(125 211 252 / 0.38);
   box-shadow:
-    0 8px 28px -6px rgb(99 102 241 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.3);
+    0 8px 28px -6px rgb(14 165 233 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.32);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s, filter 0.2s;
   cursor: pointer;
 }
@@ -326,8 +331,8 @@ body {
 .btn-primary:hover {
   filter: brightness(1.08);
   box-shadow:
-    0 12px 34px -4px rgb(99 102 241 / 0.7),
-    inset 0 1px 0 rgb(255 255 255 / 0.4);
+    0 12px 34px -4px rgb(14 165 233 / 0.68),
+    inset 0 1px 0 rgb(255 255 255 / 0.42);
   transform: translateY(-1px);
 }
 
@@ -407,7 +412,7 @@ body {
 }
 
 ::selection {
-  background: rgb(99 102 241 / 0.3);
+  background: rgb(56 189 248 / 0.28);
   color: var(--ink);
 }
 

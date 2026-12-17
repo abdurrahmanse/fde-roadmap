@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "@xyflow/react/dist/style.css";
 import "./globals.css";
 import { AppProviders } from "@/shared/providers/app-providers";
@@ -10,6 +9,24 @@ import { ScrollProgress } from "@/shared/layout/scroll-progress";
 import { SiteHeader } from "@/shared/layout/site-header";
 import { SiteFooter } from "@/shared/layout/site-footer";
 import { siteConfig } from "@/shared/config/site";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -60,8 +77,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#060612" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f6ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#060911" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f9fc" },
   ],
 };
 
@@ -70,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} dark antialiased`}
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} dark antialiased`}
     >
       <body>
         <AppProviders>
