@@ -69,7 +69,7 @@ The layout, typography (`clamp`), navigation, Bento grid, interactive graph, det
 | **Large Mobile** | `480px – 639px` | `xs:` | Brand title visible in header, inline CTA row, 2-column outcome & progress grids |
 | **Tablet** | `640px – 1023px` | `sm:` / `md:` | Full header nav pill bar + smart Continue pill, 2-column Bento grid, 4-column metrics strip, right-side graph detail panel |
 | **Laptop** | `1024px – 1439px` | `lg:` / `xl:` | 12-column asymmetric Bento grid, full-height interactive React Flow graph (`760px`), serpentine day-flow graph, side-by-side Bar + Radar charts |
-| **Desktop / Ultrawide** | `1440px+` | `2xl:` / `3xl:` | Generous outer gutters (`max-w-[1360px]`), wider showcase frames (`max-w-6xl`), `820px` dependency graph canvas, balanced typography ceiling |
+| **Desktop / Ultrawide** | `1440px+` | `2xl:` / `3xl:` | Unified `1200px` outer container across all pages and sections, `820px` dependency graph canvas, balanced typography ceiling |
 
 ---
 

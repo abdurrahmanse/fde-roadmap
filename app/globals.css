@@ -279,17 +279,17 @@ body {
 
 /* ---------- Layout Container (5-device fluid scaling) ---------- */
 .container-page {
-  width: min(100% - 1.5rem, 1360px);
+  width: min(100% - 1.5rem, 1200px);
   margin-inline: auto;
 }
 @media (min-width: 480px) {
-  .container-page { width: min(100% - 2rem, 1360px); }
+  .container-page { width: min(100% - 2rem, 1200px); }
 }
 @media (min-width: 768px) {
-  .container-page { width: min(100% - 3rem, 1360px); }
+  .container-page { width: min(100% - 3rem, 1200px); }
 }
-@media (min-width: 1440px) {
-  .container-page { width: min(100% - 4rem, 1360px); }
+@media (min-width: 1280px) {
+  .container-page { width: min(100% - 4rem, 1200px); }
 }
 
 /* ---------- React Flow Theme-Aware ---------- */

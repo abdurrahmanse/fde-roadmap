@@ -34,7 +34,7 @@ export function Hero() {
       </Reveal>
 
       <Reveal delay={0.14} y={32} className="mt-12 sm:mt-16 xl:mt-20">
-        <div className="relative mx-auto max-w-5xl 2xl:max-w-6xl">
+        <div className="relative">
           {/* Subtle electric back-glow behind the showcase frame */}
           <div
             aria-hidden
@@ -47,7 +47,7 @@ export function Hero() {
                 alt="Luminous frosted glass staircase rising into light"
                 fill
                 priority
-                sizes="(min-width: 1536px) 1152px, (min-width: 1024px) 1024px, 100vw"
+                sizes="(min-width: 1280px) 1200px, 100vw"
                 className="object-cover"
               />
               <div

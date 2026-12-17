@@ -40,7 +40,7 @@ export function ProgressDashboard() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
+    <div className="space-y-5">
       <div className="grid grid-cols-1 gap-5 xs:grid-cols-2 md:grid-cols-3">
         <SpotlightCard interactive>
           <p className="font-mono text-xs tracking-wider text-accent-text uppercase">Overall</p>

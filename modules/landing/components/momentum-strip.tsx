@@ -18,7 +18,7 @@ export function MomentumStrip() {
   return (
     <section aria-label="Roadmap metrics" className="container-page pb-8 sm:pb-12">
       <Reveal>
-        <div className="glass mx-auto grid max-w-5xl grid-cols-2 divide-y divide-line overflow-hidden rounded-2xl md:grid-cols-4 md:divide-x md:divide-y-0 2xl:max-w-6xl">
+        <div className="glass grid grid-cols-2 divide-y divide-line overflow-hidden rounded-2xl md:grid-cols-4 md:divide-x md:divide-y-0">
           {metrics.map((m, i) => (
             <div
               key={m.label}

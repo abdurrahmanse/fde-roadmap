@@ -74,7 +74,7 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
         <PhaseIcon icon={phase.icon} size="lg" active />
       </PageHeader>
 
-      <section className="container-page mx-auto max-w-4xl space-y-10 pb-16">
+      <section className="container-page space-y-10 pb-16">
         {prereqPhases.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-muted">
             <span className="font-mono uppercase tracking-wider text-subtle">Prerequisites:</span>

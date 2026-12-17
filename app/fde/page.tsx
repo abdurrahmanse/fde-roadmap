@@ -64,7 +64,7 @@ export default function FdePage() {
         description="An engineer embedded alongside the customer — uniting deep frontend craft, product sense, and end-to-end ownership."
       />
 
-      <section className="container-page mx-auto max-w-4xl space-y-14 pb-16">
+      <section className="container-page space-y-14 pb-16">
         <Reveal>
           <div className="glass-strong overflow-hidden rounded-3xl p-2">
             <div className="relative aspect-[16/9] overflow-hidden rounded-[20px]">
@@ -73,7 +73,7 @@ export default function FdePage() {
                 alt="Two glass islands connected by a luminous bridge"
                 fill
                 priority
-                sizes="(min-width: 896px) 896px, 100vw"
+                sizes="(min-width: 1280px) 1200px, 100vw"
                 className="object-cover"
               />
               <div
