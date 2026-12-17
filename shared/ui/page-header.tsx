@@ -1,4 +1,5 @@
 import { Reveal } from "./reveal";
+import { Badge } from "./badge";
 import { cn } from "@/shared/lib/cn";
 
 interface PageHeaderProps {
@@ -29,10 +30,9 @@ export function PageHeader({
     >
       <Reveal className={cn(centered && "mx-auto flex flex-col items-center")}>
         {eyebrow && (
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-accent-soft px-3.5 py-1 text-xs font-medium tracking-wider text-accent-text uppercase">
-            <span className="size-1.5 rounded-full bg-accent-bright shadow-[0_0_8px_#818cf8]" />
+          <Badge variant="accent" dot className="mb-5 uppercase tracking-wider">
             {eyebrow}
-          </div>
+          </Badge>
         )}
         <h1 className="t-hero text-metallic max-w-4xl text-balance">{title}</h1>
         {description && (
