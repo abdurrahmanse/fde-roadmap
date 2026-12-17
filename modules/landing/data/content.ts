@@ -11,6 +11,11 @@ export const heroContent = {
     label: "View Dependency Graph",
     href: "/roadmap?view=graph",
   },
+  capabilities: [
+    { icon: "code", label: "60-Day Structured Path" },
+    { icon: "git-branch", label: "Interactive Dependency Graph" },
+    { icon: "sparkles", label: "10 Real Capstone Builds" },
+  ] as const,
   showcase: {
     windowTitle: "fde-roadmap · interactive-curriculum",
     badgeText: `${totalDays}d`,
@@ -33,6 +38,11 @@ export const fdeTeaserContent = {
   title: "The engineer who sits next to the customer.",
   description:
     "Forward Deployed Engineers bridge product and reality — discovering real problems, shipping fast in production, and owning outcomes end to end.",
+  highlights: [
+    "Customer discovery & framing",
+    "Rapid full-stack UI & AI workflows",
+    "End-to-end production ownership",
+  ],
   ctaLabel: "What is an FDE?",
   ctaHref: "/fde",
   imageSrc: "/images/fde.jpg",
@@ -44,6 +54,11 @@ export const finalCtaContent = {
   title: "Start with Day 1. Watch the path light up.",
   description:
     "Check off each practice task as you go. Your progress stays private in your browser.",
+  trustPoints: [
+    { icon: "shield", label: "100% Local & Private" },
+    { icon: "zap", label: "Zero Account Needed" },
+    { icon: "trophy", label: "Live Skill Radar" },
+  ] as const,
   secondaryLabel: "View Progress",
   secondaryHref: "/progress",
 };

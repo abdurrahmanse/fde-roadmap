@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/modules/landing/components/hero";
 import { MomentumStrip } from "@/modules/landing/components/momentum-strip";
+import { StackRibbon } from "@/modules/landing/components/stack-ribbon";
 import { FdeTeaser } from "@/modules/landing/components/fde-teaser";
 import { FinalCta } from "@/modules/landing/components/final-cta";
 import { journeySectionCopy } from "@/modules/landing/data/content";
@@ -32,6 +33,7 @@ export default function HomePage() {
       <JsonLd data={buildHomeJsonLd()} />
       <Hero />
       <MomentumStrip />
+      <StackRibbon />
       <section id="journey" className="container-page scroll-mt-20 py-12 sm:py-16 lg:py-24">
         <SectionHeading
           eyebrow={journeySectionCopy.eyebrow}
