@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/shared/ui/page-header";
 import { JsonLd } from "@/shared/ui/json-ld";
 import { RoadmapExplorer } from "@/modules/roadmap/components/roadmap-explorer";
-import { phases } from "@/modules/roadmap/data";
 import { siteConfig } from "@/shared/config/site";
+import { buildRoadmapJsonLd } from "@/shared/seo/schemas";
 
 const title = "Interactive Roadmap";
 const description =
@@ -25,38 +25,9 @@ export const metadata: Metadata = {
 };
 
 export default function RoadmapPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Roadmap",
-            item: `${siteConfig.url}/roadmap`,
-          },
-        ],
-      },
-      {
-        "@type": "ItemList",
-        name: "FDE 10-Phase Curriculum",
-        numberOfItems: phases.length,
-        itemListElement: phases.map((p) => ({
-          "@type": "ListItem",
-          position: p.order,
-          name: p.title,
-          url: `${siteConfig.url}/phases/${p.slug}`,
-        })),
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={buildRoadmapJsonLd()} />
       <PageHeader
         eyebrow="Roadmap"
         title="Your path, step by step."

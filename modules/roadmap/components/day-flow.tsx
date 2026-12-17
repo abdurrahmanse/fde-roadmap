@@ -1,91 +1,15 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  Background,
-  BackgroundVariant,
-  Handle,
-  MarkerType,
-  Position,
-  ReactFlow,
-  ReactFlowProvider,
-  type Edge,
-  type Node,
-  type NodeProps,
-} from "@xyflow/react";
-import { Check } from "lucide-react";
-import { useProgress } from "@/modules/progress/store";
-import { cn } from "@/shared/lib/cn";
-import type { Day, Phase } from "../types";
-
-type DayNode = Node<{ day: Day }, "day">;
-
-function DayNodeView({ data }: NodeProps<DayNode>) {
-  const done = useProgress((s) => s.completed.includes(data.day.day));
-  return (
-    <div
-      className={cn(
-        "glass-strong w-[215px] rounded-xl p-3.5 text-ink transition-colors",
-        done && "border-indigo-400/60 bg-accent-soft",
-      )}
-    >
-      <Handle id="l-in" type="target" position={Position.Left} className="!size-1.5 !border-0 !bg-indigo-400" />
-      <Handle id="r-in" type="target" position={Position.Right} className="!size-1.5 !border-0 !bg-indigo-400" />
-      <Handle id="t-in" type="target" position={Position.Top} className="!size-1.5 !border-0 !bg-indigo-400" />
-      <div className="flex items-center justify-between font-mono text-[11px] text-muted">
-        <span className="tracking-wider text-accent-text uppercase">Day {data.day.day}</span>
-        {done ? (
-          <Check size={14} className="text-accent-text" aria-label="Completed" />
-        ) : (
-          <span>{data.day.hours}h</span>
-        )}
-      </div>
-      <p className="mt-1.5 text-sm leading-snug font-medium text-ink">{data.day.title}</p>
-      <Handle id="r-out" type="source" position={Position.Right} className="!size-1.5 !border-0 !bg-indigo-400" />
-      <Handle id="l-out" type="source" position={Position.Left} className="!size-1.5 !border-0 !bg-indigo-400" />
-      <Handle id="b-out" type="source" position={Position.Bottom} className="!size-1.5 !border-0 !bg-indigo-400" />
-    </div>
-  );
-}
+import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider } from "@xyflow/react";
+import type { Phase } from "../types";
+import { buildDayFlowGraph } from "../data/day-flow-layout";
+import { DayNodeView } from "./day-node";
 
 const nodeTypes = { day: DayNodeView };
 
 function Flow({ phase }: { phase: Phase }) {
-  const { nodes, edges } = useMemo(() => {
-    const perRow = 3;
-    const nodes: DayNode[] = phase.days.map((day, i) => {
-      const row = Math.floor(i / perRow);
-      const col = i % perRow;
-      const x = (row % 2 === 0 ? col : perRow - 1 - col) * 270;
-      return {
-        id: String(day.day),
-        type: "day",
-        position: { x, y: row * 130 },
-        data: { day },
-        draggable: false,
-      };
-    });
-    const edges: Edge[] = phase.days.slice(1).map((day, i) => {
-      const rowChange = Math.floor((i + 1) / perRow) !== Math.floor(i / perRow);
-      const reversed = Math.floor(i / perRow) % 2 === 1;
-      const handles = rowChange
-        ? { sourceHandle: "b-out", targetHandle: "t-in" }
-        : reversed
-          ? { sourceHandle: "l-out", targetHandle: "r-in" }
-          : { sourceHandle: "r-out", targetHandle: "l-in" };
-      return {
-        id: `e${i}`,
-        source: String(phase.days[i].day),
-        target: String(day.day),
-        type: "smoothstep",
-        animated: true,
-        ...handles,
-        style: { stroke: "#818cf8", strokeWidth: 1.5 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#818cf8" },
-      };
-    });
-    return { nodes, edges };
-  }, [phase]);
+  const { nodes, edges } = useMemo(() => buildDayFlowGraph(phase), [phase]);
 
   return (
     <div className="glass h-[280px] overflow-hidden rounded-2xl lg:h-[320px] 2xl:h-[360px]">

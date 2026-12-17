@@ -1,0 +1,124 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import type { Phase } from "../types";
+import { SpotlightCard } from "@/shared/ui/card";
+import { Badge } from "@/shared/ui/badge";
+import { PhaseIcon } from "@/shared/ui/phase-chip";
+import { ProgressBar } from "@/modules/progress/components/progress-bar";
+import { usePhaseProgress } from "@/modules/progress/hooks";
+import { cn } from "@/shared/lib/cn";
+
+export function BentoPhaseCard({
+  phase,
+  wide,
+  featured,
+}: {
+  phase: Phase;
+  wide: boolean;
+  featured: boolean;
+}) {
+  const { done, total, percent } = usePhaseProgress(phase);
+  const complete = percent === 100;
+  const num = String(phase.order).padStart(2, "0");
+
+  return (
+    <Link
+      href={`/phases/${phase.slug}`}
+      className="group block h-full rounded-2xl focus-visible:outline-2"
+    >
+      <SpotlightCard
+        interactive
+        featured={featured}
+        className={cn(
+          "flex h-full flex-col justify-between p-4 xs:p-5 lg:p-6 2xl:p-7",
+          complete && "border-indigo-400/50 bg-accent-soft",
+        )}
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-2 -bottom-4 font-mono text-[4.5rem] leading-none font-bold tracking-tighter text-ink/[0.04] transition-all duration-500 select-none group-hover:scale-105 group-hover:text-indigo-500/[0.11] xs:-bottom-5 xs:text-[5.5rem] lg:text-[6.5rem] 2xl:text-[7.5rem]"
+        >
+          {num}
+        </span>
+
+        {featured && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-20 -right-20 size-52 rounded-full bg-indigo-500/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+          />
+        )}
+
+        <div>
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <PhaseIcon icon={phase.icon} size="md" active={complete || featured} />
+              <div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] tracking-wider text-accent-text uppercase">
+                  <span>Phase {num}</span>
+                  <span className="text-subtle">·</span>
+                  <span className="text-muted">
+                    Days {phase.startDay}–{phase.endDay}
+                  </span>
+                  <span className="hidden text-subtle sm:inline">·</span>
+                  <span className="hidden text-subtle sm:inline">{phase.level}</span>
+                </div>
+                <h3 className="mt-0.5 text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                  {phase.title}
+                </h3>
+              </div>
+            </div>
+
+            <span
+              className={cn(
+                "grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-300",
+                complete
+                  ? "border-indigo-400 bg-indigo-500 text-white shadow-[0_0_16px_rgba(99,102,241,0.55)]"
+                  : "border-line bg-pill-bg text-muted group-hover:border-indigo-400/50 group-hover:bg-accent-soft group-hover:text-accent-text",
+              )}
+            >
+              {complete ? (
+                <Check size={14} aria-label="Completed" />
+              ) : (
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              )}
+            </span>
+          </div>
+
+          <p className={cn("mt-4 text-sm leading-relaxed text-muted", wide && "max-w-lg")}>
+            {wide ? phase.summary : phase.tagline}
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {phase.skills.slice(0, wide ? 5 : 3).map((skill) => (
+              <Badge key={skill} variant="neutral" size="sm">
+                {skill}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6 space-y-3 pt-2">
+          <div className="flex items-center gap-1.5 text-xs text-subtle">
+            <Sparkles size={12} className="shrink-0 text-accent-text" aria-hidden />
+            <span className="truncate">
+              Build: <span className="font-medium text-ink-soft">{phase.project.title}</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <ProgressBar value={percent} label={`${phase.title} progress`} />
+            <span className="font-mono text-[11px] text-subtle tabular-nums">
+              {done}/{total}
+            </span>
+          </div>
+        </div>
+      </SpotlightCard>
+    </Link>
+  );
+}
