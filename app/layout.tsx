@@ -89,6 +89,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${outfit.variable} ${inter.variable} ${jetBrainsMono.variable} dark antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem("fde-theme")==="light"){var r=document.documentElement;r.classList.remove("dark");r.classList.add("light");}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
         <AppProviders>
           <AmbientBackdrop />

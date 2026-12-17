@@ -5,25 +5,33 @@ import type { Phase } from "@/modules/roadmap/types";
 export function PhaseAdjacentNav({ prev, next }: { prev?: Phase; next?: Phase }) {
   return (
     <nav
-      aria-label="Adjacent phases"
+      aria-label="Adjacent stages"
       className="flex flex-col gap-3 border-t border-line pt-8 xs:flex-row xs:items-center xs:justify-between"
     >
       {prev ? (
         <Link href={`/phases/${prev.slug}`} className="btn-secondary w-full xs:w-auto">
-          <ArrowLeft size={15} /> {prev.title}
+          <ArrowLeft size={15} aria-hidden />
+          <span>
+            {String(prev.order).padStart(2, "0")} · {prev.title}
+          </span>
         </Link>
       ) : (
         <Link href="/roadmap" className="btn-secondary w-full xs:w-auto">
-          <ArrowLeft size={15} /> Roadmap
+          <ArrowLeft size={15} aria-hidden />
+          <span>Roadmap Blueprint</span>
         </Link>
       )}
       {next ? (
         <Link href={`/phases/${next.slug}`} className="btn-primary w-full xs:w-auto">
-          {next.title} <ArrowRight size={15} />
+          <span>
+            {String(next.order).padStart(2, "0")} · {next.title}
+          </span>
+          <ArrowRight size={15} aria-hidden />
         </Link>
       ) : (
         <Link href="/progress" className="btn-primary w-full xs:w-auto">
-          View Progress <ArrowRight size={15} />
+          <span>View Readiness Telemetry</span>
+          <ArrowRight size={15} aria-hidden />
         </Link>
       )}
     </nav>

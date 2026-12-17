@@ -2,13 +2,20 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { totalDays } from "@/modules/roadmap/data";
 
 interface ProgressState {
-  /** Completed global day numbers. */
+  /** Completed global milestone numbers (1..totalDays). */
   completed: number[];
   toggleDay: (day: number) => void;
   setDaysComplete: (days: number[], complete: boolean) => void;
+  importDays: (days: number[]) => void;
   reset: () => void;
+}
+
+function sanitizeDays(days: number[]): number[] {
+  const valid = days.filter((d) => Number.isInteger(d) && d >= 1 && d <= totalDays);
+  return Array.from(new Set(valid)).sort((a, b) => a - b);
 }
 
 export const useProgress = create<ProgressState>()(
@@ -24,12 +31,12 @@ export const useProgress = create<ProgressState>()(
       setDaysComplete: (days, complete) =>
         set((s) => {
           if (complete) {
-            const merged = new Set([...s.completed, ...days]);
-            return { completed: Array.from(merged).sort((a, b) => a - b) };
+            return { completed: sanitizeDays([...s.completed, ...days]) };
           }
           const removeSet = new Set(days);
           return { completed: s.completed.filter((d) => !removeSet.has(d)) };
         }),
+      importDays: (days) => set({ completed: sanitizeDays(days) }),
       reset: () => set({ completed: [] }),
     }),
     { name: "fde-progress", skipHydration: true },

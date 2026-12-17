@@ -1,12 +1,22 @@
 import Link from "next/link";
 import { ChevronRight, Map } from "lucide-react";
+import { cn } from "@/shared/lib/cn";
 import type { Phase } from "@/modules/roadmap/types";
 
-export function PhaseBreadcrumb({ phase }: { phase: Phase }) {
+export function PhaseBreadcrumb({
+  phase,
+  align = "center",
+}: {
+  phase: Phase;
+  align?: "center" | "left";
+}) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-subtle"
+      className={cn(
+        "flex flex-wrap items-center gap-2 font-mono text-xs text-subtle",
+        align === "center" ? "justify-center" : "justify-start",
+      )}
     >
       <Link
         href="/roadmap"

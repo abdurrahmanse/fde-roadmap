@@ -13,7 +13,10 @@ export function DesktopNav() {
   return (
     <nav aria-label="Main" className="hidden items-center md:flex md:gap-0.5 lg:gap-1">
       {navItems.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const active =
+          pathname === item.href ||
+          pathname.startsWith(`${item.href}/`) ||
+          (item.href === "/roadmap" && pathname.startsWith("/phases/"));
         return (
           <Link
             key={item.href}

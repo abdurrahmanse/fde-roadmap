@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/shared/ui/page-header";
-import { JsonLd } from "@/shared/ui/json-ld";
 import { ProgressDashboard } from "@/modules/progress/components/progress-dashboard";
 import { siteConfig } from "@/shared/config/site";
 import { buildProgressJsonLd } from "@/shared/seo/schemas";
+import { JsonLd } from "@/shared/ui/json-ld";
 
 const title = "FDE Readiness";
 const description =
@@ -28,14 +27,7 @@ export default function ProgressPage() {
   return (
     <>
       <JsonLd data={buildProgressJsonLd()} />
-      <PageHeader
-        eyebrow="Readiness"
-        title="Your FDE progression."
-        description="Stored locally in your browser. Zero tracking."
-      />
-      <section className="container-page pb-16">
-        <ProgressDashboard />
-      </section>
+      <ProgressDashboard />
     </>
   );
 }

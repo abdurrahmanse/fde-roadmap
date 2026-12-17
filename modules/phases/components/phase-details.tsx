@@ -2,20 +2,19 @@
 
 import { use, useEffect } from "react";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/shared/ui/page-header";
+import { Target } from "lucide-react";
+import { SectionDivider } from "@/shared/ui/divider";
 import { JsonLd } from "@/shared/ui/json-ld";
-import { PhaseIcon } from "@/shared/ui/phase-chip";
 import { buildPhaseJsonLd } from "@/shared/seo/schemas";
 import { DayFlow } from "@/modules/roadmap/components/day-flow";
 import { DayChecklist } from "@/modules/timeline/components/day-checklist";
 import { getAdjacentPhases, getPhase } from "@/modules/roadmap/data";
-import { PhaseBreadcrumb } from "./phase-breadcrumb";
-import { PhasePrerequisites } from "./phase-prerequisites";
+import { PhaseAdjacentNav } from "./phase-adjacent-nav";
+import { PhaseHero } from "./phase-hero";
 import { PhaseOutcomes } from "./phase-outcomes";
 import { PhaseProgressBar } from "./phase-progress-bar";
 import { PhaseProjectCard } from "./phase-project-card";
 import { PhaseResourcesList } from "./phase-resources-list";
-import { PhaseAdjacentNav } from "./phase-adjacent-nav";
 
 export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
@@ -31,18 +30,16 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
   return (
     <>
       <JsonLd data={buildPhaseJsonLd(phase)} />
-      <PageHeader
-        eyebrow={`Stage ${String(phase.order).padStart(2, "0")} · ${phase.years} · ${phase.level}`}
-        title={phase.title}
-        description={phase.tagline}
-      >
-        <PhaseIcon icon={phase.icon} size="lg" active />
-      </PageHeader>
+      <PhaseHero phase={phase} />
+      <SectionDivider />
 
-      <section className="container-page space-y-10 pb-16">
-        <PhaseBreadcrumb phase={phase} />
-        <PhasePrerequisites slugs={phase.prerequisites} />
-        <PhaseOutcomes outcomes={phase.outcomes} />
+      <section className="container-page space-y-10 py-10 sm:space-y-12 sm:py-12 pb-16">
+        <div className="space-y-4">
+          <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-accent-text uppercase">
+            <Target size={14} aria-hidden /> Key Outcomes
+          </div>
+          <PhaseOutcomes outcomes={phase.outcomes} />
+        </div>
 
         <div className="space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -58,8 +55,15 @@ export function PhaseDetails({ params }: { params: Promise<{ slug: string }> }) 
           <DayChecklist days={phase.days} />
         </div>
 
-        <PhaseProjectCard project={phase.project} />
-        <PhaseResourcesList resources={phase.resources} />
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <PhaseProjectCard project={phase.project} />
+          </div>
+          <div className="lg:col-span-7">
+            <PhaseResourcesList resources={phase.resources} />
+          </div>
+        </div>
+
         <PhaseAdjacentNav prev={prev} next={next} />
       </section>
     </>
