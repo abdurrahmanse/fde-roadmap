@@ -9,6 +9,7 @@ const ROW_GAP = 90;
 
 export interface PhaseNodeData extends Record<string, unknown> {
   phase: Phase;
+  dimmed?: boolean;
 }
 export type PhaseFlowNode = Node<PhaseNodeData, "phase">;
 
