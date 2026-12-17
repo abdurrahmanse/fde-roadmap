@@ -3,6 +3,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { JsonLd } from "@/shared/ui/json-ld";
 import { ProgressDashboard } from "@/modules/progress/components/progress-dashboard";
 import { siteConfig } from "@/shared/config/site";
+import { buildProgressJsonLd } from "@/shared/seo/schemas";
 
 const title = "Progress Tracker";
 const description =
@@ -24,23 +25,9 @@ export const metadata: Metadata = {
 };
 
 export default function ProgressPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Progress",
-        item: `${siteConfig.url}/progress`,
-      },
-    ],
-  };
-
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={buildProgressJsonLd()} />
       <PageHeader
         eyebrow="Progress"
         title="Your journey so far."

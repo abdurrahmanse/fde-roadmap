@@ -1,0 +1,28 @@
+import Link from "next/link";
+import { Badge } from "@/shared/ui/badge";
+import { phases } from "@/modules/roadmap/data";
+import type { Phase } from "@/modules/roadmap/types";
+
+export function PhasePrerequisites({ slugs }: { slugs: string[] }) {
+  const prereqPhases = slugs
+    .map((s) => phases.find((p) => p.slug === s))
+    .filter((p): p is Phase => Boolean(p));
+
+  if (prereqPhases.length === 0) return null;
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-muted">
+      <span className="font-mono uppercase tracking-wider text-subtle">Prerequisites:</span>
+      {prereqPhases.map((pre) => (
+        <Link key={pre.slug} href={`/phases/${pre.slug}`} className="rounded-full">
+          <Badge
+            variant="neutral"
+            className="transition-colors hover:border-indigo-400/40 hover:bg-accent-soft hover:text-ink"
+          >
+            {String(pre.order).padStart(2, "0")} · {pre.title}
+          </Badge>
+        </Link>
+      ))}
+    </div>
+  );
+}
