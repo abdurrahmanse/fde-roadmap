@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Dialog } from "radix-ui";
-import { Menu, X } from "lucide-react";
+import { Home, Menu, X } from "lucide-react";
 import { navItems, siteConfig } from "@/shared/config/site";
 import { BrandMark } from "@/shared/ui/brand-mark";
 import { ContinueButton } from "@/modules/progress/components/continue-button";
+import { NavItemIcon } from "./nav-icon";
 
 export function MobileNavDrawer() {
   const [open, setOpen] = useState(false);
@@ -42,18 +43,22 @@ export function MobileNavDrawer() {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-3 text-base text-ink-soft transition-colors hover:bg-pill-bg hover:text-ink"
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-base text-ink-soft transition-colors hover:bg-pill-bg hover:text-ink"
             >
-              Home
+              <Home size={16} className="text-accent-text" aria-hidden />
+              <span>Home</span>
             </Link>
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base text-ink-soft transition-colors hover:bg-pill-bg hover:text-ink"
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-base text-ink-soft transition-colors hover:bg-pill-bg hover:text-ink"
               >
-                {item.label}
+                <span className="text-accent-text">
+                  <NavItemIcon name={item.icon} size={16} />
+                </span>
+                <span>{item.label}</span>
               </Link>
             ))}
           </nav>

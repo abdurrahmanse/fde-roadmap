@@ -1,9 +1,10 @@
 "use client";
 
 import { Command } from "cmdk";
-import { ArrowRight, Moon, Sun } from "lucide-react";
+import { ArrowRight, CalendarDays, Layers, Moon, Sun, Zap } from "lucide-react";
 import { navItems } from "@/shared/config/site";
 import { allDays, phases } from "@/modules/roadmap/data";
+import { NavItemIcon } from "./nav-icon";
 
 const itemClass =
   "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm text-ink-soft transition-colors data-[selected=true]:bg-accent-soft data-[selected=true]:text-ink";
@@ -41,7 +42,10 @@ export function CommandActionsGroup({
         onSelect={() => onSelect(nextHref)}
         className={itemClass}
       >
-        <span>{nextLabel}</span>
+        <span className="flex items-center gap-2">
+          <Zap size={14} className="text-accent-text" aria-hidden />
+          {nextLabel}
+        </span>
         <ArrowRight size={14} className="text-accent-text" aria-hidden />
       </Command.Item>
     </Command.Group>
@@ -53,7 +57,12 @@ export function CommandPagesGroup({ onSelect }: { onSelect: (href: string) => vo
     <Command.Group heading="Pages" className={groupClass}>
       {navItems.map((n) => (
         <Command.Item key={n.href} value={n.label} onSelect={() => onSelect(n.href)} className={itemClass}>
-          <span>{n.label}</span>
+          <span className="flex items-center gap-2">
+            <span className="text-accent-text">
+              <NavItemIcon name={n.icon} size={14} />
+            </span>
+            {n.label}
+          </span>
           <ArrowRight size={14} className="text-subtle" aria-hidden />
         </Command.Item>
       ))}
@@ -71,8 +80,9 @@ export function CommandPhasesGroup({ onSelect }: { onSelect: (href: string) => v
           onSelect={() => onSelect(`/phases/${p.slug}`)}
           className={itemClass}
         >
-          <span>
-            <span className="mr-2 font-mono text-xs text-accent-text">
+          <span className="flex items-center gap-2">
+            <Layers size={13} className="text-accent-text" aria-hidden />
+            <span className="font-mono text-xs text-accent-text">
               {String(p.order).padStart(2, "0")}
             </span>
             {p.title}
@@ -96,11 +106,12 @@ export function CommandDaysGroup({ onSelect }: { onSelect: (href: string) => voi
           onSelect={() => onSelect(`/phases/${d.phaseSlug}#day-${d.day}`)}
           className={itemClass}
         >
-          <span className="truncate">
-            <span className="mr-2 font-mono text-xs text-accent-text">
+          <span className="flex items-center gap-2 truncate">
+            <CalendarDays size={13} className="shrink-0 text-accent-text" aria-hidden />
+            <span className="font-mono text-xs text-accent-text">
               D{String(d.day).padStart(2, "0")}
             </span>
-            {d.title}
+            <span className="truncate">{d.title}</span>
           </span>
           <span className="shrink-0 font-mono text-[11px] text-subtle">{d.hours}h</span>
         </Command.Item>

@@ -9,7 +9,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   featured?: boolean;
 }
 
-/** 3-tier minimalist glass card with mouse-tracking radial spotlight & luminous border ring. */
+/** 3-tier minimalist glass card with Cobalt-Cyan pointer spotlight & luminous border ring. */
 export function SpotlightCard({
   className,
   interactive = false,
@@ -47,28 +47,26 @@ export function SpotlightCard({
       {(strong || featured) && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/45 to-transparent"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/45 to-transparent"
         />
       )}
 
       {interactive && (
         <>
-          {/* Soft interior spotlight */}
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
             style={{
               background:
-                "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.14), transparent 65%)",
+                "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 65%)",
             }}
           />
-          {/* Pointer-tracking 1px luminous border ring */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
             style={{
               background:
-                "radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, 0.55), transparent 65%)",
+                "radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.55), transparent 65%)",
               WebkitMask:
                 "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
               WebkitMaskComposite: "xor",

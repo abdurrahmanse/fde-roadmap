@@ -27,7 +27,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "glass-strong flex h-12 items-center justify-between gap-2 rounded-full px-2.5 pl-3 transition-shadow duration-300 xs:h-13 xs:gap-3 sm:h-14 sm:px-3 sm:pl-4 lg:px-4 2xl:h-15",
-            scrolled && "shadow-[0_16px_48px_rgba(0,0,0,0.45),0_0_24px_rgba(99,102,241,0.14)]",
+            scrolled && "shadow-[0_16px_48px_rgba(0,0,0,0.45),0_0_24px_rgba(56,189,248,0.14)]",
           )}
         >
           <Link href="/" className="group flex items-center gap-2 font-semibold tracking-tight text-ink sm:gap-2.5">

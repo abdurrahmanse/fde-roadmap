@@ -6,10 +6,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        accent: "border-indigo-400/30 bg-accent-soft text-accent-text",
+        accent: "border-sky-400/30 bg-accent-soft text-accent-text",
         neutral: "border-line bg-pill-bg text-ink-soft",
         outline: "border-line text-muted",
-        success: "border-indigo-400/50 bg-indigo-500/20 text-accent-text",
+        success: "border-emerald-400/40 bg-emerald-500/15 text-emerald-500 dark:text-emerald-300",
       },
       size: {
         sm: "px-2 py-0.5 text-[10px]",
@@ -27,17 +27,19 @@ export interface BadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof badgeVariants> {
   dot?: boolean;
+  icon?: React.ReactNode;
 }
 
-export function Badge({ className, variant, size, dot, children, ...props }: BadgeProps) {
+export function Badge({ className, variant, size, dot, icon, children, ...props }: BadgeProps) {
   return (
     <span className={cn(badgeVariants({ variant, size }), className)} {...props}>
       {dot && (
         <span
           aria-hidden
-          className="size-1.5 shrink-0 rounded-full bg-accent-bright shadow-[0_0_8px_#818cf8]"
+          className="size-1.5 shrink-0 rounded-full bg-accent-bright shadow-[0_0_8px_#38bdf8]"
         />
       )}
+      {icon}
       {children}
     </span>
   );

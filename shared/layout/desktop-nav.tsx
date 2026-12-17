@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { navItems } from "@/shared/config/site";
 import { cn } from "@/shared/lib/cn";
+import { NavItemIcon } from "./nav-icon";
 
 export function DesktopNav() {
   const pathname = usePathname();
@@ -19,7 +20,7 @@ export function DesktopNav() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "relative rounded-full px-3 py-1.5 text-sm transition-colors lg:px-4",
+              "relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors lg:px-4",
               active ? "font-medium text-ink" : "text-muted hover:text-ink",
             )}
           >
@@ -27,10 +28,11 @@ export function DesktopNav() {
               <motion.span
                 layoutId="nav-pill"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                className="absolute inset-0 -z-10 rounded-full border border-indigo-400/35 bg-accent-soft"
+                className="absolute inset-0 -z-10 rounded-full border border-sky-400/35 bg-accent-soft"
               />
             )}
-            {item.label}
+            <NavItemIcon name={item.icon} size={14} />
+            <span>{item.label}</span>
           </Link>
         );
       })}

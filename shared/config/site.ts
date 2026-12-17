@@ -1,3 +1,5 @@
+export type NavIconKey = "compass" | "cpu" | "bar-chart";
+
 export const siteConfig = {
   name: "FDE Roadmap",
   shortName: "FDE Roadmap",
@@ -22,8 +24,8 @@ export const siteConfig = {
   ],
 };
 
-export const navItems = [
-  { href: "/roadmap", label: "Roadmap" },
-  { href: "/fde", label: "What is FDE?" },
-  { href: "/progress", label: "Progress" },
-] as const;
+export const navItems: readonly { href: string; label: string; icon: NavIconKey }[] = [
+  { href: "/roadmap", label: "Roadmap", icon: "compass" },
+  { href: "/fde", label: "What is FDE?", icon: "cpu" },
+  { href: "/progress", label: "Progress", icon: "bar-chart" },
+];
