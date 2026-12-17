@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/shared/ui/reveal";
 import { SpotlightCard } from "@/shared/ui/card";
+import { fdeTeaserContent } from "../data/content";
 
 export function FdeTeaser() {
   return (
@@ -12,23 +13,22 @@ export function FdeTeaser() {
           <div className="grid items-center gap-6 xs:gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
             <div>
               <p className="font-mono text-xs tracking-widest text-accent-text uppercase">
-                The Destination
+                {fdeTeaserContent.eyebrow}
               </p>
               <h2 className="t-display text-metallic mt-3 text-balance">
-                The engineer who sits next to the customer.
+                {fdeTeaserContent.title}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
-                Forward Deployed Engineers bridge product and reality — discovering real problems,
-                shipping fast in production, and owning outcomes end to end.
+                {fdeTeaserContent.description}
               </p>
-              <Link href="/fde" className="btn-secondary mt-6 w-full xs:mt-7 xs:w-auto">
-                What is an FDE? <ArrowRight size={15} />
+              <Link href={fdeTeaserContent.ctaHref} className="btn-secondary mt-6 w-full xs:mt-7 xs:w-auto">
+                {fdeTeaserContent.ctaLabel} <ArrowRight size={15} />
               </Link>
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
               <Image
-                src="/images/fde.jpg"
-                alt="Two glass islands connected by a luminous bridge"
+                src={fdeTeaserContent.imageSrc}
+                alt={fdeTeaserContent.imageAlt}
                 fill
                 sizes="(min-width: 768px) 520px, 100vw"
                 className="object-cover"
