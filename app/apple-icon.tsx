@@ -17,7 +17,7 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: 40,
-          background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%)",
+          background: "linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #06b6d4 100%)",
           border: "2px solid rgba(255,255,255,0.28)",
         }}
       >
@@ -37,7 +37,7 @@ export default function AppleIcon() {
             strokeLinejoin="round"
           />
           <circle cx="7.5" cy="22" r="2.2" fill="#ffffff" />
-          <circle cx="13.5" cy="13" r="1.8" fill="#c7d2fe" />
+          <circle cx="13.5" cy="13" r="1.8" fill="#bae6fd" />
         </svg>
       </div>
     ),

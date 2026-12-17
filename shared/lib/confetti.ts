@@ -4,6 +4,6 @@ export async function launchPhaseConfetti() {
     particleCount: 90,
     spread: 70,
     origin: { y: 0.7 },
-    colors: ["#6366f1", "#818cf8", "#a78bfa", "#ffffff"],
+    colors: ["#2563eb", "#38bdf8", "#06b6d4", "#10b981", "#ffffff"],
   });
 }

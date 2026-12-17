@@ -18,8 +18,8 @@ export function renderSocialCard() {
           justifyContent: "space-between",
           padding: "56px 64px",
           background:
-            "radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.36), transparent 52%), radial-gradient(circle at 86% 80%, rgba(124, 58, 237, 0.28), transparent 52%), linear-gradient(135deg, #060612 0%, #0d0b24 52%, #070c1c 100%)",
-          color: "#f5f5fa",
+            "radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.36), transparent 52%), radial-gradient(circle at 86% 80%, rgba(6, 182, 212, 0.28), transparent 52%), linear-gradient(135deg, #060911 0%, #091124 52%, #060a14 100%)",
+          color: "#f4f7fb",
           fontFamily: "system-ui, -apple-system, sans-serif",
           position: "relative",
         }}
@@ -42,7 +42,7 @@ export function renderSocialCard() {
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: 12,
-                background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #7c3aed 100%)",
+                background: "linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #06b6d4 100%)",
                 border: "1px solid rgba(255,255,255,0.28)",
               }}
             >
@@ -62,14 +62,14 @@ export function renderSocialCard() {
                   strokeLinejoin="round"
                 />
                 <circle cx="7.5" cy="22" r="2.2" fill="#ffffff" />
-                <circle cx="13.5" cy="13" r="1.8" fill="#c7d2fe" />
+                <circle cx="13.5" cy="13" r="1.8" fill="#bae6fd" />
               </svg>
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em" }}>
                 FDE Roadmap
               </span>
-              <span style={{ fontSize: 13, color: "#a5b4fc", letterSpacing: "0.08em" }}>
+              <span style={{ fontSize: 13, color: "#7dd3fc", letterSpacing: "0.08em" }}>
                 INTERACTIVE CURRICULUM
               </span>
             </div>
@@ -82,9 +82,9 @@ export function renderSocialCard() {
               gap: 8,
               padding: "8px 18px",
               borderRadius: 999,
-              background: "rgba(99, 102, 241, 0.16)",
-              border: "1px solid rgba(129, 140, 248, 0.4)",
-              color: "#c7d2fe",
+              background: "rgba(56, 189, 248, 0.16)",
+              border: "1px solid rgba(56, 189, 248, 0.4)",
+              color: "#bae6fd",
               fontSize: 15,
               fontWeight: 600,
             }}
@@ -148,7 +148,7 @@ export function renderSocialCard() {
               ),
             )}
           </div>
-          <span style={{ fontSize: 15, color: "#818cf8", fontWeight: 600 }}>
+          <span style={{ fontSize: 15, color: "#38bdf8", fontWeight: 600 }}>
             fde-roadmap.vercel.app
           </span>
         </div>

@@ -11,20 +11,20 @@ const sizeClasses = {
   lg: "size-11 rounded-xl",
 };
 
-/** Geometric FDE Forward-Path Prism brand emblem. */
+/** Geometric FDE Forward-Path Prism brand emblem in Cobalt-Cyan. */
 export function BrandMark({ size = "md", className }: BrandMarkProps) {
   return (
     <span
       aria-hidden
       className={cn(
-        "relative grid shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 text-white shadow-[0_0_18px_rgba(99,102,241,0.5)] ring-1 ring-white/25",
+        "relative grid shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-blue-600 via-sky-600 to-cyan-500 text-white shadow-[0_0_18px_rgba(14,165,233,0.48)] ring-1 ring-white/25",
         sizeClasses[size],
         className,
       )}
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-1 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
+        className="pointer-events-none absolute inset-x-1 top-0 h-px bg-gradient-to-r from-transparent via-white/65 to-transparent"
       />
       <svg
         viewBox="0 0 32 32"
@@ -46,7 +46,7 @@ export function BrandMark({ size = "md", className }: BrandMarkProps) {
           strokeLinejoin="round"
         />
         <circle cx="7.5" cy="22" r="2.2" fill="currentColor" />
-        <circle cx="13.5" cy="13" r="1.8" fill="#c7d2fe" />
+        <circle cx="13.5" cy="13" r="1.8" fill="#bae6fd" />
       </svg>
     </span>
   );
